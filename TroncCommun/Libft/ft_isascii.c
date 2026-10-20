@@ -6,9 +6,11 @@
 /*   By: tobillet <tobillet@student.42lehavre.fr>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/10/19 15:08:55 by tobillet         #+#    #+#              */
-/*   Updated: 2026/10/19 15:12:40 by tobillet        ###   ########.fr        */
+/*   Updated: 2026/10/20 09:02:21 by tobillet        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
+
+#include "libft.h"
 
 int	ft_isascii(int ascii)
 {

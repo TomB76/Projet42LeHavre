@@ -6,9 +6,11 @@
 /*   By: tobillet <tobillet@student.42lehavre.fr>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/10/19 14:22:50 by tobillet         #+#    #+#              */
-/*   Updated: 2026/10/19 15:09:10 by tobillet        ###   ########.fr        */
+/*   Updated: 2026/10/20 09:02:26 by tobillet        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
+
+#include "libft.h"
 
 int	ft_isalpha(int alpha)
 {

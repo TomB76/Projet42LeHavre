@@ -1,28 +1,27 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                       :::      ::::::::    */
-/*   ft.memset.c                                       :+:      :+:    :+:    */
+/*   ft_toupper.c                                      :+:      :+:    :+:    */
 /*                                                   +:+ +:+         +:+      */
 /*   By: tobillet <tobillet@student.42lehavre.fr>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/10/19 15:52:19 by tobillet         #+#    #+#              */
-/*   Updated: 2026/10/19 15:56:30 by tobillet        ###   ########.fr        */
+/*   Created: 2026/10/20 09:45:54 by tobillet         #+#    #+#              */
+/*   Updated: 2026/10/20 10:20:51 by tobillet        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-void	*ft_memset(void *s, int c, size_t n)
-{
-	unsigned char	*str;
-	size_t			i;
+/**
+* @brief Converts a character to uppercase.
+* @param c The character to convert.
+* @return The uppercase version of the character,
+or the original character if it is not a lowercase letter.
+*/
 
-	str = (unsigned char *) s;
-	i = 0;
-	while (i < n)
-	{
-		str[i] = (unsigned char) c;
-		i++;
-	}
-	return (s);
+int	ft_toupper(int c)
+{
+	if (c >= 'a' && c <= 'z')
+		return (c - 'a' + 'A');
+	return (c);
 }

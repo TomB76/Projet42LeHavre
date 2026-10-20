@@ -6,13 +6,15 @@
 /*   By: tobillet <tobillet@student.42lehavre.fr>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/10/19 15:49:02 by tobillet         #+#    #+#              */
-/*   Updated: 2026/10/19 15:52:04 by tobillet        ###   ########.fr        */
+/*   Updated: 2026/10/20 09:02:08 by tobillet        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
-int	ft_strlen(const char *str)
+#include "libft.h"
+
+size_t	ft_strlen(const char *str)
 {
-	int	i;
+	size_t	i;
 
 	i = 0;
 	while (str[i])

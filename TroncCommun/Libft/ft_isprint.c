@@ -6,9 +6,11 @@
 /*   By: tobillet <tobillet@student.42lehavre.fr>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/10/19 15:12:52 by tobillet         #+#    #+#              */
-/*   Updated: 2026/10/19 15:53:31 by tobillet        ###   ########.fr        */
+/*   Updated: 2026/10/20 09:02:12 by tobillet        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
+
+#include "libft.h"
 
 int	ft_isprint(int print)
 {
