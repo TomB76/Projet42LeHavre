@@ -6,14 +6,15 @@
 /*   By: tobillet <tobillet@student.42lehavre.fr>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/10/20 14:58:28 by tobillet         #+#    #+#              */
-/*   Updated: 2026/10/20 14:59:22 by tobillet        ###   ########.fr        */
+/*   Updated: 2026/10/21 13:41:23 by tobillet        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
 /**
-* @brief Applies a function to each character of a string, modifying the string in place.
+* @brief Applies a function to each character of a string,
+* modifying the string in place.
 * @param s The string to modify.
 * @param f The function to apply to each character,
 * taking the index and character as arguments.
