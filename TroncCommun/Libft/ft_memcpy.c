@@ -37,3 +37,14 @@ void	*ft_memcpy(void *dst, const void *src, size_t num)
 	}
 	return (dst);
 }
+
+/*
+int	main(void)
+{
+	char	dst[6];
+
+	ft_memcpy(dst, "hello", 6);
+	ft_putendl_fd(dst, 1);
+	return (0);
+}
+*/

@@ -37,3 +37,15 @@ char	*ft_strjoin(char const *s1, char const *s2)
 	joined_str[len1 + len2] = '\0';
 	return (joined_str);
 }
+
+/*
+int	main(void)
+{
+	char	*str;
+
+	str = ft_strjoin("hello ", "world");
+	ft_putendl_fd(str, 1);
+	free(str);
+	return (0);
+}
+*/

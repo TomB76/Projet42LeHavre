@@ -81,3 +81,15 @@ char	*ft_itoa(int n)
 	}
 	return (str);
 }
+
+/*
+int	main(void)
+{
+	char	*str;
+
+	str = ft_itoa(-42);
+	ft_putendl_fd(str, 1);
+	free(str);
+	return (0);
+}
+*/

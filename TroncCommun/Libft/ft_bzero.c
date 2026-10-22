@@ -39,3 +39,14 @@ void	ft_bzero(void *s, size_t n)
 // 		i++;
 // 	}
 // }
+
+/*
+int	main(void)
+{
+	char	str[5] = "test";
+
+	ft_bzero(str, 4);
+	ft_putnbr_fd(str[0], 1);
+	return (0);
+}
+*/

@@ -38,3 +38,15 @@ void	*ft_calloc(size_t count, size_t size)
 	ft_bzero(ptr, total);
 	return (ptr);
 }
+
+/*
+int	main(void)
+{
+	char	*str;
+
+	str = ft_calloc(4, 1);
+	ft_putnbr_fd(str[0], 1);
+	free(str);
+	return (0);
+}
+*/

@@ -32,3 +32,16 @@ t_list	*ft_lstlast(t_list *lst)
 		lst = lst->next;
 	return (lst);
 }
+
+/*
+int	main(void)
+{
+	t_list	*lst;
+
+	lst = ft_lstnew(ft_strdup("a"));
+	ft_lstadd_back(&lst, ft_lstnew(ft_strdup("b")));
+	ft_putendl_fd((char *)ft_lstlast(lst)->content, 1);
+	ft_lstclear(&lst, free);
+	return (0);
+}
+*/

@@ -43,3 +43,15 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 	ft_strlcpy(substr, s + start, len + 1);
 	return (substr);
 }
+
+/*
+int	main(void)
+{
+	char	*str;
+
+	str = ft_substr("hello", 1, 3);
+	ft_putendl_fd(str, 1);
+	free(str);
+	return (0);
+}
+*/

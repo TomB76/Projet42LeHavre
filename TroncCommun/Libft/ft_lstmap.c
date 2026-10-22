@@ -52,3 +52,24 @@ t_list	*ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *))
 	}
 	return (new_list);
 }
+
+/*
+static void	*dup_content(void *content)
+{
+	return (ft_strdup((char *)content));
+}
+
+int	main(void)
+{
+	t_list	*lst;
+	t_list	*map;
+
+	lst = ft_lstnew(ft_strdup("a"));
+	ft_lstadd_back(&lst, ft_lstnew(ft_strdup("b")));
+	map = ft_lstmap(lst, dup_content, free);
+	ft_putendl_fd((char *)map->content, 1);
+	ft_lstclear(&lst, free);
+	ft_lstclear(&map, free);
+	return (0);
+}
+*/

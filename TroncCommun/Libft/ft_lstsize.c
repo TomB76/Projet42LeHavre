@@ -30,3 +30,17 @@ int	ft_lstsize(t_list *lst)
 	}
 	return (count);
 }
+
+/*
+int	main(void)
+{
+	t_list	*lst;
+
+	lst = ft_lstnew("a");
+	ft_lstadd_back(&lst, ft_lstnew("b"));
+	ft_putnbr_fd(ft_lstsize(lst), 1);
+	free(lst->next);
+	free(lst);
+	return (0);
+}
+*/

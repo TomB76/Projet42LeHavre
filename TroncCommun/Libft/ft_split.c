@@ -110,3 +110,18 @@ char	**ft_split(char const *s, char c)
 		return (NULL);
 	return (result);
 }
+
+/*
+int	main(void)
+{
+	char	**tab;
+
+	tab = ft_split("hello world 42", ' ');
+	ft_putendl_fd(tab[1], 1);
+	free(tab[0]);
+	free(tab[1]);
+	free(tab[2]);
+	free(tab);
+	return (0);
+}
+*/

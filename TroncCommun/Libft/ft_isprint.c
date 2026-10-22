@@ -16,3 +16,12 @@ int	ft_isprint(int print)
 {
 	return (print >= 32 && print <= 126);
 }
+
+/*
+int	main(void)
+{
+	if (!ft_isprint(' ') || ft_isprint('\n'))
+		return (1);
+	return (0);
+}
+*/

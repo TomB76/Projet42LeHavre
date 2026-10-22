@@ -42,3 +42,11 @@ int	ft_atoi(const char *str)
 	}
 	return (result * sign);
 }
+
+/*
+int	main(void)
+{
+	ft_putnbr_fd(ft_atoi("  -42abc"), 1);
+	return (0);
+}
+*/

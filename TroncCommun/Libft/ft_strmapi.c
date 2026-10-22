@@ -41,3 +41,21 @@ char	*ft_strmapi(char const *s, char (*f)(unsigned int, char))
 	new_str[i] = '\0';
 	return (new_str);
 }
+
+/*
+static char	upper(unsigned int i, char c)
+{
+	(void)i;
+	return (ft_toupper(c));
+}
+
+int	main(void)
+{
+	char	*str;
+
+	str = ft_strmapi("hello", upper);
+	ft_putendl_fd(str, 1);
+	free(str);
+	return (0);
+}
+*/

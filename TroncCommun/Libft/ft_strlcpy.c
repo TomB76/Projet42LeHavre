@@ -40,3 +40,14 @@ size_t	ft_strlcpy(char *dst, const char *src, size_t dstsize)
 	dst[i] = '\0';
 	return (ft_strlen(src));
 }
+
+/*
+int	main(void)
+{
+	char	dst[6];
+
+	ft_strlcpy(dst, "hello", 6);
+	ft_putendl_fd(dst, 1);
+	return (0);
+}
+*/

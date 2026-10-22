@@ -36,3 +36,11 @@ void	*ft_memchr(const void *s, int c, size_t n)
 	}
 	return (0);
 }
+
+/*
+int	main(void)
+{
+	ft_putendl_fd((char *)ft_memchr("hello", 'l', 5), 1);
+	return (0);
+}
+*/

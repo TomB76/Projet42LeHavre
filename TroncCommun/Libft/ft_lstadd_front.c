@@ -26,3 +26,16 @@ void	ft_lstadd_front(t_list **lst, t_list *new)
 		*lst = new;
 	}
 }
+
+/*
+int	main(void)
+{
+	t_list	*lst;
+
+	lst = ft_lstnew(ft_strdup("b"));
+	ft_lstadd_front(&lst, ft_lstnew(ft_strdup("a")));
+	ft_putendl_fd((char *)lst->content, 1);
+	ft_lstclear(&lst, free);
+	return (0);
+}
+*/

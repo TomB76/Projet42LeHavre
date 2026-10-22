@@ -33,3 +33,20 @@ void	ft_striteri(char *s, void (*f)(unsigned int, char *))
 		i++;
 	}
 }
+
+/*
+static void	upper(unsigned int i, char *c)
+{
+	(void)i;
+	*c = ft_toupper(*c);
+}
+
+int	main(void)
+{
+	char	str[] = "hello";
+
+	ft_striteri(str, upper);
+	ft_putendl_fd(str, 1);
+	return (0);
+}
+*/

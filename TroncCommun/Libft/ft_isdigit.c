@@ -16,3 +16,12 @@ int	ft_isdigit(int digit)
 {
 	return (digit >= '0' && digit <= '9');
 }
+
+/*
+int	main(void)
+{
+	if (!ft_isdigit('9') || ft_isdigit('a'))
+		return (1);
+	return (0);
+}
+*/

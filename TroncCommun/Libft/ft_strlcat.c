@@ -40,3 +40,14 @@ size_t	ft_strlcat(char *dst, const char *src, size_t size)
 	dst[dst_len + i] = '\0';
 	return (dst_len + src_len);
 }
+
+/*
+int	main(void)
+{
+	char	dst[10] = "hello";
+
+	ft_strlcat(dst, "42", 10);
+	ft_putendl_fd(dst, 1);
+	return (0);
+}
+*/

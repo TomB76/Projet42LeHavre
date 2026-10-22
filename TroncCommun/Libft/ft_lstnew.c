@@ -30,3 +30,15 @@ t_list	*ft_lstnew(void *content)
 	new_node->next = NULL;
 	return (new_node);
 }
+
+/*
+int	main(void)
+{
+	t_list	*lst;
+
+	lst = ft_lstnew("a");
+	ft_putendl_fd((char *)lst->content, 1);
+	free(lst);
+	return (0);
+}
+*/

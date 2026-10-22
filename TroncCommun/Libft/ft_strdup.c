@@ -31,3 +31,15 @@ char	*ft_strdup(const char *s)
 	ft_strlcpy(ptr, s, len + 1);
 	return (ptr);
 }
+
+/*
+int	main(void)
+{
+	char	*copy;
+
+	copy = ft_strdup("hello");
+	ft_putendl_fd(copy, 1);
+	free(copy);
+	return (0);
+}
+*/

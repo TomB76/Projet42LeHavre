@@ -29,3 +29,14 @@ void	ft_lstdelone(t_list *lst, void (*del)(void *))
 		free(lst);
 	}
 }
+
+/*
+int	main(void)
+{
+	t_list	*lst;
+
+	lst = ft_lstnew(ft_strdup("a"));
+	ft_lstdelone(lst, free);
+	return (0);
+}
+*/

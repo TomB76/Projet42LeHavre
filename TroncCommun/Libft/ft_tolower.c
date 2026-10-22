@@ -25,3 +25,11 @@ int	ft_tolower(int c)
 		return (c - 'A' + 'a');
 	return (c);
 }
+
+/*
+int	main(void)
+{
+	ft_putchar_fd(ft_tolower('A'), 1);
+	return (0);
+}
+*/

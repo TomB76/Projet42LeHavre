@@ -18,3 +18,12 @@ int	ft_isalnum(int alnum)
 		|| (alnum >= 'a' && alnum <= 'z')
 		|| (alnum >= '0' && alnum <= '9'));
 }
+
+/*
+int	main(void)
+{
+	if (!ft_isalnum('a') || !ft_isalnum('7') || ft_isalnum(' '))
+		return (1);
+	return (0);
+}
+*/

@@ -37,3 +37,16 @@ void	ft_lstclear(t_list **lst, void (*del)(void *))
 	}
 	*lst = NULL;
 }
+
+/*
+int	main(void)
+{
+	t_list	*lst;
+
+	lst = ft_lstnew(ft_strdup("a"));
+	ft_lstadd_back(&lst, ft_lstnew(ft_strdup("b")));
+	ft_lstclear(&lst, free);
+	ft_putnbr_fd(lst == NULL, 1);
+	return (0);
+}
+*/

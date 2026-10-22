@@ -43,3 +43,14 @@ void	*ft_memmove(void *dst, const void *src, size_t n)
 	}
 	return (dst);
 }
+
+/*
+int	main(void)
+{
+	char	str[8] = "abcdef";
+
+	ft_memmove(str + 2, str, 3);
+	ft_putendl_fd(str, 1);
+	return (0);
+}
+*/

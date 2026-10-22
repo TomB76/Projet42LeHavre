@@ -40,3 +40,15 @@ char	*ft_strtrim(char const *s1, char const *set)
 	ft_strlcpy(trimmed_str, s1 + start, end - start + 1);
 	return (trimmed_str);
 }
+
+/*
+int	main(void)
+{
+	char	*str;
+
+	str = ft_strtrim("  hello  ", " ");
+	ft_putendl_fd(str, 1);
+	free(str);
+	return (0);
+}
+*/

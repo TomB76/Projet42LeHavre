@@ -36,3 +36,11 @@ int	ft_strncmp(const char *s1, const char *s2, size_t n)
 		return ((unsigned char) s1[i] - (unsigned char) s2[i]);
 	return (0);
 }
+
+/*
+int	main(void)
+{
+	ft_putnbr_fd(ft_strncmp("abc", "abd", 3), 1);
+	return (0);
+}
+*/

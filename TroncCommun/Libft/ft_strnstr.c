@@ -40,3 +40,11 @@ char	*ft_strnstr(const char *haystack, const char *needle, size_t len)
 	}
 	return (0);
 }
+
+/*
+int	main(void)
+{
+	ft_putendl_fd(ft_strnstr("hello world", "world", 11), 1);
+	return (0);
+}
+*/

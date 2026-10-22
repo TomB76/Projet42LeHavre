@@ -36,3 +36,15 @@ void	*ft_memset(void *s, int c, size_t n)
 	}
 	return (s);
 }
+
+/*
+int	main(void)
+{
+	char	str[4];
+
+	ft_memset(str, 'x', 3);
+	str[3] = '\0';
+	ft_putendl_fd(str, 1);
+	return (0);
+}
+*/

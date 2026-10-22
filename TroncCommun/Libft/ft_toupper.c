@@ -25,3 +25,11 @@ int	ft_toupper(int c)
 		return (c - 'a' + 'A');
 	return (c);
 }
+
+/*
+int	main(void)
+{
+	ft_putchar_fd(ft_toupper('a'), 1);
+	return (0);
+}
+*/

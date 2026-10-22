@@ -32,3 +32,21 @@ void	ft_lstiter(t_list *lst, void (*f)(void *))
 		lst = lst->next;
 	}
 }
+
+/*
+static void	show(void *content)
+{
+	ft_putendl_fd((char *)content, 1);
+}
+
+int	main(void)
+{
+	t_list	*lst;
+
+	lst = ft_lstnew(ft_strdup("a"));
+	ft_lstadd_back(&lst, ft_lstnew(ft_strdup("b")));
+	ft_lstiter(lst, show);
+	ft_lstclear(&lst, free);
+	return (0);
+}
+*/

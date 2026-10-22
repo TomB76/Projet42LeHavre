@@ -21,3 +21,11 @@ size_t	ft_strlen(const char *str)
 		i++;
 	return (i);
 }
+
+/*
+int	main(void)
+{
+	ft_putnbr_fd(ft_strlen("hello"), 1);
+	return (0);
+}
+*/

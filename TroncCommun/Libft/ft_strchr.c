@@ -32,3 +32,11 @@ char	*ft_strchr(const char *str, int c)
 		return ((char *) str);
 	return (0);
 }
+
+/*
+int	main(void)
+{
+	ft_putendl_fd(ft_strchr("hello", 'l'), 1);
+	return (0);
+}
+*/

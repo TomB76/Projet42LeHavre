@@ -16,3 +16,12 @@ int	ft_isalpha(int alpha)
 {
 	return ((alpha >= 'A' && alpha <= 'Z') || (alpha >= 'a' && alpha <= 'z'));
 }
+
+/*
+int	main(void)
+{
+	if (!ft_isalpha('z') || ft_isalpha('4'))
+		return (1);
+	return (0);
+}
+*/
