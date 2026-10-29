@@ -14,37 +14,39 @@
 
 /**
 * @brief Locates the first occurrence of a substring in a string.
-* @param haystack The string to search in.
-* @param needle The substring to search for.
+* @param big The string to search in.
+* @param little The substring to search for.
 * @param len The maximum number of characters to search.
-* @return A pointer to the first occurrence of needle in haystack,
+* @return A pointer to the first occurrence of little in big,
 * or NULL if not found.
 */
 
-char	*ft_strnstr(const char *haystack, const char *needle, size_t len)
+char	*ft_strnstr(const char *big, const char *little, size_t len)
 {
 	size_t	i;
 	size_t	j;
 
-	if (needle[0] == '\0')
-		return ((char *) haystack);
+	if (little[0] == '\0')
+		return ((char *) big);
 	i = 0;
-	while (i < len && haystack[i] != '\0')
+	while (i < len && big[i] != '\0')
 	{
 		j = 0;
-		while (j < len - i && needle[j] != '\0' && haystack[i + j] == needle[j])
+		while (j < len - i && little[j] != '\0' && big[i + j] == little[j])
 			j++;
-		if (needle[j] == '\0')
-			return ((char *) haystack + i);
+		if (little[j] == '\0')
+			return ((char *) big + i);
 		i++;
 	}
 	return (0);
 }
 
 /*
+#include <stdio.h>
+
 int	main(void)
 {
-	ft_putendl_fd(ft_strnstr("hello world", "world", 11), 1);
+	printf("%s\n", ft_strnstr("hello world", "world", 11));
 	return (0);
 }
 */

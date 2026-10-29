@@ -12,9 +12,9 @@
 
 #include "libft.h"
 
-int	ft_isascii(int ascii)
+int	ft_isascii(int c)
 {
-	return (ascii >= 0 && ascii <= 127);
+	return (c >= 0 && c <= 127);
 }
 
 /*

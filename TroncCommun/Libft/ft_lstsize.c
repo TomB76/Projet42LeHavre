@@ -32,15 +32,18 @@ int	ft_lstsize(t_list *lst)
 }
 
 /*
+#include <stdio.h>
+
 int	main(void)
 {
-	t_list	*lst;
+	t_list	a;
+	t_list	b;
 
-	lst = ft_lstnew("a");
-	ft_lstadd_back(&lst, ft_lstnew("b"));
-	ft_putnbr_fd(ft_lstsize(lst), 1);
-	free(lst->next);
-	free(lst);
+	a.content = "a";
+	a.next = &b;
+	b.content = "b";
+	b.next = NULL;
+	printf("%d\n", ft_lstsize(&a));
 	return (0);
 }
 */

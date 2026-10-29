@@ -83,12 +83,14 @@ char	*ft_itoa(int n)
 }
 
 /*
+#include <stdio.h>
+
 int	main(void)
 {
 	char	*str;
 
 	str = ft_itoa(-42);
-	ft_putendl_fd(str, 1);
+	printf("%s\n", str);
 	free(str);
 	return (0);
 }

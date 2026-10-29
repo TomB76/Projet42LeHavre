@@ -39,12 +39,14 @@ char	*ft_strjoin(char const *s1, char const *s2)
 }
 
 /*
+#include <stdio.h>
+
 int	main(void)
 {
 	char	*str;
 
 	str = ft_strjoin("hello ", "world");
-	ft_putendl_fd(str, 1);
+	printf("%s\n", str);
 	free(str);
 	return (0);
 }

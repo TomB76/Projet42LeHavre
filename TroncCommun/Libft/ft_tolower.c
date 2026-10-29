@@ -27,9 +27,11 @@ int	ft_tolower(int c)
 }
 
 /*
+#include <stdio.h>
+
 int	main(void)
 {
-	ft_putchar_fd(ft_tolower('A'), 1);
+	printf("%c\n", ft_tolower('A'));
 	return (0);
 }
 */

@@ -12,10 +12,6 @@ The project builds a deeper understanding of strings, memory, dynamic
 allocation and function pointers. The resulting library is reused in later
 projects of the curriculum (get_next_line, push_swap, minishell, etc.).
 
-The code lives in this directory. It follows the 42 Norm: no global variables,
-no `main` in the library, only the allowed functions (`malloc`, `free`,
-`write`), and all prototypes centralized in `libft.h`.
-
 ### Part 1 — libc reimplementation
 
 Functions whose behavior mirrors the standard library.
@@ -171,8 +167,7 @@ Documentation and classic references used for this project:
 
 AI was used as a programming assistant for:
 
-- occasional code reviews and fixes: debugging, compliance with the 42 Norm
-  and memory-leak investigation.
+- debugging, memory-leak investigation and redaction of this readme
 
 Every delivered function was compiled, run and validated by the author, who
 remains responsible for the whole submission.

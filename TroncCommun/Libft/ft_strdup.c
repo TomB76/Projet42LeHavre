@@ -33,12 +33,14 @@ char	*ft_strdup(const char *s)
 }
 
 /*
+#include <stdio.h>
+
 int	main(void)
 {
 	char	*copy;
 
 	copy = ft_strdup("hello");
-	ft_putendl_fd(copy, 1);
+	printf("%s\n", copy);
 	free(copy);
 	return (0);
 }

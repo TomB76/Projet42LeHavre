@@ -41,12 +41,14 @@ void	ft_bzero(void *s, size_t n)
 // }
 
 /*
+#include <stdio.h>
+
 int	main(void)
 {
 	char	str[5] = "test";
 
 	ft_bzero(str, 4);
-	ft_putnbr_fd(str[0], 1);
+	printf("%d\n", str[0]);
 	return (0);
 }
 */

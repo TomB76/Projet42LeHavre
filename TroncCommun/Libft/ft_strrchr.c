@@ -37,9 +37,11 @@ char	*ft_strrchr(const char *s, int c)
 }
 
 /*
+#include <stdio.h>
+
 int	main(void)
 {
-	ft_putendl_fd(ft_strrchr("hello", 'l'), 1);
+	printf("%s\n", ft_strrchr("hello", 'l'));
 	return (0);
 }
 */

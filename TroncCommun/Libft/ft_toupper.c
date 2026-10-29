@@ -27,9 +27,11 @@ int	ft_toupper(int c)
 }
 
 /*
+#include <stdio.h>
+
 int	main(void)
 {
-	ft_putchar_fd(ft_toupper('a'), 1);
+	printf("%c\n", ft_toupper('a'));
 	return (0);
 }
 */

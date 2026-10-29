@@ -43,10 +43,13 @@ char	*ft_strmapi(char const *s, char (*f)(unsigned int, char))
 }
 
 /*
+#include <ctype.h>
+#include <stdio.h>
+
 static char	upper(unsigned int i, char c)
 {
 	(void)i;
-	return (ft_toupper(c));
+	return (toupper((unsigned char)c));
 }
 
 int	main(void)
@@ -54,7 +57,7 @@ int	main(void)
 	char	*str;
 
 	str = ft_strmapi("hello", upper);
-	ft_putendl_fd(str, 1);
+	printf("%s\n", str);
 	free(str);
 	return (0);
 }

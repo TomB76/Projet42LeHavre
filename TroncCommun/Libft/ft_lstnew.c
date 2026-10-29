@@ -32,12 +32,14 @@ t_list	*ft_lstnew(void *content)
 }
 
 /*
+#include <stdio.h>
+
 int	main(void)
 {
 	t_list	*lst;
 
 	lst = ft_lstnew("a");
-	ft_putendl_fd((char *)lst->content, 1);
+	printf("%s\n", (char *)lst->content);
 	free(lst);
 	return (0);
 }

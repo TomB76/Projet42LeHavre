@@ -42,12 +42,14 @@ size_t	ft_strlcat(char *dst, const char *src, size_t size)
 }
 
 /*
+#include <stdio.h>
+
 int	main(void)
 {
 	char	dst[10] = "hello";
 
 	ft_strlcat(dst, "42", 10);
-	ft_putendl_fd(dst, 1);
+	printf("%s\n", dst);
 	return (0);
 }
 */

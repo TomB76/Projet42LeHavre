@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Référence détaillée des 43 fonctions de la Libft : prototype, paramètres, algorithme, exemple, cas limites et complexité.">
+<meta name="description" content="Les 43 fonctions de la Libft expliquées ligne par ligne : code réel commenté, exemple et pièges.">
 <meta name="theme-color" content="#5856d6">
 <title>Les 43 fonctions — Libft</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235856d6'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3Eft%3C/text%3E%3C/svg%3E">
@@ -22,2422 +22,938 @@
 <div class="main">
 <header class="topbar"><div class="topbar-inner"><button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Ouvrir le menu" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"></path><path d="M4 12h16"></path><path d="M4 18h16"></path></svg></button><nav class="crumbs" aria-label="Fil d'Ariane"><a class="crumb-home" href="index.html" aria-label="Accueil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V21h14V9.5"></path><path d="M9 21v-6h6v6"></path></svg></a><span class="crumb-sep">/</span><span class="crumb-current">Les 43 fonctions</span></nav><div class="topbar-actions"><button class="topbar-search-btn" id="focus-search" type="button" aria-label="Rechercher une fonction"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><span>Rechercher</span><kbd>/</kbd></button><button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Changer de thème" title="Changer de thème"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="M4.9 4.9l1.4 1.4"></path><path d="M17.7 17.7l1.4 1.4"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="M4.9 19.1l1.4-1.4"></path><path d="M17.7 6.3l1.4-1.4"></path></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"></path></svg></button></div></div><div class="progress" aria-hidden="true"><span id="progress-bar"></span></div></header>
 <main class="content" id="contenu">
-<section class="page-hero"><p class="eyebrow">Partie 2 · Référence</p><h1>Les 43 fonctions</h1><p class="lead">Prototype, paramètres, retour, algorithme pas à pas, exemple, cas limites et complexité. Chaque fiche décrit le comportement du code réellement présent dans le dépôt.</p><div class="meta-row"><span class="chip">43 fiches</span><span class="chip">≈ 38 min de lecture</span><span class="chip">C · libc + listes</span></div><div class="search-panel"><label class="search-box" for="function-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><input id="function-search" type="search" data-function-search placeholder="Rechercher une fonction, un mot-clé…" autocomplete="off"><kbd>/</kbd></label><div class="search-meta"><span id="function-count">43 fonctions</span><button class="link-btn" id="clear-search" type="button" hidden>Effacer la recherche</button></div></div><p class="search-empty" id="search-empty" hidden>Aucune fonction ne correspond à cette recherche.</p></section>
-<article class="doc-body"><p>Cette partie détaille chaque fonction du projet. Les prototypes sont ceux de
-<code>libft.h</code>, les algorithmes décrivent le code réel, et les cas limites signalent
-les hypothèses ou les comportements à connaître.</p>
-<h2 id="comment-lire-une-fiche">Comment lire une fiche</h2>
-<table>
-<thead>
-<tr>
-<th>Rubrique</th>
-<th>Contenu</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>Fichier</strong></td>
-<td>source correspondant</td>
-</tr>
-<tr>
-<td><strong>Prototype</strong></td>
-<td>signature exacte de <code>libft.h</code></td>
-</tr>
-<tr>
-<td><strong>Rôle</strong></td>
-<td>ce que fait la fonction</td>
-</tr>
-<tr>
-<td><strong>Paramètres</strong></td>
-<td>type et sens de chaque argument</td>
-</tr>
-<tr>
-<td><strong>Retour</strong></td>
-<td>valeur produite, cas d&#39;erreur</td>
-</tr>
-<tr>
-<td><strong>Algorithme</strong></td>
-<td>déroulé du code, étape par étape</td>
-</tr>
-<tr>
-<td><strong>Exemple</strong></td>
-<td>utilisation minimale</td>
-</tr>
-<tr>
-<td><strong>Cas limites / pièges</strong></td>
-<td>hypothèses et erreurs fréquentes</td>
-</tr>
-<tr>
-<td><strong>Complexité</strong></td>
-<td>coût en temps, en fonction de <code>n</code></td>
-</tr>
-</tbody></table>
-<p>Sauf mention contraire, les exemples supposent <code>#include &quot;libft.h&quot;</code> et une
-compilation avec la bibliothèque <code>libft.a</code>.</p>
+<section class="page-hero"><p class="eyebrow">Partie 2 · Référence</p><h1>Les 43 fonctions</h1><p class="lead">Le code réel de chaque fonction, commenté ligne par ligne, avec un exemple et les pièges. La complexité est indiquée à droite du rôle.</p><div class="meta-row"><span class="chip">43 fiches</span><span class="chip">code commenté</span><span class="chip">C · libc + listes</span></div><div class="search-panel"><label class="search-box" for="function-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><input id="function-search" type="search" data-function-search placeholder="Rechercher une fonction, un mot-clé…" autocomplete="off"><kbd>/</kbd></label><div class="search-meta"><span id="function-count">43 fonctions</span><button class="link-btn" id="clear-search" type="button" hidden>Effacer la recherche</button></div></div><p class="search-empty" id="search-empty" hidden>Aucune fonction ne correspond à cette recherche.</p></section>
+<article class="doc-body">
+<p>Les extraits ci-dessous sont le corps des fonctions du dépôt. Chaque ligne importante est suivie d'un commentaire qui dit ce qu'elle fait.</p>
+<aside class="essentials">
+<p class="essentials-title">Les 7 familles</p>
+<ul>
+<li><strong>A</strong> — 5 tests de caractères, toujours <code>0</code> ou <code>1</code>.</li>
+<li><strong>B</strong> — 7 fonctions mémoire, en octets.</li>
+<li><strong>C</strong> — 8 fonctions de chaînes bornées et de recherche.</li>
+<li><strong>D</strong> — 3 conversions et allocations.</li>
+<li><strong>E</strong> — 7 fonctions supplémentaires, la plupart allouent.</li>
+<li><strong>F</strong> — 4 sorties sur descripteur.</li>
+<li><strong>G</strong> — 9 opérations sur listes chaînées.</li>
+</ul>
+</aside>
+
 <h2 id="a-tests-de-caractères">A. Tests de caractères</h2>
-<p>Les cinq fonctions suivantes partagent le même contrat :</p>
-<ul>
-<li>prendre un <code>int</code> (en pratique un <code>char</code> promu, ou <code>EOF</code>) ;</li>
-<li>renvoyer un <code>int</code> valant <code>1</code> (vrai) ou <code>0</code> (faux) ;</li>
-<li>ne pas dépendre de la locale : seuls les caractères ASCII sont reconnus.</li>
-</ul>
-<p>Elles n&#39;utilisent aucune table de correspondance : elles comparent des plages
-de codes ASCII. Le coût est donc constant.</p>
+<p>Même contrat : un <code>int c</code> en entrée, <code>1</code> ou <code>0</code> en sortie, ASCII seulement, <code>O(1)</code>.</p>
 <h3 id="ft_isalpha"><code>ft_isalpha</code></h3>
-<p><strong>Fichier</strong> : <code>ft_isalpha.c</code></p>
-<pre><code class="language-c">int    ft_isalpha(int c);
-</code></pre>
-<p><strong>Rôle</strong> : indiquer si <code>c</code> est une lettre ASCII, majuscule ou minuscule.</p>
-<p><strong>Paramètres</strong> : <code>c</code> — code du caractère à tester.</p>
-<p><strong>Retour</strong> : <code>1</code> si <code>&#39;A&#39;</code>–<code>&#39;Z&#39;</code> ou <code>&#39;a&#39;</code>–<code>&#39;z&#39;</code>, sinon <code>0</code>.</p>
-<p><strong>Algorithme</strong> :</p>
-<ol>
-<li>comparer <code>c</code> à la plage <code>&#39;A&#39;</code>–<code>&#39;Z&#39;</code> ;</li>
-<li>comparer <code>c</code> à la plage <code>&#39;a&#39;</code>–<code>&#39;z&#39;</code> ;</li>
-<li>combiner les deux tests avec <code>||</code> et renvoyer le résultat (<code>0</code> ou <code>1</code>).</li>
-</ol>
-<pre><code class="language-c">return ((alpha &gt;= &#39;A&#39; &amp;&amp; alpha &lt;= &#39;Z&#39;)
-    || (alpha &gt;= &#39;a&#39; &amp;&amp; alpha &lt;= &#39;z&#39;));
-</code></pre>
-<p><strong>Exemple</strong> :</p>
-<pre><code class="language-c">ft_isalpha(&#39;A&#39;);   /* 1 */
-ft_isalpha(&#39;z&#39;);   /* 1 */
-ft_isalpha(&#39;4&#39;);   /* 0 */
-ft_isalpha(&#39;\n&#39;);  /* 0 */
-ft_isalpha(128);   /* 0 */
-</code></pre>
-<p><strong>Cas limites / pièges</strong> :</p>
-<ul>
-<li>N&#39;accepte que l&#39;alphabet latin non accentué (<code>&#39;é&#39;</code> → <code>0</code>).</li>
-<li>Un <code>char</code> négatif (octet ≥ 128 sur x86) est converti en <code>int</code> négatif : le
-test renvoie <code>0</code>, ce qui est le comportement attendu ici.</li>
-<li>La fonction ne renvoie pas « n&#39;importe quelle valeur non nulle » mais
-exactement <code>1</code> ou <code>0</code>.</li>
-<li>La locale n&#39;est pas consultée, contrairement à <code>isalpha</code> de <code>&lt;ctype.h&gt;</code>.</li>
-</ul>
-<p><strong>Complexité</strong> : <code>O(1)</code>.</p>
-<h3 id="ft_isdigit"><code>ft_isdigit</code></h3>
-<p><strong>Fichier</strong> : <code>ft_isdigit.c</code></p>
-<pre><code class="language-c">int    ft_isdigit(int c);
-</code></pre>
-<p><strong>Rôle</strong> : indiquer si <code>c</code> est un chiffre décimal ASCII.</p>
-<p><strong>Paramètres</strong> : <code>c</code> — code du caractère.</p>
-<p><strong>Retour</strong> : <code>1</code> si <code>&#39;0&#39;</code> ≤ <code>c</code> ≤ <code>&#39;9&#39;</code>, sinon <code>0</code>.</p>
-<p><strong>Algorithme</strong> :</p>
-<ol>
-<li>tester la double inégalité <code>c &gt;= &#39;0&#39; &amp;&amp; c &lt;= &#39;9&#39;</code> ;</li>
-<li>renvoyer <code>1</code> ou <code>0</code>.</li>
-</ol>
-<p><strong>Exemple</strong> :</p>
-<pre><code class="language-c">ft_isdigit(&#39;0&#39;);   /* 1 */
-ft_isdigit(&#39;9&#39;);   /* 1 */
-ft_isdigit(&#39;a&#39;);   /* 0 */
-ft_isdigit(&#39; &#39;);   /* 0 */
-</code></pre>
-<p><strong>Cas limites / pièges</strong> :</p>
-<ul>
-<li>Un seul chiffre est testé, pas une chaîne : <code>ft_isdigit(&quot;42&quot;)</code> n&#39;a pas de
-sens (le paramètre est un <code>int</code>).</li>
-<li>Les chiffres Unicode ou arabes ne sont pas reconnus.</li>
-<li>Ne pas confondre avec <code>ft_atoi</code>, qui lit une suite de chiffres.</li>
-</ul>
-<p><strong>Complexité</strong> : <code>O(1)</code>.</p>
-<h3 id="ft_isalnum"><code>ft_isalnum</code></h3>
-<p><strong>Fichier</strong> : <code>ft_isalnum.c</code></p>
-<pre><code class="language-c">int    ft_isalnum(int c);
-</code></pre>
-<p><strong>Rôle</strong> : indiquer si <code>c</code> est une lettre ou un chiffre ASCII.</p>
-<p><strong>Paramètres</strong> : <code>c</code> — code du caractère.</p>
-<p><strong>Retour</strong> : <code>1</code> si alphabétique ou numérique, sinon <code>0</code>.</p>
-<p><strong>Algorithme</strong> :</p>
-<ol>
-<li>tester la plage <code>&#39;A&#39;</code>–<code>&#39;Z&#39;</code> ;</li>
-<li>tester la plage <code>&#39;a&#39;</code>–<code>&#39;z&#39;</code> ;</li>
-<li>tester la plage <code>&#39;0&#39;</code>–<code>&#39;9&#39;</code> ;</li>
-<li>combiner les trois avec <code>||</code>.</li>
-</ol>
-<p>La fonction réécrit les tests au lieu d&#39;appeler <code>ft_isalpha</code> et <code>ft_isdigit</code>,
-ce qui évite deux appels de fonction.</p>
-<p><strong>Exemple</strong> :</p>
-<pre><code class="language-c">ft_isalnum(&#39;a&#39;);   /* 1 */
-ft_isalnum(&#39;7&#39;);   /* 1 */
-ft_isalnum(&#39;_&#39;);   /* 0 */
-ft_isalnum(&#39; &#39;);   /* 0 */
-</code></pre>
-<p><strong>Cas limites / pièges</strong> :</p>
-<ul>
-<li>Le <code>&#39;\0&#39;</code> n&#39;est pas alphanumérique.</li>
-<li>L&#39;underscore n&#39;est pas alphanumérique pour cette fonction.</li>
-<li>Le résultat reste exactement <code>0</code> ou <code>1</code>.</li>
-</ul>
-<p><strong>Complexité</strong> : <code>O(1)</code>.</p>
-<h3 id="ft_isascii"><code>ft_isascii</code></h3>
-<p><strong>Fichier</strong> : <code>ft_isascii.c</code></p>
-<pre><code class="language-c">int    ft_isascii(int c);
-</code></pre>
-<p><strong>Rôle</strong> : indiquer si <code>c</code> appartient à la table ASCII (0 à 127 inclus).</p>
-<p><strong>Paramètres</strong> : <code>c</code> — code du caractère.</p>
-<p><strong>Retour</strong> : <code>1</code> si <code>0 ≤ c ≤ 127</code>, sinon <code>0</code>.</p>
-<p><strong>Algorithme</strong> : une seule double comparaison.</p>
-<pre><code class="language-c">return (ascii &gt;= 0 &amp;&amp; ascii &lt;= 127);
-</code></pre>
-<p><strong>Exemple</strong> :</p>
-<pre><code class="language-c">ft_isascii(65);    /* 1 : &#39;A&#39; */
-ft_isascii(0);     /* 1 : &#39;\0&#39; */
-ft_isascii(127);   /* 1 */
-ft_isascii(128);   /* 0 */
-ft_isascii(-1);    /* 0 */
-</code></pre>
-<p><strong>Cas limites / pièges</strong> :</p>
-<ul>
-<li>Inclut les caractères de contrôle (0 à 31) et <code>DEL</code> (127).</li>
-<li>L&#39;ASCII étendu (128–255) n&#39;est pas reconnu.</li>
-<li>Ne pas confondre avec <code>ft_isprint</code>, qui exclut les contrôles.</li>
-</ul>
-<p><strong>Complexité</strong> : <code>O(1)</code>.</p>
-<h3 id="ft_isprint"><code>ft_isprint</code></h3>
-<p><strong>Fichier</strong> : <code>ft_isprint.c</code></p>
-<pre><code class="language-c">int    ft_isprint(int c);
-</code></pre>
-<p><strong>Rôle</strong> : indiquer si <code>c</code> est un caractère imprimable ASCII.</p>
-<p><strong>Paramètres</strong> : <code>c</code> — code du caractère.</p>
-<p><strong>Retour</strong> : <code>1</code> si <code>32 ≤ c ≤ 126</code>, sinon <code>0</code>.</p>
-<p><strong>Algorithme</strong> : une double comparaison.</p>
-<pre><code class="language-c">return (print &gt;= 32 &amp;&amp; print &lt;= 126);
-</code></pre>
-<p><strong>Exemple</strong> :</p>
-<pre><code class="language-c">ft_isprint(&#39; &#39;);   /* 1 : espace inclus */
-ft_isprint(&#39;~&#39;);   /* 1 */
-ft_isprint(&#39;\n&#39;);  /* 0 */
-ft_isprint(&#39;\t&#39;);  /* 0 */
-ft_isprint(127);   /* 0 : DEL */
-</code></pre>
-<p><strong>Cas limites / pièges</strong> :</p>
-<ul>
-<li>L&#39;espace (32) est imprimable, le saut de ligne (10) et la tabulation (9) ne
-le sont pas.</li>
-<li><code>DEL</code> (127) n&#39;est pas imprimable.</li>
-<li>Les octets ≥ 128 ne sont pas imprimables au sens ASCII.</li>
-</ul>
-<p><strong>Complexité</strong> : <code>O(1)</code>.</p>
-<h2 id="b-longueur-et-mémoire">B. Longueur et mémoire</h2>
-<h3 id="ft_strlen"><code>ft_strlen</code></h3>
-<p><strong>Fichier</strong> : <code>ft_strlen.c</code></p>
-<pre><code class="language-c">size_t    ft_strlen(const char *s);
-</code></pre>
-<p><strong>Rôle</strong> : calculer la longueur d&#39;une chaîne C, sans compter le <code>&#39;\0&#39;</code>.</p>
-<p><strong>Paramètres</strong> : <code>s</code> — chaîne terminée par <code>&#39;\0&#39;</code>.</p>
-<p><strong>Retour</strong> : nombre de caractères avant le terminateur, en <code>size_t</code>.</p>
-<p><strong>Algorithme</strong> :</p>
-<ol>
-<li>initialiser <code>i</code> à 0 ;</li>
-<li>tant que <code>s[i]</code> est différent de <code>&#39;\0&#39;</code>, incrémenter <code>i</code> ;</li>
-<li>renvoyer <code>i</code>.</li>
-</ol>
-<pre><code class="language-c">i = 0;
-while (str[i])
-    i++;
-return (i);
-</code></pre>
-<p><strong>Exemple</strong> :</p>
-<pre><code class="language-c">ft_strlen(&quot;&quot;);             /* 0 */
-ft_strlen(&quot;hello&quot;);        /* 5 */
-ft_strlen(&quot;a\0b&quot;);         /* 1 : arrêt au premier &#39;\0&#39; */
-</code></pre>
-<p><strong>Cas limites / pièges</strong> :</p>
-<ul>
-<li>Aucune vérification de <code>NULL</code> : <code>ft_strlen(NULL)</code> déréférence un pointeur
-nul.</li>
-<li>Si le <code>&#39;\0&#39;</code> est absent, la fonction lit hors de la zone : comportement
-indéfini.</li>
-<li>Le résultat ne tient pas dans un <code>int</code> pour une chaîne de plus de
-<code>INT_MAX</code> octets ; c&#39;est pour cela que le type est <code>size_t</code>.</li>
-<li><code>sizeof(&quot;hello&quot;)</code> vaut 6, <code>ft_strlen(&quot;hello&quot;)</code> vaut 5.</li>
-</ul>
-<p><strong>Complexité</strong> : <code>O(n)</code>, où <code>n</code> est la longueur.</p>
-<h3 id="ft_memset"><code>ft_memset</code></h3>
-<p><strong>Fichier</strong> : <code>ft_memset.c</code></p>
-<pre><code class="language-c">void    *ft_memset(void *s, int c, size_t n);
-</code></pre>
-<p><strong>Rôle</strong> : remplir les <code>n</code> premiers octets de la zone <code>s</code> avec l&#39;octet <code>c</code>.</p>
-<p><strong>Paramètres</strong> :</p>
-<table>
-<thead>
-<tr>
-<th>Nom</th>
-<th>Sens</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>s</code></td>
-<td>zone mémoire à remplir</td>
-</tr>
-<tr>
-<td><code>c</code></td>
-<td>valeur à écrire ; seul l&#39;octet bas est utilisé</td>
-</tr>
-<tr>
-<td><code>n</code></td>
-<td>nombre d&#39;octets à écrire</td>
-</tr>
-</tbody></table>
-<p><strong>Retour</strong> : <code>s</code>, pour permettre l&#39;enchaînement.</p>
-<p><strong>Algorithme</strong> :</p>
-<ol>
-<li>caster <code>s</code> en <code>unsigned char *</code> ;</li>
-<li>parcourir de <code>0</code> à <code>n - 1</code> ;</li>
-<li>écrire <code>(unsigned char)c</code> à chaque octet ;</li>
-<li>renvoyer <code>s</code>.</li>
-</ol>
-<pre><code class="language-c">str = (unsigned char *) s;
-i = 0;
-while (i &lt; n)
+<p><strong>Rôle</strong> — Teste si l'entier <code>c</code> est le code d'une lettre ASCII non accentuée : <code>'A'</code>–<code>'Z'</code> ou <code>'a'</code>–<code>'z'</code>. Renvoie <code>1</code> si oui, <code>0</code> sinon. <span class="fn-cost">O(1)</span></p>
+<p><strong>Ligne par ligne</strong></p>
+<pre><code class="language-c">int    ft_isalpha(int c)              /* reçoit le code du caractère */
 {
-    str[i] = (unsigned char) c;
-    i++;
-}
-return (s);
-</code></pre>
-<p><strong>Exemple</strong> :</p>
-<pre><code class="language-c">char    buf[5];
+    return ((c >= 'A' && c <= 'Z')           /* dans 'A'..'Z' ? */
+        || (c >= 'a' && c <= 'z'));          /* ou dans 'a'..'z' ? */
+}</code></pre>
+<p><strong>Exemple</strong> — <code>ft_isalpha('A')</code> → <code>1</code> · <code>ft_isalpha('4')</code> → <code>0</code> · <code>ft_isalpha(128)</code> → <code>0</code>.</p>
+<ul><li>Le <code>||</code> renvoie <code>1</code> dès qu'une des deux plages est vraie.</li><li>ASCII seulement : <code>'é'</code> et les octets ≥ 128 renvoient <code>0</code>.</li></ul>
 
-ft_memset(buf, &#39;x&#39;, 4);
-buf[4] = &#39;\0&#39;;
-/* buf = &quot;xxxx&quot; */
+<h3 id="ft_isdigit"><code>ft_isdigit</code></h3>
+<p><strong>Rôle</strong> — Teste si <code>c</code> est le code d'un chiffre ASCII <code>'0'</code>–<code>'9'</code>. Renvoie <code>1</code> si oui, <code>0</code> sinon. <span class="fn-cost">O(1)</span></p>
+<p><strong>Ligne par ligne</strong></p>
+<pre><code class="language-c">int    ft_isdigit(int c)              /* reçoit le code du caractère */
+{
+    return (c >= '0' && c <= '9');    /* vrai pour les 10 chiffres */
+}</code></pre>
+<p><strong>Exemple</strong> — <code>ft_isdigit('7')</code> → <code>1</code> · <code>ft_isdigit('a')</code> → <code>0</code>.</p>
+<ul><li>Un seul caractère, pas une chaîne : <code>ft_isdigit("42")</code> n'a pas de sens.</li></ul>
 
-ft_memset(buf, 0, 5);      /* remet tout à zéro */
-ft_memset(buf, -1, 5);     /* écrit 0xFF dans chaque octet */
-</code></pre>
-<p><strong>Cas limites / pièges</strong> :</p>
-<ul>
-<li><code>c</code> est un <code>int</code>, mais <code>memset</code> remplit des <strong>octets</strong> : <code>ft_memset(tab, 1, sizeof(tab))</code> ne met pas les <code>int</code> à 1.</li>
-<li><code>n == 0</code> : la boucle ne s&#39;exécute pas, <code>s</code> est renvoyé inchangé ; aucun
-octet n&#39;est lu ni écrit.</li>
-<li><code>n</code> doit être inférieur ou égal à la taille réelle de la zone.</li>
-<li>Le cast en <code>unsigned char</code> garantit que <code>-1</code> devient <code>255</code>.</li>
-</ul>
-<p><strong>Complexité</strong> : <code>O(n)</code>.</p>
+<h3 id="ft_isalnum"><code>ft_isalnum</code></h3>
+<p><strong>Rôle</strong> — Teste si <code>c</code> est une lettre ASCII (<code>A</code>–<code>Z</code>, <code>a</code>–<code>z</code>) ou un chiffre (<code>0</code>–<code>9</code>). Renvoie <code>1</code> si oui, <code>0</code> sinon. <span class="fn-cost">O(1)</span></p>
+<p><strong>Ligne par ligne</strong></p>
+<pre><code class="language-c">int    ft_isalnum(int c)              /* reçoit le code du caractère */
+{
+    return ((c >= 'A' && c <= 'Z')           /* lettre majuscule */
+        || (c >= 'a' && c <= 'z')            /* ou minuscule */
+        || (c >= '0' && c <= '9'));          /* ou chiffre */
+}</code></pre>
+<p><strong>Exemple</strong> — <code>ft_isalnum('a')</code> → <code>1</code> · <code>ft_isalnum('7')</code> → <code>1</code> · <code>ft_isalnum('_')</code> → <code>0</code>.</p>
+<ul><li>Le underscore et <code>'\0'</code> ne sont pas alphanumériques.</li></ul>
+
+<h3 id="ft_isascii"><code>ft_isascii</code></h3>
+<p><strong>Rôle</strong> — Teste si <code>c</code> appartient à la table ASCII, c'est-à-dire s'il est compris entre <code>0</code> et <code>127</code>. Renvoie <code>1</code> si oui, <code>0</code> sinon. <span class="fn-cost">O(1)</span></p>
+<p><strong>Ligne par ligne</strong></p>
+<pre><code class="language-c">int    ft_isascii(int c)              /* reçoit le code du caractère */
+{
+    return (c >= 0 && c <= 127);      /* 128 valeurs possibles */
+}</code></pre>
+<p><strong>Exemple</strong> — <code>ft_isascii(0)</code> → <code>1</code> · <code>ft_isascii(127)</code> → <code>1</code> · <code>ft_isascii(128)</code> → <code>0</code>.</p>
+<ul><li>Inclut les caractères de contrôle (0–31) et <code>DEL</code> (127).</li></ul>
+
+<h3 id="ft_isprint"><code>ft_isprint</code></h3>
+<p><strong>Rôle</strong> — Teste si <code>c</code> est un caractère imprimable ASCII, espace compris (<code>32</code>–<code>126</code>). Renvoie <code>1</code> si oui, <code>0</code> sinon. <span class="fn-cost">O(1)</span></p>
+<p><strong>Ligne par ligne</strong></p>
+<pre><code class="language-c">int    ft_isprint(int c)              /* reçoit le code du caractère */
+{
+    return (c >= 32 && c <= 126);     /* espace jusqu'à '~' */
+}</code></pre>
+<p><strong>Exemple</strong> — <code>ft_isprint(' ')</code> → <code>1</code> · <code>ft_isprint('\n')</code> → <code>0</code> · <code>ft_isprint(127)</code> → <code>0</code>.</p>
+<ul><li>L'espace est imprimable ; les contrôles et <code>DEL</code> ne le sont pas.</li></ul>
+
+<h2 id="b-longueur-et-mémoire">B. Longueur et mémoire</h2>
+<p>Toutes ces fonctions raisonnent en <strong>octets</strong>, jamais en caractères ou en éléments.</p>
+<h3 id="ft_strlen"><code>ft_strlen</code></h3>
+<p><strong>Rôle</strong> — Parcourt la chaîne <code>s</code> jusqu'au <code>'\0'</code> et renvoie le nombre de caractères qui le précèdent, dans un <code>size_t</code>. <span class="fn-cost">O(n)</span></p>
+<p><strong>Ligne par ligne</strong></p>
+<pre><code class="language-c">size_t    ft_strlen(const char *s)    /* chaîne terminée par '\0' */
+{
+    size_t    i;                      /* compteur d'indices */
+
+    i = 0;                            /* premier caractère */
+    while (s[i])                      /* s'arrête sur '\0' */
+        i++;                          /* passe au suivant */
+    return (i);                       /* longueur = nombre de tours */
+}</code></pre>
+<p><strong>Exemple</strong> — <code>ft_strlen("hello")</code> → <code>5</code> · <code>ft_strlen("a\0b")</code> → <code>1</code>.</p>
+<ul><li>Pas de test <code>NULL</code> : <code>ft_strlen(NULL)</code> plante.</li><li><code>sizeof("hello")</code> vaut 6 : le <code>'\0'</code> est compté.</li></ul>
+
+<h3 id="ft_memset"><code>ft_memset</code></h3>
+<p><strong>Rôle</strong> — Écrit l'octet <code>c</code> dans les <code>n</code> premiers octets de la zone <code>s</code>. <code>c</code> est un <code>int</code>, mais seul son octet bas est conservé. Renvoie <code>s</code> pour permettre l'enchaînement. <span class="fn-cost">O(n)</span></p>
+<p><strong>Ligne par ligne</strong></p>
+<pre><code class="language-c">void    *ft_memset(void *s, int c, size_t n)
+{
+    unsigned char    *str;            /* vue octet de la zone */
+    size_t            i;              /* index d'écriture */
+
+    str = (unsigned char *) s;        /* cast pour écrire des octets */
+    i = 0;
+    while (i &lt; n)                     /* n octets à remplir */
+    {
+        str[i] = (unsigned char) c;   /* seul l'octet bas de c compte */
+        i++;
+    }
+    return (s);                       /* permet l'enchaînement */
+}</code></pre>
+<p><strong>Exemple</strong> — <code>ft_memset(buf, 'x', 4)</code> → <code>"xxxx"</code> · <code>ft_memset(buf, -1, 5)</code> → <code>0xFF</code> partout.</p>
+<ul><li>Remplit des octets : <code>ft_memset(tab, 1, n)</code> ne met pas des <code>int</code> à 1.</li></ul>
+
 <h3 id="ft_bzero"><code>ft_bzero</code></h3>
-<p><strong>Fichier</strong> : <code>ft_bzero.c</code></p>
-<pre><code class="language-c">void    ft_bzero(void *s, size_t n);
-</code></pre>
-<p><strong>Rôle</strong> : mettre à zéro les <code>n</code> premiers octets de <code>s</code>.</p>
-<p><strong>Paramètres</strong> : <code>s</code> — zone à zéroter ; <code>n</code> — nombre d&#39;octets.</p>
-<p><strong>Retour</strong> : aucun.</p>
-<p><strong>Algorithme</strong> : appel direct à <code>ft_memset(s, 0, n)</code>.</p>
+<p><strong>Rôle</strong> — Met à <code>0</code> les <code>n</code> premiers octets de la zone <code>s</code>. C'est un <code>ft_memset(s, 0, n)</code> qui ne renvoie rien. <span class="fn-cost">O(n)</span></p>
+<p><strong>Ligne par ligne</strong></p>
 <pre><code class="language-c">void    ft_bzero(void *s, size_t n)
 {
-    ft_memset(s, 0, n);
-}
-</code></pre>
-<p>Le fichier contient aussi, en commentaire, une version manuelle qui parcourt
-les octets avec un <code>unsigned char *</code>. Les deux sont équivalentes.</p>
-<p><strong>Exemple</strong> :</p>
-<pre><code class="language-c">char    buf[4] = &quot;abc&quot;;
+    ft_memset(s, 0, n);               /* délègue : n octets à zéro */
+}</code></pre>
+<p><strong>Exemple</strong> — <code>ft_bzero(buf, 3)</code> → <code>buf[0..2] == 0</code>.</p>
+<ul><li>Le fichier contient aussi une version manuelle en commentaire, équivalente.</li><li>Ne renvoie rien, contrairement à <code>ft_memset</code>.</li></ul>
 
-ft_bzero(buf, 3);
-/* buf[0] == buf[1] == buf[2] == 0 */
-</code></pre>
-<p><strong>Cas limites / pièges</strong> :</p>
-<ul>
-<li><code>n == 0</code> : aucun effet ; la fonction ne déréférence pas <code>s</code> dans ce cas.</li>
-<li><code>ft_bzero</code> est souvent utilisée pour initialiser une structure allouée.</li>
-<li>La fonction dépend de <code>ft_memset</code> : si on compile <code>ft_bzero.c</code> seul avec son
-<code>main</code>, il faut aussi compiler <code>ft_memset.c</code> ou lier <code>libft.a</code>.</li>
-</ul>
-<p><strong>Complexité</strong> : <code>O(n)</code>.</p>
 <h3 id="ft_memcpy"><code>ft_memcpy</code></h3>
-<p><strong>Fichier</strong> : <code>ft_memcpy.c</code></p>
-<pre><code class="language-c">void    *ft_memcpy(void *dst, const void *src, size_t n);
-</code></pre>
-<p><strong>Rôle</strong> : copier <code>n</code> octets de <code>src</code> vers <code>dst</code>.</p>
-<p><strong>Paramètres</strong> :</p>
-<table>
-<thead>
-<tr>
-<th>Nom</th>
-<th>Sens</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>dst</code></td>
-<td>destination (au moins <code>n</code> octets)</td>
-</tr>
-<tr>
-<td><code>src</code></td>
-<td>source (au moins <code>n</code> octets)</td>
-</tr>
-<tr>
-<td><code>n</code></td>
-<td>nombre d&#39;octets à copier</td>
-</tr>
-</tbody></table>
-<p><strong>Retour</strong> : <code>dst</code>.</p>
-<p><strong>Algorithme</strong> :</p>
-<ol>
-<li>caster <code>dst</code> et <code>src</code> en <code>unsigned char *</code> ;</li>
-<li>copier l&#39;octet <code>i</code> pour <code>i</code> de 0 à <code>n - 1</code> ;</li>
-<li>renvoyer <code>dst</code>.</li>
-</ol>
-<pre><code class="language-c">d = (unsigned char *) dst;
-s = (unsigned char *) src;
-i = 0;
-while (i &lt; num)
+<p><strong>Rôle</strong> — Copie <code>n</code> octets depuis <code>src</code> vers <code>dest</code>, sans se préoccuper d'un <code>'\0'</code>. Renvoie <code>dest</code> ; les deux zones ne doivent pas se chevaucher. <span class="fn-cost">O(n)</span></p>
+<p><strong>Ligne par ligne</strong></p>
+<pre><code class="language-c">void    *ft_memcpy(void *dest, const void *src, size_t n)
 {
-    d[i] = s[i];
-    i++;
-}
-return (dst);
-</code></pre>
-<p><strong>Exemple</strong> :</p>
-<pre><code class="language-c">char    dst[6];
+    unsigned char    *d;              /* destination en octets */
+    unsigned char    *s;              /* source en octets */
+    size_t            i;              /* index de copie */
 
-ft_memcpy(dst, &quot;hello&quot;, 6);   /* copie aussi le &#39;\0&#39; */
-ft_putendl_fd(dst, 1);        /* hello */
-</code></pre>
-<p><strong>Cas limites / pièges</strong> :</p>
-<ul>
-<li><strong>Chevauchement interdit</strong> : si <code>dst</code> et <code>src</code> se chevauchent, utiliser
-<code>ft_memmove</code>.</li>
-<li>Ne s&#39;arrête pas à <code>&#39;\0&#39;</code> : <code>n</code> est une taille en octets.</li>
-<li><code>n == 0</code> : aucun octet copié, <code>dst</code> renvoyé.</li>
-<li><code>dst</code> et <code>src</code> doivent être valides pour <code>n</code> octets.</li>
-<li>Le cast en <code>unsigned char *</code> évite les problèmes de signe et autorise la
-copie de n&#39;importe quel type d&#39;objet.</li>
-<li><code>src</code> est <code>const</code> : la fonction ne le modifie pas.</li>
-</ul>
-<p><strong>Complexité</strong> : <code>O(n)</code>.</p>
-<h3 id="ft_memmove"><code>ft_memmove</code></h3>
-<p><strong>Fichier</strong> : <code>ft_memmove.c</code></p>
-<pre><code class="language-c">void    *ft_memmove(void *dst, const void *src, size_t n);
-</code></pre>
-<p><strong>Rôle</strong> : copier <code>n</code> octets de <code>src</code> vers <code>dst</code>, même si les zones se
-chevauchent.</p>
-<p><strong>Paramètres</strong> : identiques à <code>ft_memcpy</code>.</p>
-<p><strong>Retour</strong> : <code>dst</code>.</p>
-<p><strong>Algorithme</strong> :</p>
-<ol>
-<li>caster en <code>unsigned char *</code> ;</li>
-<li>si <code>dst == src</code> ou <code>n == 0</code>, renvoyer <code>dst</code> ;</li>
-<li>si <code>dst &lt; src</code>, copier de gauche à droite ;</li>
-<li>sinon, se placer à la fin des deux zones et copier de droite à gauche.</li>
-</ol>
-<pre><code class="language-c">if (d == s || n == 0)
-    return (dst);
-if (d &lt; s)
-    while (n--)
-        *d++ = *s++;
-else
-{
-    d += n;
-    s += n;
-    while (n--)
-        *--d = *--s;
-}
-return (dst);
-</code></pre>
-<p><strong>Exemple</strong> :</p>
-<pre><code class="language-c">char    str[8] = &quot;abcdef&quot;;
-
-ft_memmove(str + 2, str, 3);
-/* str = &quot;ababcf&quot; : &quot;abc&quot; est recopié à partir de l&#39;indice 2 */
-</code></pre>
-<p><strong>Cas limites / pièges</strong> :</p>
-<ul>
-<li>La copie arrière est indispensable quand <code>dst &gt; src</code> : sinon on écrase des
-octets pas encore lus.</li>
-<li><code>d &lt; s</code> compare des pointeurs ; le standard ne définit <code>&lt;</code> que dans un même
-tableau. En pratique, c&#39;est une comparaison d&#39;adresses sur les plateformes
-ciblées.</li>
-<li><code>n == 0</code> est sûr même avec des pointeurs non valides.</li>
-<li>Comme <code>memcpy</code>, la fonction ne connaît pas la taille réelle des buffers.</li>
-<li><code>dst == src</code> : rien à faire, renvoyer <code>dst</code>.</li>
-</ul>
-<p><strong>Complexité</strong> : <code>O(n)</code>.</p>
-<h3 id="ft_memchr"><code>ft_memchr</code></h3>
-<p><strong>Fichier</strong> : <code>ft_memchr.c</code></p>
-<pre><code class="language-c">void    *ft_memchr(const void *s, int c, size_t n);
-</code></pre>
-<p><strong>Rôle</strong> : chercher la première occurrence de l&#39;octet <code>c</code> dans les <code>n</code>
-premiers octets de <code>s</code>.</p>
-<p><strong>Paramètres</strong> :</p>
-<table>
-<thead>
-<tr>
-<th>Nom</th>
-<th>Sens</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>s</code></td>
-<td>zone mémoire à parcourir</td>
-</tr>
-<tr>
-<td><code>c</code></td>
-<td>octet recherché (converti en <code>unsigned char</code>)</td>
-</tr>
-<tr>
-<td><code>n</code></td>
-<td>nombre d&#39;octets à examiner</td>
-</tr>
-</tbody></table>
-<p><strong>Retour</strong> : pointeur vers l&#39;octet trouvé, ou <code>NULL</code>.</p>
-<p><strong>Algorithme</strong> :</p>
-<ol>
-<li>caster <code>s</code> en <code>unsigned char *</code> ;</li>
-<li>pour <code>i</code> de 0 à <code>n - 1</code>, comparer <code>str[i]</code> à <code>(unsigned char)c</code> ;</li>
-<li>en cas d&#39;égalité, renvoyer <code>&amp;str[i]</code> (converti en <code>void *</code>) ;</li>
-<li>sinon, renvoyer <code>NULL</code>.</li>
-</ol>
-<pre><code class="language-c">while (i &lt; n)
-{
-    if (str[i] == (unsigned char) c)
-        return ((void *) &amp;str[i]);
-    i++;
-}
-return (0);
-</code></pre>
-<p><strong>Exemple</strong> :</p>
-<pre><code class="language-c">char    s[] = &quot;ab\0cd&quot;;
-
-ft_memchr(s, &#39;c&#39;, 5);   /* pointe sur &#39;c&#39;, après le &#39;\0&#39; */
-ft_memchr(s, &#39;z&#39;, 5);   /* NULL */
-ft_memchr(s, &#39;\0&#39;, 5);  /* pointe sur le premier &#39;\0&#39; */
-</code></pre>
-<p><strong>Cas limites / pièges</strong> :</p>
-<ul>
-<li>Ne s&#39;arrête pas à <code>&#39;\0&#39;</code> : c&#39;est une recherche binaire.</li>
-<li><code>n == 0</code> renvoie <code>NULL</code>.</li>
-<li>Le retour est un <code>void *</code> : caster avant de l&#39;utiliser.</li>
-<li>Le pointeur retourné pointe <strong>dans</strong> <code>s</code> : ne pas le libérer.</li>
-<li><code>(unsigned char)c</code> est important pour <code>c = -1</code> ou <code>c = 0xFF</code>.</li>
-</ul>
-<p><strong>Complexité</strong> : <code>O(n)</code>.</p>
-<h3 id="ft_memcmp"><code>ft_memcmp</code></h3>
-<p><strong>Fichier</strong> : <code>ft_memcmp.c</code></p>
-<pre><code class="language-c">int    ft_memcmp(const void *s1, const void *s2, size_t n);
-</code></pre>
-<p><strong>Rôle</strong> : comparer les <code>n</code> premiers octets de deux zones mémoire.</p>
-<p><strong>Paramètres</strong> : <code>s1</code>, <code>s2</code> — zones à comparer ; <code>n</code> — nombre d&#39;octets.</p>
-<p><strong>Retour</strong> :</p>
-<ul>
-<li><code>0</code> si les <code>n</code> octets sont identiques ;</li>
-<li>une valeur <code>&lt; 0</code> si le premier octet différent de <code>s1</code> est inférieur ;</li>
-<li>une valeur <code>&gt; 0</code> sinon.</li>
-</ul>
-<p><strong>Algorithme</strong> :</p>
-<ol>
-<li>caster en <code>const unsigned char *</code> ;</li>
-<li>tant que <code>n</code> est non nul :<ul>
-<li>comparer <code>*str1</code> et <code>*str2</code> ;</li>
-<li>si différents, renvoyer <code>*str1 - *str2</code> ;</li>
-<li>avancer les deux pointeurs ;</li>
-<li>décrémenter <code>n</code> ;</li>
-</ul>
-</li>
-<li>renvoyer <code>0</code>.</li>
-</ol>
-<pre><code class="language-c">while (n--)
-{
-    if (*str1 != *str2)
-        return (*str1 - *str2);
-    str1++;
-    str2++;
-}
-return (0);
-</code></pre>
-<p><strong>Exemple</strong> :</p>
-<pre><code class="language-c">ft_memcmp(&quot;abc&quot;, &quot;abc&quot;, 3);   /* 0 */
-ft_memcmp(&quot;abc&quot;, &quot;abd&quot;, 3);   /* &lt; 0 */
-ft_memcmp(&quot;abd&quot;, &quot;abc&quot;, 3);   /* &gt; 0 */
-ft_memcmp(&quot;ab\0c&quot;, &quot;ab\0d&quot;, 4); /* compare après le &#39;\0&#39; : &lt; 0 */
-</code></pre>
-<p><strong>Cas limites / pièges</strong> :</p>
-<ul>
-<li>Seul le <strong>signe</strong> du retour est garanti par le standard, pas la valeur
-exacte.</li>
-<li>Ne s&#39;arrête pas à <code>&#39;\0&#39;</code>, contrairement à <code>ft_strncmp</code>.</li>
-<li><code>n == 0</code> renvoie toujours <code>0</code>.</li>
-<li>La comparaison est faite sur des <code>unsigned char</code> : <code>0xFF</code> est supérieur à
-<code>0x01</code>, pas négatif.</li>
-<li>L&#39;ordre des arguments est important : le signe indique qui est « plus
-petit » lexicographiquement.</li>
-</ul>
-<p><strong>Complexité</strong> : <code>O(n)</code>.</p>
-<h2 id="c-chaînes-bornées-et-recherche">C. Chaînes bornées et recherche</h2>
-<h3 id="ft_strlcpy"><code>ft_strlcpy</code></h3>
-<p><strong>Fichier</strong> : <code>ft_strlcpy.c</code></p>
-<pre><code class="language-c">size_t    ft_strlcpy(char *dst, const char *src, size_t size);
-</code></pre>
-<p><strong>Rôle</strong> : copier <code>src</code> dans <code>dst</code> en respectant la taille du buffer.</p>
-<p><strong>Paramètres</strong> :</p>
-<table>
-<thead>
-<tr>
-<th>Nom</th>
-<th>Sens</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>dst</code></td>
-<td>buffer de destination</td>
-</tr>
-<tr>
-<td><code>src</code></td>
-<td>chaîne source terminée par <code>&#39;\0&#39;</code></td>
-</tr>
-<tr>
-<td><code>size</code></td>
-<td>taille totale du buffer <code>dst</code></td>
-</tr>
-</tbody></table>
-<p><strong>Retour</strong> : <code>ft_strlen(src)</code>, la longueur de la source.</p>
-<p><strong>Algorithme</strong> :</p>
-<ol>
-<li>si <code>size == 0</code>, renvoyer <code>ft_strlen(src)</code> sans toucher <code>dst</code> ;</li>
-<li>copier les caractères de <code>src</code> tant que <code>src[i]</code> et <code>i &lt; size - 1</code> ;</li>
-<li>écrire <code>&#39;\0&#39;</code> à <code>dst[i]</code> ;</li>
-<li>renvoyer <code>ft_strlen(src)</code>.</li>
-</ol>
-<pre><code class="language-c">if (dstsize == 0)
-    return (ft_strlen(src));
-i = 0;
-while (src[i] &amp;&amp; i &lt; dstsize - 1)
-{
-    dst[i] = src[i];
-    i++;
-}
-dst[i] = &#39;\0&#39;;
-return (ft_strlen(src));
-</code></pre>
-<p><strong>Exemple</strong> :</p>
-<pre><code class="language-c">char    dst[6];
-
-ft_strlcpy(dst, &quot;hello&quot;, 6);   /* dst = &quot;hello&quot;, retour 5 */
-ft_strlcpy(dst, &quot;hello&quot;, 5);   /* dst = &quot;hell&quot;,  retour 5 (tronqué) */
-</code></pre>
-<p><strong>Cas limites / pièges</strong> :</p>
-<ul>
-<li><code>size</code> est la taille <strong>totale</strong>, pas le nombre de caractères à copier.</li>
-<li><code>size &gt; 0</code> garantit un <code>&#39;\0&#39;</code> final.</li>
-<li><code>size == 0</code> ne doit pas écrire dans <code>dst</code> ; c&#39;est le cas ici.</li>
-<li><code>src</code> doit être terminée par <code>&#39;\0&#39;</code>, sinon <code>ft_strlen</code> lit hors zone.</li>
-<li><code>dst</code> doit être valide pour <code>size</code> octets (quand <code>size &gt; 0</code>).</li>
-<li>Détection de troncature : <code>retour &gt;= size</code> (pour <code>size &gt; 0</code>).</li>
-<li>L&#39;implémentation parcourt <code>src</code> deux fois (copie + <code>strlen</code>) : <code>O(2n)</code>.</li>
-</ul>
-<p><strong>Complexité</strong> : <code>O(n)</code>.</p>
-<h3 id="ft_strlcat"><code>ft_strlcat</code></h3>
-<p><strong>Fichier</strong> : <code>ft_strlcat.c</code></p>
-<pre><code class="language-c">size_t    ft_strlcat(char *dst, const char *src, size_t size);
-</code></pre>
-<p><strong>Rôle</strong> : concaténer <code>src</code> à la fin de <code>dst</code> en respectant la taille totale
-du buffer.</p>
-<p><strong>Paramètres</strong> :</p>
-<table>
-<thead>
-<tr>
-<th>Nom</th>
-<th>Sens</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>dst</code></td>
-<td>chaîne destination, terminée par <code>&#39;\0&#39;</code></td>
-</tr>
-<tr>
-<td><code>src</code></td>
-<td>chaîne à ajouter</td>
-</tr>
-<tr>
-<td><code>size</code></td>
-<td>taille totale du buffer <code>dst</code></td>
-</tr>
-</tbody></table>
-<p><strong>Retour</strong> : <code>ft_strlen(dst) + ft_strlen(src)</code> si <code>dst</code> a pu être parcouru
-jusqu&#39;à son terminateur avant <code>size</code> ; sinon <code>size + ft_strlen(src)</code>.</p>
-<p><strong>Algorithme</strong> :</p>
-<ol>
-<li>calculer <code>dst_len = ft_strlen(dst)</code> et <code>src_len = ft_strlen(src)</code> ;</li>
-<li>si <code>dst_len &gt;= size</code>, renvoyer <code>size + src_len</code> sans écrire ;</li>
-<li>copier <code>src[i]</code> à <code>dst[dst_len + i]</code> tant que <code>src[i]</code> et
-<code>dst_len + i &lt; size - 1</code> ;</li>
-<li>écrire <code>&#39;\0&#39;</code> après la copie ;</li>
-<li>renvoyer <code>dst_len + src_len</code>.</li>
-</ol>
-<pre><code class="language-c">dst_len = ft_strlen(dst);
-src_len = ft_strlen(src);
-if (dst_len &gt;= size)
-    return (size + src_len);
-i = 0;
-while (src[i] &amp;&amp; dst_len + i &lt; size - 1)
-{
-    dst[dst_len + i] = src[i];
-    i++;
-}
-dst[dst_len + i] = &#39;\0&#39;;
-return (dst_len + src_len);
-</code></pre>
-<p><strong>Exemple</strong> :</p>
-<pre><code class="language-c">char    dst[10] = &quot;hello&quot;;
-
-ft_strlcat(dst, &quot;42&quot;, 10);   /* dst = &quot;hello42&quot;, retour 7 */
-</code></pre>
-<p><strong>Cas limites / pièges</strong> :</p>
-<ul>
-<li><code>dst</code> doit être une chaîne valide terminée par <code>&#39;\0&#39;</code>. L&#39;implémentation
-appelle <code>ft_strlen(dst)</code> <strong>avant</strong> de tester <code>size</code>, donc même <code>size == 0</code>
-exige un <code>dst</code> valide.</li>
-<li><code>size</code> est la taille totale du buffer, pas l&#39;espace restant.</li>
-<li>Si <code>dst_len &gt;= size</code>, aucune écriture n&#39;a lieu et le retour vaut
-<code>size + src_len</code> (convention <code>strlcat</code>).</li>
-<li>Le retour peut dépasser <code>size</code> : c&#39;est le signe d&#39;une troncature.</li>
-<li><code>src</code> et <code>dst</code> ne doivent pas se chevaucher.</li>
-<li>Un <code>size</code> mal calculé (<code>sizeof(pointeur)</code> au lieu de <code>sizeof(tableau)</code>)
-provoque une troncature ou un débordement.</li>
-</ul>
-<p><strong>Complexité</strong> : <code>O(dst_len + src_len)</code>.</p>
-<h3 id="ft_strchr"><code>ft_strchr</code></h3>
-<p><strong>Fichier</strong> : <code>ft_strchr.c</code></p>
-<pre><code class="language-c">char    *ft_strchr(const char *s, int c);
-</code></pre>
-<p><strong>Rôle</strong> : trouver la première occurrence de <code>c</code> dans la chaîne <code>s</code>.</p>
-<p><strong>Paramètres</strong> : <code>s</code> — chaîne terminée par <code>&#39;\0&#39;</code> ; <code>c</code> — caractère cherché.</p>
-<p><strong>Retour</strong> : pointeur sur la première occurrence, ou <code>NULL</code>.</p>
-<p><strong>Algorithme</strong> :</p>
-<ol>
-<li>parcourir <code>s</code> tant que <code>*str</code> est non nul ;</li>
-<li>si <code>*str == (char)c</code>, renvoyer <code>str</code> ;</li>
-<li>après la boucle, si <code>c == &#39;\0&#39;</code>, renvoyer <code>str</code> (le terminateur) ;</li>
-<li>sinon, renvoyer <code>NULL</code>.</li>
-</ol>
-<pre><code class="language-c">while (*str)
-{
-    if (*str == (char) c)
-        return ((char *) str);
-    str++;
-}
-if (c == &#39;\0&#39;)
-    return ((char *) str);
-return (0);
-</code></pre>
-<p><strong>Exemple</strong> :</p>
-<pre><code class="language-c">ft_strchr(&quot;hello&quot;, &#39;l&#39;);   /* pointe sur le premier &#39;l&#39; */
-ft_strchr(&quot;hello&quot;, &#39;z&#39;);   /* NULL */
-ft_strchr(&quot;hello&quot;, &#39;\0&#39;);  /* pointe sur le &#39;\0&#39; final */
-</code></pre>
-<p><strong>Cas limites / pièges</strong> :</p>
-<ul>
-<li><code>c == &#39;\0&#39;</code> renvoie toujours un pointeur vers la fin de la chaîne, pas
-<code>NULL</code>.</li>
-<li>Le <code>int c</code> est converti en <code>char</code> : <code>&#39;l&#39; + 256</code> retrouve <code>&#39;l&#39;</code>.</li>
-<li>Le pointeur retourné pointe dans <code>s</code>, il ne faut pas le libérer.</li>
-<li><code>s</code> doit être terminée par <code>&#39;\0&#39;</code>.</li>
-<li>Le cast <code>(char *)</code> retire le <code>const</code> pour respecter le prototype.</li>
-</ul>
-<p><strong>Complexité</strong> : <code>O(n)</code>.</p>
-<h3 id="ft_strrchr"><code>ft_strrchr</code></h3>
-<p><strong>Fichier</strong> : <code>ft_strrchr.c</code></p>
-<pre><code class="language-c">char    *ft_strrchr(const char *s, int c);
-</code></pre>
-<p><strong>Rôle</strong> : trouver la dernière occurrence de <code>c</code> dans <code>s</code>.</p>
-<p><strong>Paramètres</strong> : identiques à <code>ft_strchr</code>.</p>
-<p><strong>Retour</strong> : pointeur sur la dernière occurrence, ou <code>NULL</code>.</p>
-<p><strong>Algorithme</strong> :</p>
-<ol>
-<li>initialiser <code>last</code> à <code>NULL</code> ;</li>
-<li>parcourir toute la chaîne ;</li>
-<li>à chaque égalité, mémoriser <code>s</code> dans <code>last</code> ;</li>
-<li>après la boucle, si <code>c == &#39;\0&#39;</code>, renvoyer la fin de chaîne ;</li>
-<li>sinon, renvoyer <code>last</code>.</li>
-</ol>
-<pre><code class="language-c">last = (0);
-while (*s)
-{
-    if (*s == (char) c)
-        last = s;
-    s++;
-}
-if (c == &#39;\0&#39;)
-    return ((char *) s);
-return ((char *) last);
-</code></pre>
-<p><strong>Exemple</strong> :</p>
-<pre><code class="language-c">ft_strrchr(&quot;hello&quot;, &#39;l&#39;);   /* pointe sur le second &#39;l&#39; */
-ft_strrchr(&quot;hello&quot;, &#39;h&#39;);   /* pointe sur &#39;h&#39; */
-ft_strrchr(&quot;hello&quot;, &#39;z&#39;);   /* NULL */
-</code></pre>
-<p><strong>Cas limites / pièges</strong> :</p>
-<ul>
-<li>La recherche de <code>&#39;\0&#39;</code> renvoie toujours la fin, même si d&#39;autres
-occurrences existent.</li>
-<li>Parcourt toute la chaîne, contrairement à <code>ft_strchr</code> qui peut s&#39;arrêter au
-premier match.</li>
-<li>Le pointeur retourné est dans <code>s</code> : ne pas le libérer.</li>
-</ul>
-<p><strong>Complexité</strong> : <code>O(n)</code>.</p>
-<h3 id="ft_strncmp"><code>ft_strncmp</code></h3>
-<p><strong>Fichier</strong> : <code>ft_strncmp.c</code></p>
-<pre><code class="language-c">int    ft_strncmp(const char *s1, const char *s2, size_t n);
-</code></pre>
-<p><strong>Rôle</strong> : comparer au plus <code>n</code> caractères de deux chaînes.</p>
-<p><strong>Paramètres</strong> : <code>s1</code>, <code>s2</code> — chaînes ; <code>n</code> — nombre maximal de caractères.</p>
-<p><strong>Retour</strong> :</p>
-<ul>
-<li><code>0</code> si les chaînes sont égales sur les <code>n</code> premiers caractères (ou avant le
-<code>&#39;\0&#39;</code>) ;</li>
-<li><code>&lt; 0</code> si <code>s1</code> est lexicographiquement inférieure ;</li>
-<li><code>&gt; 0</code> sinon.</li>
-</ul>
-<p><strong>Algorithme</strong> :</p>
-<ol>
-<li>parcourir tant que <code>i &lt; n</code>, <code>s1[i]</code> et <code>s2[i]</code> sont non nuls ;</li>
-<li>à la première différence, renvoyer <code>(unsigned char)s1[i] - (unsigned char)s2[i]</code> ;</li>
-<li>après la boucle, si <code>i &lt; n</code>, comparer les caractères courants (qui peuvent
-être des <code>&#39;\0&#39;</code>) ;</li>
-<li>sinon, renvoyer <code>0</code>.</li>
-</ol>
-<pre><code class="language-c">while (i &lt; n &amp;&amp; s1[i] &amp;&amp; s2[i])
-{
-    if (s1[i] != s2[i])
-        return ((unsigned char) s1[i] - (unsigned char) s2[i]);
-    i++;
-}
-if (i &lt; n)
-    return ((unsigned char) s1[i] - (unsigned char) s2[i]);
-return (0);
-</code></pre>
-<p><strong>Exemple</strong> :</p>
-<pre><code class="language-c">ft_strncmp(&quot;abc&quot;, &quot;abc&quot;, 3);   /* 0 */
-ft_strncmp(&quot;abc&quot;, &quot;abd&quot;, 3);   /* &lt; 0 */
-ft_strncmp(&quot;abc&quot;, &quot;abd&quot;, 2);   /* 0 : on s&#39;arrête avant &#39;c&#39;/&#39;d&#39; */
-ft_strncmp(&quot;abc&quot;, &quot;ab&quot;, 3);    /* &gt; 0 : &#39;c&#39; contre &#39;\0&#39; */
-</code></pre>
-<p><strong>Cas limites / pièges</strong> :</p>
-<ul>
-<li><code>n == 0</code> renvoie toujours <code>0</code>.</li>
-<li>La comparaison s&#39;arrête au <code>&#39;\0&#39;</code>, contrairement à <code>ft_memcmp</code>.</li>
-<li>Le retour compare des <code>unsigned char</code> : les octets ≥ 128 ne produisent pas
-de différence négative artificielle.</li>
-<li>Seul le signe du retour est significatif.</li>
-<li><code>n</code> peut être <code>SIZE_MAX</code> : la boucle s&#39;arrête de toute façon au <code>&#39;\0&#39;</code>.</li>
-</ul>
-<p><strong>Complexité</strong> : <code>O(min(n, longueur))</code>.</p>
-<h3 id="ft_strnstr"><code>ft_strnstr</code></h3>
-<p><strong>Fichier</strong> : <code>ft_strnstr.c</code></p>
-<pre><code class="language-c">char    *ft_strnstr(const char *haystack, const char *needle, size_t len);
-</code></pre>
-<p><strong>Rôle</strong> : chercher <code>needle</code> dans les <code>len</code> premiers caractères de
-<code>haystack</code>.</p>
-<p><strong>Paramètres</strong> :</p>
-<table>
-<thead>
-<tr>
-<th>Nom</th>
-<th>Sens</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>haystack</code></td>
-<td>chaîne dans laquelle chercher</td>
-</tr>
-<tr>
-<td><code>needle</code></td>
-<td>sous-chaîne recherchée</td>
-</tr>
-<tr>
-<td><code>len</code></td>
-<td>nombre maximal de caractères à examiner</td>
-</tr>
-</tbody></table>
-<p><strong>Retour</strong> : pointeur sur la première occurrence, ou <code>NULL</code>.</p>
-<p><strong>Algorithme</strong> :</p>
-<ol>
-<li>si <code>needle[0] == &#39;\0&#39;</code>, renvoyer <code>haystack</code> ;</li>
-<li>pour chaque position <code>i &lt; len</code> où <code>haystack[i]</code> est non nul :<ul>
-<li>comparer <code>needle[j]</code> et <code>haystack[i + j]</code> tant que
-<code>j &lt; len - i</code>, <code>needle[j]</code> non nul et les caractères égaux ;</li>
-<li>si <code>needle[j] == &#39;\0&#39;</code>, renvoyer <code>haystack + i</code> ;</li>
-</ul>
-</li>
-<li>sinon, renvoyer <code>NULL</code>.</li>
-</ol>
-<pre><code class="language-c">if (needle[0] == &#39;\0&#39;)
-    return ((char *) haystack);
-i = 0;
-while (i &lt; len &amp;&amp; haystack[i] != &#39;\0&#39;)
-{
-    j = 0;
-    while (j &lt; len - i &amp;&amp; needle[j] != &#39;\0&#39; &amp;&amp; haystack[i + j] == needle[j])
-        j++;
-    if (needle[j] == &#39;\0&#39;)
-        return ((char *) haystack + i);
-    i++;
-}
-return (0);
-</code></pre>
-<p><strong>Exemple</strong> :</p>
-<pre><code class="language-c">ft_strnstr(&quot;hello world&quot;, &quot;world&quot;, 11);   /* pointe sur &quot;world&quot; */
-ft_strnstr(&quot;hello world&quot;, &quot;world&quot;, 10);   /* NULL : trop court */
-ft_strnstr(&quot;hello world&quot;, &quot;&quot;, 0);         /* pointe sur &quot;hello world&quot; */
-ft_strnstr(&quot;aaab&quot;, &quot;aab&quot;, 4);             /* pointe sur le 2e &#39;a&#39; */
-</code></pre>
-<p><strong>Cas limites / pièges</strong> :</p>
-<ul>
-<li><code>needle</code> vide renvoie <code>haystack</code>, même si <code>len == 0</code>.</li>
-<li>La sous-chaîne doit tenir entièrement dans les <code>len</code> caractères.</li>
-<li><code>len - i</code> ne peut pas déborder : la boucle garantit <code>i &lt; len</code>.</li>
-<li>La recherche est naïve : <code>O(n·m)</code> dans le pire cas (ex. <code>&quot;aaaa...&quot;</code>).</li>
-<li>Le pointeur retourné pointe dans <code>haystack</code> : ne pas le libérer.</li>
-<li><code>haystack</code> et <code>needle</code> doivent être valides.</li>
-</ul>
-<p><strong>Complexité</strong> : <code>O(n·m)</code>.</p>
-<h3 id="ft_toupper"><code>ft_toupper</code></h3>
-<p><strong>Fichier</strong> : <code>ft_toupper.c</code></p>
-<pre><code class="language-c">int    ft_toupper(int c);
-</code></pre>
-<p><strong>Rôle</strong> : convertir une lettre minuscule ASCII en majuscule.</p>
-<p><strong>Paramètres</strong> : <code>c</code> — code du caractère.</p>
-<p><strong>Retour</strong> : la majuscule correspondante, ou <code>c</code> inchangé.</p>
-<p><strong>Algorithme</strong> :</p>
-<ol>
-<li>si <code>c</code> est entre <code>&#39;a&#39;</code> et <code>&#39;z&#39;</code>, renvoyer <code>c - &#39;a&#39; + &#39;A&#39;</code> ;</li>
-<li>sinon, renvoyer <code>c</code>.</li>
-</ol>
-<pre><code class="language-c">if (c &gt;= &#39;a&#39; &amp;&amp; c &lt;= &#39;z&#39;)
-    return (c - &#39;a&#39; + &#39;A&#39;);
-return (c);
-</code></pre>
-<p><strong>Exemple</strong> :</p>
-<pre><code class="language-c">ft_toupper(&#39;a&#39;);   /* &#39;A&#39; */
-ft_toupper(&#39;Z&#39;);   /* &#39;Z&#39; */
-ft_toupper(&#39;4&#39;);   /* &#39;4&#39; */
-ft_toupper(128);   /* 128 */
-</code></pre>
-<p><strong>Cas limites / pièges</strong> :</p>
-<ul>
-<li>Seules les lettres ASCII non accentuées sont converties.</li>
-<li>Les caractères déjà majuscules, les chiffres et la ponctuation sont
-inchangés.</li>
-<li>Le retour est un <code>int</code>, pas un <code>char</code> ; on peut le passer à
-<code>ft_putchar_fd</code> après conversion.</li>
-<li>La locale n&#39;est pas consultée.</li>
-</ul>
-<p><strong>Complexité</strong> : <code>O(1)</code>.</p>
-<h3 id="ft_tolower"><code>ft_tolower</code></h3>
-<p><strong>Fichier</strong> : <code>ft_tolower.c</code></p>
-<pre><code class="language-c">int    ft_tolower(int c);
-</code></pre>
-<p><strong>Rôle</strong> : convertir une lettre majuscule ASCII en minuscule.</p>
-<p><strong>Paramètres</strong> : <code>c</code> — code du caractère.</p>
-<p><strong>Retour</strong> : la minuscule correspondante, ou <code>c</code> inchangé.</p>
-<p><strong>Algorithme</strong> :</p>
-<ol>
-<li>si <code>c</code> est entre <code>&#39;A&#39;</code> et <code>&#39;Z&#39;</code>, renvoyer <code>c - &#39;A&#39; + &#39;a&#39;</code> ;</li>
-<li>sinon, renvoyer <code>c</code>.</li>
-</ol>
-<pre><code class="language-c">if (c &gt;= &#39;A&#39; &amp;&amp; c &lt;= &#39;Z&#39;)
-    return (c - &#39;A&#39; + &#39;a&#39;);
-return (c);
-</code></pre>
-<p><strong>Exemple</strong> :</p>
-<pre><code class="language-c">ft_tolower(&#39;A&#39;);   /* &#39;a&#39; */
-ft_tolower(&#39;z&#39;);   /* &#39;z&#39; */
-ft_tolower(&#39;!&#39;);   /* &#39;!&#39; */
-</code></pre>
-<p><strong>Cas limites / pièges</strong> :</p>
-<ul>
-<li>Mêmes limites que <code>ft_toupper</code> : ASCII uniquement.</li>
-<li>Ne modifie pas l&#39;argument (passage par valeur).</li>
-<li>Le retour est un <code>int</code>.</li>
-</ul>
-<p><strong>Complexité</strong> : <code>O(1)</code>.</p>
-<h2 id="d-conversion-et-allocation">D. Conversion et allocation</h2>
-<h3 id="ft_atoi"><code>ft_atoi</code></h3>
-<p><strong>Fichier</strong> : <code>ft_atoi.c</code></p>
-<pre><code class="language-c">int    ft_atoi(const char *str);
-</code></pre>
-<p><strong>Rôle</strong> : convertir le début d&#39;une chaîne en entier <code>int</code>.</p>
-<p><strong>Paramètres</strong> : <code>str</code> — chaîne à convertir.</p>
-<p><strong>Retour</strong> : la valeur entière lue, ou <code>0</code> si aucun chiffre n&#39;est trouvé.</p>
-<p><strong>Algorithme</strong> :</p>
-<ol>
-<li>ignorer les espaces blancs : codes 9 à 13 (<code>\t\n\v\f\r</code>) et espace (32) ;</li>
-<li>lire un signe <code>+</code> ou <code>-</code> optionnel ;</li>
-<li>accumuler les chiffres : <code>result = result * 10 + (str[i] - &#39;0&#39;)</code> ;</li>
-<li>s&#39;arrêter au premier caractère non chiffre ;</li>
-<li>renvoyer <code>result * sign</code>.</li>
-</ol>
-<pre><code class="language-c">sign = 1;
-result = 0;
-i = 0;
-while ((str[i] &gt;= 9 &amp;&amp; str[i] &lt;= 13) || str[i] == &#39; &#39;)
-    i++;
-if (str[i] == &#39;-&#39; || str[i] == &#39;+&#39;)
-{
-    if (str[i] == &#39;-&#39;)
-        sign = -1;
-    i++;
-}
-while (str[i] &gt;= &#39;0&#39; &amp;&amp; str[i] &lt;= &#39;9&#39;)
-{
-    result = result * 10 + (str[i] - &#39;0&#39;);
-    i++;
-}
-return (result * sign);
-</code></pre>
-<p><strong>Exemple</strong> :</p>
-<pre><code class="language-c">ft_atoi(&quot;42&quot;);           /* 42 */
-ft_atoi(&quot;  -42abc&quot;);     /* -42 */
-ft_atoi(&quot;+42&quot;);          /* 42 */
-ft_atoi(&quot;42 43&quot;);        /* 42 */
-ft_atoi(&quot;abc&quot;);          /* 0 */
-ft_atoi(&quot;&quot;);             /* 0 */
-ft_atoi(&quot;+-42&quot;);         /* 0 */
-</code></pre>
-<p><strong>Cas limites / pièges</strong> :</p>
-<ul>
-<li>Aucune détection de débordement : <code>ft_atoi(&quot;2147483648&quot;)</code> dépasse <code>INT_MAX</code>
-et provoque un comportement indéfini (en pratique, une valeur incohérente).</li>
-<li>Aucune indication d&#39;erreur : <code>&quot;0&quot;</code> et <code>&quot;abc&quot;</code> renvoient tous deux <code>0</code>.</li>
-<li><code>str == NULL</code> n&#39;est pas vérifié : déréférencement nul.</li>
-<li>Le signe doit précéder immédiatement les chiffres : <code>&quot; + 42&quot;</code> renvoie <code>0</code>.</li>
-<li>Le comportement s&#39;arrête au premier caractère non chiffre, y compris un
-second signe.</li>
-</ul>
-<p><strong>Complexité</strong> : <code>O(n)</code>, où <code>n</code> est la longueur du préfixe analysé.</p>
-<h3 id="ft_strdup"><code>ft_strdup</code></h3>
-<p><strong>Fichier</strong> : <code>ft_strdup.c</code></p>
-<pre><code class="language-c">char    *ft_strdup(const char *s);
-</code></pre>
-<p><strong>Rôle</strong> : créer une copie allouée de la chaîne <code>s</code>.</p>
-<p><strong>Paramètres</strong> : <code>s</code> — chaîne à dupliquer.</p>
-<p><strong>Retour</strong> : nouvelle chaîne allouée, ou <code>NULL</code> si <code>malloc</code> échoue.</p>
-<p><strong>Algorithme</strong> :</p>
-<ol>
-<li>calculer <code>len = ft_strlen(s)</code> ;</li>
-<li>allouer <code>len + 1</code> octets ;</li>
-<li>si l&#39;allocation échoue, renvoyer <code>NULL</code> ;</li>
-<li>copier avec <code>ft_strlcpy(ptr, s, len + 1)</code> ;</li>
-<li>renvoyer <code>ptr</code>.</li>
-</ol>
-<pre><code class="language-c">len = ft_strlen(s);
-ptr = (char *) malloc(len + 1);
-if (!ptr)
-    return (NULL);
-ft_strlcpy(ptr, s, len + 1);
-return (ptr);
-</code></pre>
-<p><strong>Exemple</strong> :</p>
-<pre><code class="language-c">char    *copy = ft_strdup(&quot;hello&quot;);
-
-if (copy)
-{
-    ft_putendl_fd(copy, 1);
-    free(copy);
-}
-</code></pre>
-<p><strong>Cas limites / pièges</strong> :</p>
-<ul>
-<li><code>s == NULL</code> n&#39;est pas vérifié : <code>ft_strlen(NULL)</code> plante.</li>
-<li>Le <code>+ 1</code> est indispensable pour le <code>&#39;\0&#39;</code>.</li>
-<li>L&#39;appelant est propriétaire de la copie et doit la libérer.</li>
-<li>La copie est indépendante : modifier <code>copy</code> ne modifie pas <code>s</code> (sauf si <code>s</code>
-est un littéral, qui ne doit pas être modifié de toute façon).</li>
-</ul>
-<p><strong>Complexité</strong> : <code>O(n)</code>.</p>
-<h3 id="ft_calloc"><code>ft_calloc</code></h3>
-<p><strong>Fichier</strong> : <code>ft_calloc.c</code></p>
-<pre><code class="language-c">void    *ft_calloc(size_t count, size_t size);
-</code></pre>
-<p><strong>Rôle</strong> : allouer <code>count</code> éléments de <code>size</code> octets et les initialiser à zéro.</p>
-<p><strong>Paramètres</strong> :</p>
-<table>
-<thead>
-<tr>
-<th>Nom</th>
-<th>Sens</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>count</code></td>
-<td>nombre d&#39;éléments</td>
-</tr>
-<tr>
-<td><code>size</code></td>
-<td>taille d&#39;un élément en octets</td>
-</tr>
-</tbody></table>
-<p><strong>Retour</strong> : pointeur vers la zone allouée, ou <code>NULL</code> si l&#39;allocation échoue
-ou si le produit déborde.</p>
-<p><strong>Algorithme</strong> :</p>
-<ol>
-<li>si <code>size != 0</code> et <code>count &gt; SIZE_MAX / size</code>, renvoyer <code>NULL</code> ;</li>
-<li>calculer <code>total = count * size</code> ;</li>
-<li><code>malloc(total)</code> ; si échec, renvoyer <code>NULL</code> ;</li>
-<li><code>ft_bzero(ptr, total)</code> ;</li>
-<li>renvoyer <code>ptr</code>.</li>
-</ol>
-<pre><code class="language-c">if (size != 0 &amp;&amp; count &gt; ((size_t)-1) / size)
-    return (NULL);
-total = count * size;
-ptr = malloc(total);
-if (!ptr)
-    return (NULL);
-ft_bzero(ptr, total);
-return (ptr);
-</code></pre>
-<p><strong>Exemple</strong> :</p>
-<pre><code class="language-c">int    *tab = ft_calloc(5, sizeof(int));
-
-if (tab)
-{
-    /* les 5 entiers valent 0 */
-    free(tab);
-}
-</code></pre>
-<p><strong>Cas limites / pièges</strong> :</p>
-<ul>
-<li><code>ft_calloc(0, 0)</code> et <code>ft_calloc(0, 5)</code> dépendent de <code>malloc(0)</code> : glibc
-renvoie un pointeur unique libérable, d&#39;autres implémentations peuvent
-renvoyer <code>NULL</code>. Le testeur du projet s&#39;attend à un pointeur non nul sur
-glibc.</li>
-<li>La vérification de débordement est essentielle : sans elle,
-<code>count * size</code> serait tronqué et <code>ft_bzero</code> écrirait hors zone.</li>
-<li><code>ft_bzero</code> nécessite <code>ft_memset</code> (via la bibliothèque).</li>
-<li>Le cast de <code>malloc</code> est inutile en C mais présent.</li>
-<li><code>calloc</code> initialise à zéro <strong>les octets</strong>, ce qui donne bien <code>0</code> pour les
-types entiers, mais pas nécessairement pour les pointeurs (même si <code>NULL</code>
-est souvent représenté par zéro).</li>
-</ul>
-<p><strong>Complexité</strong> : <code>O(count * size)</code> à cause de la mise à zéro.</p>
-<h2 id="e-fonctions-supplémentaires">E. Fonctions supplémentaires</h2>
-<h3 id="ft_substr"><code>ft_substr</code></h3>
-<p><strong>Fichier</strong> : <code>ft_substr.c</code></p>
-<pre><code class="language-c">char    *ft_substr(char const *s, unsigned int start, size_t len);
-</code></pre>
-<p><strong>Rôle</strong> : extraire et allouer une sous-chaîne de <code>s</code>.</p>
-<p><strong>Paramètres</strong> :</p>
-<table>
-<thead>
-<tr>
-<th>Nom</th>
-<th>Sens</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>s</code></td>
-<td>chaîne source</td>
-</tr>
-<tr>
-<td><code>start</code></td>
-<td>indice du premier caractère à inclure</td>
-</tr>
-<tr>
-<td><code>len</code></td>
-<td>longueur maximale de la sous-chaîne</td>
-</tr>
-</tbody></table>
-<p><strong>Retour</strong> : nouvelle chaîne allouée, ou <code>NULL</code> si <code>s</code> est nul ou si
-l&#39;allocation échoue.</p>
-<p><strong>Algorithme</strong> :</p>
-<ol>
-<li>si <code>s == NULL</code>, renvoyer <code>NULL</code> ;</li>
-<li>calculer <code>s_len = ft_strlen(s)</code> ;</li>
-<li>si <code>start &gt;= s_len</code>, renvoyer <code>ft_strdup(&quot;&quot;)</code> (chaîne vide allouée) ;</li>
-<li>si <code>len &gt; s_len - start</code>, réduire <code>len</code> à <code>s_len - start</code> ;</li>
-<li>allouer <code>len + 1</code> ;</li>
-<li>copier avec <code>ft_strlcpy(substr, s + start, len + 1)</code> ;</li>
-<li>renvoyer <code>substr</code>.</li>
-</ol>
-<pre><code class="language-c">if (!s)
-    return (NULL);
-s_len = ft_strlen(s);
-if (start &gt;= s_len)
-    return (ft_strdup(&quot;&quot;));
-if (len &gt; s_len - start)
-    len = s_len - start;
-substr = (char *) malloc((len + 1) * sizeof(char));
-if (!substr)
-    return (NULL);
-ft_strlcpy(substr, s + start, len + 1);
-return (substr);
-</code></pre>
-<p><strong>Exemple</strong> :</p>
-<pre><code class="language-c">char    *sub = ft_substr(&quot;hello world&quot;, 6, 5);
-
-/* sub = &quot;world&quot; */
-free(sub);
-</code></pre>
-<p><strong>Cas limites / pièges</strong> :</p>
-<ul>
-<li><code>start</code> hors chaîne (<code>&gt;= strlen(s)</code>) renvoie une chaîne vide allouée, pas
-<code>NULL</code>.</li>
-<li><code>len == 0</code> renvoie une chaîne vide allouée.</li>
-<li><code>len</code> trop grand est ramené à la fin de la chaîne.</li>
-<li>Le <code>start</code> est un <code>unsigned int</code> : un <code>start</code> négatif passé par conversion
-devient une grande valeur, donc une chaîne vide.</li>
-<li>L&#39;appelant doit libérer le résultat.</li>
-<li>Si <code>ft_strdup(&quot;&quot;)</code> échoue, la fonction renvoie <code>NULL</code> (cas rare mais
-possible).</li>
-</ul>
-<p><strong>Complexité</strong> : <code>O(n)</code>.</p>
-<h3 id="ft_strjoin"><code>ft_strjoin</code></h3>
-<p><strong>Fichier</strong> : <code>ft_strjoin.c</code></p>
-<pre><code class="language-c">char    *ft_strjoin(char const *s1, char const *s2);
-</code></pre>
-<p><strong>Rôle</strong> : concaténer <code>s1</code> et <code>s2</code> dans une nouvelle chaîne allouée.</p>
-<p><strong>Paramètres</strong> : <code>s1</code>, <code>s2</code> — chaînes à concaténer.</p>
-<p><strong>Retour</strong> : nouvelle chaîne, ou <code>NULL</code> si un argument est nul ou si
-l&#39;allocation échoue.</p>
-<p><strong>Algorithme</strong> :</p>
-<ol>
-<li>si <code>s1 == NULL</code> ou <code>s2 == NULL</code>, renvoyer <code>NULL</code> ;</li>
-<li>calculer <code>len1</code> et <code>len2</code> ;</li>
-<li>allouer <code>len1 + len2 + 1</code> ;</li>
-<li>copier <code>s1</code> avec <code>ft_memcpy</code> ;</li>
-<li>copier <code>s2</code> à la suite ;</li>
-<li>écrire <code>&#39;\0&#39;</code> ;</li>
-<li>renvoyer la chaîne.</li>
-</ol>
-<pre><code class="language-c">len1 = ft_strlen(s1);
-len2 = ft_strlen(s2);
-joined_str = (char *) malloc((len1 + len2 + 1) * sizeof(char));
-if (!joined_str)
-    return (NULL);
-ft_memcpy(joined_str, s1, len1);
-ft_memcpy(joined_str + len1, s2, len2);
-joined_str[len1 + len2] = &#39;\0&#39;;
-return (joined_str);
-</code></pre>
-<p><strong>Exemple</strong> :</p>
-<pre><code class="language-c">char    *str = ft_strjoin(&quot;hello &quot;, &quot;world&quot;);
-
-/* str = &quot;hello world&quot; */
-free(str);
-</code></pre>
-<p><strong>Cas limites / pièges</strong> :</p>
-<ul>
-<li>Contrairement à certaines implémentations, un argument <code>NULL</code> renvoie <code>NULL</code>
-au lieu de planter.</li>
-<li>Le <code>+ 1</code> est indispensable.</li>
-<li><code>len1 + len2 + 1</code> peut déborder <code>size_t</code> pour des chaînes gigantesques
-(théorique sur la cible).</li>
-<li>L&#39;appelant doit libérer le résultat.</li>
-<li>Les arguments ne sont pas modifiés.</li>
-</ul>
-<p><strong>Complexité</strong> : <code>O(len1 + len2)</code>.</p>
-<h3 id="ft_strtrim"><code>ft_strtrim</code></h3>
-<p><strong>Fichier</strong> : <code>ft_strtrim.c</code></p>
-<pre><code class="language-c">char    *ft_strtrim(char const *s1, char const *set);
-</code></pre>
-<p><strong>Rôle</strong> : retirer du début et de la fin de <code>s1</code> tous les caractères présents
-dans <code>set</code>.</p>
-<p><strong>Paramètres</strong> :</p>
-<table>
-<thead>
-<tr>
-<th>Nom</th>
-<th>Sens</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>s1</code></td>
-<td>chaîne à nettoyer</td>
-</tr>
-<tr>
-<td><code>set</code></td>
-<td>ensemble de caractères à retirer</td>
-</tr>
-</tbody></table>
-<p><strong>Retour</strong> : nouvelle chaîne allouée, ou <code>NULL</code> si un argument est nul ou si
-l&#39;allocation échoue.</p>
-<p><strong>Algorithme</strong> :</p>
-<ol>
-<li>si <code>s1 == NULL</code> ou <code>set == NULL</code>, renvoyer <code>NULL</code> ;</li>
-<li>avancer <code>start</code> tant que <code>s1[start]</code> appartient à <code>set</code> ;</li>
-<li>partir de <code>end = strlen(s1)</code> et reculer tant que le dernier caractère
-appartient à <code>set</code> (sans passer sous <code>start</code>) ;</li>
-<li>allouer <code>end - start + 1</code> ;</li>
-<li>copier <code>s1 + start</code> sur <code>end - start</code> caractères avec <code>ft_strlcpy</code> ;</li>
-<li>renvoyer le résultat.</li>
-</ol>
-<pre><code class="language-c">while (s1[start] &amp;&amp; ft_strchr(set, s1[start]))
-    start++;
-end = ft_strlen(s1);
-while (end &gt; start &amp;&amp; ft_strchr(set, s1[end - 1]))
-    end--;
-trimmed_str = (char *) malloc((end - start + 1) * sizeof(char));
-if (!trimmed_str)
-    return (NULL);
-ft_strlcpy(trimmed_str, s1 + start, end - start + 1);
-return (trimmed_str);
-</code></pre>
-<p><strong>Exemple</strong> :</p>
-<pre><code class="language-c">char    *str = ft_strtrim(&quot;  hello  &quot;, &quot; &quot;);
-
-/* str = &quot;hello&quot; */
-free(str);
-
-ft_strtrim(&quot;xxhixx&quot;, &quot;x&quot;);   /* &quot;hi&quot; */
-ft_strtrim(&quot;abc&quot;, &quot;&quot;);       /* &quot;abc&quot; */
-</code></pre>
-<p><strong>Cas limites / pièges</strong> :</p>
-<ul>
-<li>Si tous les caractères sont dans <code>set</code>, <code>start == end</code> et la fonction
-renvoie une chaîne vide allouée.</li>
-<li><code>set</code> vide ne retire rien.</li>
-<li><code>set</code> est un <strong>ensemble</strong> : chaque caractère est testé indépendamment, pas
-la sous-chaîne entière.</li>
-<li>Le <code>set</code> peut contenir <code>&#39;\0&#39;</code> ? <code>ft_strchr(set, &#39;\0&#39;)</code> renvoie un pointeur
-non nul, mais la boucle s&#39;arrête sur <code>s1[end - 1]</code> non nul, donc pas de
-problème pratique.</li>
-<li>L&#39;appelant doit libérer le résultat.</li>
-<li>Complexité <code>O(n·m)</code> dans le pire cas, car <code>ft_strchr(set, c)</code> parcourt
-<code>set</code> pour chaque caractère examiné.</li>
-</ul>
-<p><strong>Complexité</strong> : <code>O(n·m)</code>, où <code>n = strlen(s1)</code> et <code>m = strlen(set)</code>.</p>
-<h3 id="ft_split"><code>ft_split</code></h3>
-<p><strong>Fichier</strong> : <code>ft_split.c</code></p>
-<pre><code class="language-c">char    **ft_split(char const *s, char c);
-</code></pre>
-<p><strong>Rôle</strong> : découper <code>s</code> en un tableau de chaînes selon le délimiteur <code>c</code>.</p>
-<p><strong>Paramètres</strong> : <code>s</code> — chaîne à découper ; <code>c</code> — caractère délimiteur.</p>
-<p><strong>Retour</strong> : tableau de chaînes terminé par <code>NULL</code>, ou <code>NULL</code> si <code>s</code> est nul
-ou si une allocation échoue.</p>
-<p><strong>Algorithme</strong> :</p>
-<p>La fonction utilise trois helpers <code>static</code> :</p>
-<ol>
-<li><code>ft_count_words</code> : ignore les délimiteurs, compte chaque mot, avance
-jusqu&#39;au délimiteur suivant ;</li>
-<li><code>ft_free_split</code> : libère les <code>count</code> premiers mots puis le tableau ;</li>
-<li><code>ft_fill_split</code> : remplit le tableau avec <code>ft_substr</code>, libère tout en cas
-d&#39;échec et termine par <code>NULL</code>.</li>
-</ol>
-<p>Puis <code>ft_split</code> :</p>
-<ol>
-<li>si <code>s == NULL</code>, renvoyer <code>NULL</code> ;</li>
-<li>compter les mots ;</li>
-<li>allouer <code>(count + 1) * sizeof(char *)</code> ;</li>
-<li>remplir le tableau ;</li>
-<li>renvoyer le tableau.</li>
-</ol>
-<pre><code class="language-c">if (!s)
-    return (NULL);
-result = malloc((ft_count_words(s, c) + 1) * sizeof(char *));
-if (!result)
-    return (NULL);
-if (!ft_fill_split(result, s, c))
-    return (NULL);
-return (result);
-</code></pre>
-<p><strong>Exemple</strong> :</p>
-<pre><code class="language-c">char    **tab = ft_split(&quot;hello world 42&quot;, &#39; &#39;);
-
-/* tab[0] = &quot;hello&quot;, tab[1] = &quot;world&quot;, tab[2] = &quot;42&quot;, tab[3] = NULL */
-for (int i = 0; tab[i]; i++)
-    free(tab[i]);
-free(tab);
-</code></pre>
-<p><strong>Cas limites / pièges</strong> :</p>
-<ul>
-<li>Les délimiteurs consécutifs sont ignorés : <code>&quot;a,,b&quot;</code> avec <code>&#39;,&#39;</code> donne
-<code>[&quot;a&quot;, &quot;b&quot;, NULL]</code>.</li>
-<li>Les délimiteurs en début et fin de chaîne sont ignorés.</li>
-<li>Une chaîne vide ou composée uniquement de délimiteurs donne un tableau
-contenant uniquement <code>NULL</code>.</li>
-<li>Le tableau et <strong>chaque chaîne</strong> doivent être libérés par l&#39;appelant.</li>
-<li>En cas d&#39;échec d&#39;allocation d&#39;un mot, <code>ft_fill_split</code> libère les mots déjà
-créés et le tableau, puis <code>ft_split</code> renvoie <code>NULL</code>.</li>
-<li><code>c</code> peut être <code>&#39;\0&#39;</code> : la chaîne entière devient un seul mot (le
-délimiteur nul n&#39;est jamais rencontré dans la partie utile).</li>
-<li>La fonction scanne la chaîne deux fois : une pour compter, une pour remplir.</li>
-</ul>
-<p><strong>Complexité</strong> : <code>O(n)</code> (deux parcours), plus le coût des allocations.</p>
-<h3 id="ft_itoa"><code>ft_itoa</code></h3>
-<p><strong>Fichier</strong> : <code>ft_itoa.c</code></p>
-<pre><code class="language-c">char    *ft_itoa(int n);
-</code></pre>
-<p><strong>Rôle</strong> : convertir un <code>int</code> en chaîne allouée.</p>
-<p><strong>Paramètres</strong> : <code>n</code> — entier à convertir.</p>
-<p><strong>Retour</strong> : chaîne allouée représentant <code>n</code>, ou <code>NULL</code> si <code>malloc</code> échoue.</p>
-<p><strong>Algorithme</strong> :</p>
-<p>Deux helpers <code>static</code> :</p>
-<ol>
-<li><code>ft_num_len(int n)</code> : passe par un <code>long</code>, initialise <code>len</code> à <code>1</code> si
-<code>n &lt;= 0</code> (pour le signe ou le zéro), puis compte les chiffres en divisant
-par 10 ;</li>
-<li><code>ft_fill_num(char *str, long num, size_t len)</code> : remplit la chaîne <strong>de la
-fin vers le début</strong> avec <code>num % 10 + &#39;0&#39;</code>, puis <code>num /= 10</code>.</li>
-</ol>
-<p>Puis <code>ft_itoa</code> :</p>
-<ol>
-<li>calculer <code>len</code> ;</li>
-<li>allouer <code>len + 1</code> ;</li>
-<li>écrire <code>&#39;\0&#39;</code> à <code>str[len]</code> ;</li>
-<li>si <code>n == 0</code>, écrire <code>&#39;0&#39;</code> ;</li>
-<li>sinon, si <code>n &lt; 0</code>, écrire <code>&#39;-&#39;</code> et rendre <code>num</code> positif dans un <code>long</code> ;</li>
-<li>remplir les chiffres ;</li>
-<li>renvoyer <code>str</code>.</li>
-</ol>
-<pre><code class="language-c">len = ft_num_len(n);
-str = (char *) malloc(len + 1);
-if (!str)
-    return (NULL);
-str[len] = &#39;\0&#39;;
-if (n == 0)
-    str[0] = &#39;0&#39;;
-else
-{
-    num = n;
-    if (n &lt; 0)
+    d = (unsigned char *) dest;
+    s = (unsigned char *) src;
+    i = 0;
+    while (i &lt; n)                     /* copie exactement n octets */
     {
-        str[0] = &#39;-&#39;;
-        num = -num;
+        d[i] = s[i];                  /* un octet à la fois */
+        i++;
     }
-    ft_fill_num(str, num, len);
+    return (dest);                    /* renvoie la destination */
+}</code></pre>
+<p><strong>Exemple</strong> — <code>ft_memcpy(dst, "hello", 6)</code> copie aussi le <code>'\0'</code>.</p>
+<blockquote><p><strong>Piège</strong> — les zones ne doivent pas se chevaucher. Pour cela, utiliser <code>ft_memmove</code>.</p></blockquote>
+
+<h3 id="ft_memmove"><code>ft_memmove</code></h3>
+<p><strong>Rôle</strong> — Copie <code>n</code> octets de <code>src</code> vers <code>dest</code> en choisissant le sens du parcours selon la position des zones, ce qui autorise le chevauchement. Renvoie <code>dest</code>. <span class="fn-cost">O(n)</span></p>
+<p><strong>Ligne par ligne</strong></p>
+<pre><code class="language-c">void    *ft_memmove(void *dest, const void *src, size_t n)
+{
+    unsigned char    *d;              /* destination en octets */
+    unsigned char    *s;              /* source en octets */
+
+    d = (unsigned char *) dest;
+    s = (unsigned char *) src;
+    if (d == s || n == 0)             /* rien à déplacer */
+        return (dest);
+    if (d &lt; s)                        /* destination avant la source */
+        while (n--)                   /* copie avant → arrière */
+            *d++ = *s++;
+    else                              /* destination après la source */
+    {
+        d += n;                       /* se placer à la fin */
+        s += n;
+        while (n--)                   /* copie arrière → avant */
+            *--d = *--s;
+    }
+    return (dest);
+}</code></pre>
+<p><strong>Exemple</strong> — <code>char str[8] = "abcdef"; ft_memmove(str + 2, str, 3);</code> → <code>"ababcf"</code>.</p>
+<ul><li>La copie arrière évite d'écraser un octet pas encore lu.</li><li><code>d &lt; s</code> compare des adresses : en pratique, c'est ce que font les plateformes ciblées.</li></ul>
+
+<h3 id="ft_memchr"><code>ft_memchr</code></h3>
+<p><strong>Rôle</strong> — Cherche la première occurrence de l'octet <code>c</code> (converti en <code>unsigned char</code>) dans les <code>n</code> premiers octets de <code>s</code>, <code>'\0'</code> inclus. Renvoie un pointeur dans <code>s</code>, ou <code>NULL</code> si absent. <span class="fn-cost">O(n)</span></p>
+<p><strong>Ligne par ligne</strong></p>
+<pre><code class="language-c">void    *ft_memchr(const void *s, int c, size_t n)
+{
+    size_t            i;              /* index dans la zone */
+    unsigned char    *str;            /* vue octet */
+
+    str = (unsigned char *) s;
+    i = 0;
+    while (i &lt; n)                     /* ne dépasse jamais n octets */
+    {
+        if (str[i] == (unsigned char) c)  /* octet trouvé ? */
+            return ((void *) &amp;str[i]);    /* adresse de l'octet */
+        i++;
+    }
+    return (0);                       /* pas trouvé → NULL */
+}</code></pre>
+<p><strong>Exemple</strong> — <code>ft_memchr("a\0b", 'b', 3)</code> trouve <code>'b'</code> après le <code>'\0'</code>.</p>
+<ul><li>Ne s'arrête pas à <code>'\0'</code> ; <code>n == 0</code> renvoie <code>NULL</code>.</li><li>Le pointeur renvoyé pointe dans <code>s</code> : ne pas le libérer.</li></ul>
+
+<h3 id="ft_memcmp"><code>ft_memcmp</code></h3>
+<p><strong>Rôle</strong> — Compare octet par octet les <code>n</code> premiers octets de <code>s1</code> et <code>s2</code>. Renvoie <code>0</code> s'ils sont identiques, sinon la différence signée du premier octet qui diffère. <span class="fn-cost">O(n)</span></p>
+<p><strong>Ligne par ligne</strong></p>
+<pre><code class="language-c">int    ft_memcmp(const void *s1, const void *s2, size_t n)
+{
+    const unsigned char    *str1;     /* vue octet de s1 */
+    const unsigned char    *str2;     /* vue octet de s2 */
+
+    str1 = (const unsigned char *) s1;
+    str2 = (const unsigned char *) s2;
+    while (n--)                       /* n octets à comparer */
+    {
+        if (*str1 != *str2)           /* première différence */
+            return (*str1 - *str2);   /* le signe donne l'ordre */
+        str1++;                       /* octet suivant */
+        str2++;
+    }
+    return (0);                       /* égaux sur n octets */
+}</code></pre>
+<p><strong>Exemple</strong> — <code>ft_memcmp("abc", "abc", 3)</code> → <code>0</code> · <code>ft_memcmp("abc", "abd", 3)</code> → <code>&lt; 0</code>.</p>
+<ul><li>Seul le <strong>signe</strong> du retour est garanti, pas la valeur exacte.</li><li>Ne s'arrête pas à <code>'\0'</code>, contrairement à <code>ft_strncmp</code>.</li></ul>
+
+<h2 id="c-chaînes-bornées-et-recherche">C. Chaînes bornées et recherche</h2>
+<p><code>size</code> est la taille totale du buffer ; <code>n</code> ou <code>len</code> borne le nombre de caractères examinés.</p>
+<h3 id="ft_strlcpy"><code>ft_strlcpy</code></h3>
+<p><strong>Rôle</strong> — Copie <code>src</code> dans <code>dst</code> en garantissant le <code>'\0'</code> et sans écrire plus de <code>size</code> octets. Renvoie la longueur totale de <code>src</code> : si elle est <code>&gt;= size</code>, la copie a été tronquée. <span class="fn-cost">O(n)</span></p>
+<p><strong>Ligne par ligne</strong></p>
+<pre><code class="language-c">size_t    ft_strlcpy(char *dst, const char *src, size_t size)
+{
+    size_t    i;                      /* index de copie */
+
+    if (size == 0)                    /* aucun octet disponible */
+        return (ft_strlen(src));      /* ne touche pas dst */
+    i = 0;
+    while (src[i] &amp;&amp; i &lt; size - 1)   /* garde une place pour '\0' */
+    {
+        dst[i] = src[i];              /* copie le caractère */
+        i++;
+    }
+    dst[i] = '\0';                    /* termine toujours dst */
+    return (ft_strlen(src));          /* longueur de la source */
+}</code></pre>
+<p><strong>Exemple</strong> — <code>ft_strlcpy(dst, "hello", 6)</code> → <code>"hello"</code>, retour <code>5</code> · avec <code>size = 5</code> → <code>"hell"</code>, retour <code>5</code>.</p>
+<ul><li>Retour <code>&gt;= size</code> = troncature (pour <code>size &gt; 0</code>).</li><li><code>dst</code> doit être valide pour <code>size</code> octets.</li></ul>
+
+<h3 id="ft_strlcat"><code>ft_strlcat</code></h3>
+<p><strong>Rôle</strong> — Ajoute <code>src</code> à la fin de <code>dst</code> sans dépasser <code>size</code> octets au total, en terminant par <code>'\0'</code>. Renvoie <code>strlen(dst) + strlen(src)</code>, ce qui révèle une troncature si la valeur atteint <code>size</code>. <span class="fn-cost">O(n + m)</span></p>
+<p><strong>Ligne par ligne</strong></p>
+<pre><code class="language-c">size_t    ft_strlcat(char *dst, const char *src, size_t size)
+{
+    size_t    dst_len;                /* longueur actuelle de dst */
+    size_t    src_len;                /* longueur de src */
+    size_t    i;                      /* index dans src */
+
+    dst_len = ft_strlen(dst);
+    src_len = ft_strlen(src);
+    if (dst_len &gt;= size)              /* dst déjà plein */
+        return (size + src_len);      /* convention strlcat */
+    i = 0;
+    while (src[i] &amp;&amp; dst_len + i &lt; size - 1)  /* place pour '\0' */
+    {
+        dst[dst_len + i] = src[i];    /* copie à la suite */
+        i++;
+    }
+    dst[dst_len + i] = '\0';          /* termine dst */
+    return (dst_len + src_len);       /* longueur voulue */
+}</code></pre>
+<p><strong>Exemple</strong> — <code>char dst[10] = "hello"; ft_strlcat(dst, "42", 10);</code> → <code>"hello42"</code>, retour <code>7</code>.</p>
+<ul><li><code>dst</code> doit déjà être une chaîne valide, même quand <code>size == 0</code>.</li><li>Retour <code>&gt;= size</code> = troncature.</li></ul>
+
+<h3 id="ft_strchr"><code>ft_strchr</code></h3>
+<p><strong>Rôle</strong> — Cherche la première occurrence du caractère <code>c</code> dans la chaîne <code>s</code>. Renvoie un pointeur vers ce caractère dans <code>s</code>, ou <code>NULL</code> s'il est absent ; <code>c == '\0'</code> renvoie le terminateur. <span class="fn-cost">O(n)</span></p>
+<p><strong>Ligne par ligne</strong></p>
+<pre><code class="language-c">char    *ft_strchr(const char *s, int c)
+{
+    while (*s)                        /* parcourt jusqu'au '\0' */
+    {
+        if (*s == (char) c)           /* caractère trouvé ? */
+            return ((char *) s);      /* adresse dans la chaîne */
+        s++;
+    }
+    if (c == '\0')                    /* recherche du terminateur */
+        return ((char *) s);          /* pointe sur '\0' */
+    return (0);                       /* absent → NULL */
+}</code></pre>
+<p><strong>Exemple</strong> — <code>ft_strchr("hello", 'l')</code> → premier <code>'l'</code> · <code>ft_strchr("hello", 'z')</code> → <code>NULL</code> · <code>ft_strchr("hello", '\0')</code> → fin de chaîne.</p>
+<ul><li><code>c == '\0'</code> renvoie le terminateur, pas <code>NULL</code>.</li><li>Le pointeur renvoyé pointe dans <code>s</code> : ne pas le libérer.</li></ul>
+
+<h3 id="ft_strrchr"><code>ft_strrchr</code></h3>
+<p><strong>Rôle</strong> — Cherche la dernière occurrence du caractère <code>c</code> dans <code>s</code>. Renvoie un pointeur dans <code>s</code>, ou <code>NULL</code> s'il est absent ; <code>c == '\0'</code> renvoie le terminateur. <span class="fn-cost">O(n)</span></p>
+<p><strong>Ligne par ligne</strong></p>
+<pre><code class="language-c">char    *ft_strrchr(const char *s, int c)
+{
+    const char    *last;              /* dernière occurrence vue */
+
+    last = (0);                       /* NULL au départ */
+    while (*s)                        /* parcourt toute la chaîne */
+    {
+        if (*s == (char) c)
+            last = s;                 /* mémorise la plus récente */
+        s++;
+    }
+    if (c == '\0')                    /* recherche du terminateur */
+        return ((char *) s);          /* pointe sur '\0' */
+    return ((char *) last);           /* dernière trouvée ou NULL */
+}</code></pre>
+<p><strong>Exemple</strong> — <code>ft_strrchr("hello", 'l')</code> → dernier <code>'l'</code> · <code>ft_strrchr("hello", 'z')</code> → <code>NULL</code>.</p>
+<ul><li>Parcourt toute la chaîne, même après avoir trouvé une occurrence.</li></ul>
+
+<h3 id="ft_strncmp"><code>ft_strncmp</code></h3>
+<p><strong>Rôle</strong> — Compare au plus <code>n</code> caractères de <code>s1</code> et <code>s2</code> et s'arrête au premier <code>'\0'</code>. Renvoie <code>0</code> si les préfixes sont égaux, sinon la différence signée des premiers caractères différents. <span class="fn-cost">O(n)</span></p>
+<p><strong>Ligne par ligne</strong></p>
+<pre><code class="language-c">int    ft_strncmp(const char *s1, const char *s2, size_t n)
+{
+    size_t    i;                      /* index comparé */
+
+    i = 0;
+    while (i &lt; n &amp;&amp; s1[i] &amp;&amp; s2[i])   /* borne n et s'arrête au '\0' */
+    {
+        if (s1[i] != s2[i])           /* différence trouvée */
+            return ((unsigned char) s1[i] - (unsigned char) s2[i]);
+        i++;
+    }
+    if (i &lt; n)                        /* une chaîne s'est terminée */
+        return ((unsigned char) s1[i] - (unsigned char) s2[i]);
+    return (0);                       /* égales sur n caractères */
+}</code></pre>
+<p><strong>Exemple</strong> — <code>ft_strncmp("abc", "abc", 3)</code> → <code>0</code> · <code>ft_strncmp("abc", "abd", 3)</code> → <code>&lt; 0</code> · <code>ft_strncmp("abc", "abd", 2)</code> → <code>0</code>.</p>
+<ul><li><code>n == 0</code> renvoie <code>0</code> ; seul le signe du retour est significatif.</li></ul>
+
+<h3 id="ft_strnstr"><code>ft_strnstr</code></h3>
+<p><strong>Rôle</strong> — Cherche la sous-chaîne <code>little</code> dans <code>big</code> sans regarder au-delà de <code>len</code> caractères. Renvoie un pointeur sur le début de l'occurrence, <code>big</code> si <code>little</code> est vide, ou <code>NULL</code> si absent. <span class="fn-cost">O(n·m)</span></p>
+<p><strong>Ligne par ligne</strong></p>
+<pre><code class="language-c">char    *ft_strnstr(const char *big, const char *little, size_t len)
+{
+    size_t    i;                      /* position dans big */
+    size_t    j;                      /* position dans little */
+
+    if (little[0] == '\0')            /* aiguille vide */
+        return ((char *) big);        /* convention : big */
+    i = 0;
+    while (i &lt; len &amp;&amp; big[i] != '\0')    /* borne len */
+    {
+        j = 0;
+        while (j &lt; len - i &amp;&amp; little[j] != '\0'  /* assez de place */
+            &amp;&amp; big[i + j] == little[j])
+            j++;                      /* caractère identique */
+        if (little[j] == '\0')        /* toute l'aiguille trouvée */
+            return ((char *) big + i);
+        i++;                          /* essayer la position suivante */
+    }
+    return (0);                       /* absent → NULL */
+}</code></pre>
+<p><strong>Exemple</strong> — <code>ft_strnstr("hello world", "world", 11)</code> → trouvé · avec <code>len = 10</code> → <code>NULL</code> · avec <code>little = ""</code> → <code>big</code>.</p>
+<ul><li>La sous-chaîne doit tenir entièrement dans les <code>len</code> caractères.</li><li>Recherche naïve : coût <code>O(n·m)</code> dans le pire cas.</li></ul>
+
+<h3 id="ft_toupper"><code>ft_toupper</code></h3>
+<p><strong>Rôle</strong> — Renvoie la majuscule ASCII correspondant à <code>c</code> si <code>c</code> est une minuscule (<code>a</code>–<code>z</code>), sinon <code>c</code> est renvoyé inchangé. <span class="fn-cost">O(1)</span></p>
+<p><strong>Ligne par ligne</strong></p>
+<pre><code class="language-c">int    ft_toupper(int c)
+{
+    if (c &gt;= 'a' &amp;&amp; c &lt;= 'z')         /* minuscule ASCII */
+        return (c - 'a' + 'A');       /* décale vers les majuscules */
+    return (c);                       /* inchangé sinon */
+}</code></pre>
+<p><strong>Exemple</strong> — <code>ft_toupper('a')</code> → <code>'A'</code> · <code>ft_toupper('4')</code> → <code>'4'</code>.</p>
+<ul><li>Seules les lettres ASCII non accentuées sont converties.</li></ul>
+
+<h3 id="ft_tolower"><code>ft_tolower</code></h3>
+<p><strong>Rôle</strong> — Renvoie la minuscule ASCII correspondant à <code>c</code> si <code>c</code> est une majuscule (<code>A</code>–<code>Z</code>), sinon <code>c</code> est renvoyé inchangé. <span class="fn-cost">O(1)</span></p>
+<p><strong>Ligne par ligne</strong></p>
+<pre><code class="language-c">int    ft_tolower(int c)
+{
+    if (c &gt;= 'A' &amp;&amp; c &lt;= 'Z')         /* majuscule ASCII */
+        return (c - 'A' + 'a');       /* décale vers les minuscules */
+    return (c);                       /* inchangé sinon */
+}</code></pre>
+<p><strong>Exemple</strong> — <code>ft_tolower('A')</code> → <code>'a'</code> · <code>ft_tolower('!')</code> → <code>'!'</code>.</p>
+<ul><li>Ne modifie pas l'argument (passage par valeur).</li></ul>
+
+<h2 id="d-conversion-et-allocation">D. Conversion et allocation</h2>
+<p><code>ft_strdup</code> et <code>ft_calloc</code> allouent : c'est l'appelant qui libère.</p>
+<h3 id="ft_atoi"><code>ft_atoi</code></h3>
+<p><strong>Rôle</strong> — Lit le début de <code>str</code> : espaces, signe optionnel puis chiffres consécutifs, et renvoie l'<code>int</code> correspondant. S'arrête au premier caractère non numérique ; aucun débordement n'est détecté. <span class="fn-cost">O(n)</span></p>
+<p><strong>Ligne par ligne</strong></p>
+<pre><code class="language-c">int    ft_atoi(const char *nptr)
+{
+    int    i;                         /* index de lecture */
+    int    sign;                      /* +1 ou -1 */
+    int    result;                    /* valeur accumulée */
+
+    sign = 1;
+    result = 0;
+    i = 0;
+    while ((nptr[i] &gt;= 9 &amp;&amp; nptr[i] &lt;= 13) || nptr[i] == ' ')
+        i++;                          /* saute les blancs */
+    if (nptr[i] == '-' || nptr[i] == '+')  /* signe optionnel */
+    {
+        if (nptr[i] == '-')
+            sign = -1;
+        i++;
+    }
+    while (nptr[i] &gt;= '0' &amp;&amp; nptr[i] &lt;= '9')  /* chiffres consécutifs */
+    {
+        result = result * 10 + (nptr[i] - '0');  /* '7' → 7 */
+        i++;
+    }
+    return (result * sign);           /* applique le signe */
+}</code></pre>
+<p><strong>Exemple</strong> — <code>ft_atoi("  -42abc")</code> → <code>-42</code> · <code>ft_atoi("42 43")</code> → <code>42</code> · <code>ft_atoi("+-42")</code> → <code>0</code>.</p>
+<ul><li>Aucune détection d'erreur ni de débordement : <code>"abc"</code> et <code>"0"</code> renvoient <code>0</code>.</li><li><code>nptr == NULL</code> n'est pas vérifié.</li></ul>
+
+<h3 id="ft_strdup"><code>ft_strdup</code></h3>
+<p><strong>Rôle</strong> — Alloue <code>strlen(s) + 1</code> octets, y copie <code>s</code> avec son <code>'\0'</code> et renvoie la nouvelle chaîne. Renvoie <code>NULL</code> si l'allocation échoue ; c'est à l'appelant de <code>free</code>. <span class="fn-cost">O(n)</span></p>
+<p><strong>Ligne par ligne</strong></p>
+<pre><code class="language-c">char    *ft_strdup(const char *s)
+{
+    char    *ptr;                     /* future copie */
+    size_t    len;                    /* longueur de s */
+
+    len = ft_strlen(s);
+    ptr = (char *) malloc(len + 1);   /* +1 pour le '\0' */
+    if (!ptr)
+        return (NULL);                /* allocation échouée */
+    ft_strlcpy(ptr, s, len + 1);      /* copie bornée */
+    return (ptr);                     /* à l'appelant de free */
+}</code></pre>
+<p><strong>Exemple</strong> — <code>char *copy = ft_strdup("hello"); free(copy);</code></p>
+<ul><li><code>s == NULL</code> n'est pas vérifié : <code>ft_strlen(NULL)</code> plante.</li><li>L'appelant est propriétaire de la copie.</li></ul>
+
+<h3 id="ft_calloc"><code>ft_calloc</code></h3>
+<p><strong>Rôle</strong> — Alloue <code>nmemb * size</code> octets, vérifie le débordement de la multiplication, met toute la zone à <code>0</code> et renvoie le pointeur. Renvoie <code>NULL</code> si l'allocation échoue. <span class="fn-cost">O(n)</span></p>
+<p><strong>Ligne par ligne</strong></p>
+<pre><code class="language-c">void    *ft_calloc(size_t nmemb, size_t size)
+{
+    void    *ptr;                     /* zone allouée */
+    size_t    total;                  /* nmemb * size */
+
+    if (size != 0 &amp;&amp; nmemb &gt; ((size_t)-1) / size)
+        return (NULL);                /* débordement évité */
+    total = nmemb * size;
+    ptr = malloc(total);
+    if (!ptr)
+        return (NULL);                /* malloc a échoué */
+    ft_bzero(ptr, total);             /* initialise à zéro */
+    return (ptr);
+}</code></pre>
+<p><strong>Exemple</strong> — <code>int *tab = ft_calloc(5, sizeof(int));</code> → 5 entiers à <code>0</code>.</p>
+<ul><li>La division avant multiplication évite un produit tronqué.</li><li><code>ft_calloc(0, 0)</code> dépend de <code>malloc(0)</code> : glibc renvoie un pointeur libérable.</li></ul>
+
+<h2 id="e-fonctions-supplémentaires">E. Fonctions supplémentaires</h2>
+<p>Toutes renvoient une nouvelle chaîne allouée, sauf <code>ft_striteri</code>. L'appelant libère le résultat.</p>
+<h3 id="ft_substr"><code>ft_substr</code></h3>
+<p><strong>Rôle</strong> — Alloue une nouvelle chaîne contenant au plus <code>len</code> caractères de <code>s</code> à partir de l'index <code>start</code>, avec son <code>'\0'</code>. Renvoie <code>NULL</code> si l'allocation échoue, ou une chaîne vide allouée si <code>start</code> dépasse <code>s</code>. <span class="fn-cost">O(n)</span></p>
+<p><strong>Ligne par ligne</strong></p>
+<pre><code class="language-c">char    *ft_substr(char const *s, unsigned int start, size_t len)
+{
+    char    *substr;                  /* résultat alloué */
+    size_t    s_len;                  /* longueur de s */
+
+    if (!s)
+        return (NULL);
+    s_len = ft_strlen(s);
+    if (start &gt;= s_len)               /* start hors chaîne */
+        return (ft_strdup(""));       /* chaîne vide allouée */
+    if (len &gt; s_len - start)
+        len = s_len - start;          /* borne len à la fin */
+    substr = (char *) malloc((len + 1) * sizeof(char));
+    if (!substr)
+        return (NULL);
+    ft_strlcpy(substr, s + start, len + 1);  /* copie la tranche */
+    return (substr);
+}</code></pre>
+<p><strong>Exemple</strong> — <code>ft_substr("hello world", 6, 5)</code> → <code>"world"</code>.</p>
+<ul><li><code>start &gt;= strlen(s)</code> renvoie une chaîne vide allouée, pas <code>NULL</code>.</li><li><code>len == 0</code> renvoie aussi une chaîne vide allouée.</li></ul>
+
+<h3 id="ft_strjoin"><code>ft_strjoin</code></h3>
+<p><strong>Rôle</strong> — Alloue une nouvelle chaîne contenant <code>s1</code> suivi de <code>s2</code>. Renvoie <code>NULL</code> si un argument est <code>NULL</code> ou si l'allocation échoue. <span class="fn-cost">O(n + m)</span></p>
+<p><strong>Ligne par ligne</strong></p>
+<pre><code class="language-c">char    *ft_strjoin(char const *s1, char const *s2)
+{
+    char    *joined_str;              /* résultat alloué */
+    size_t    len1;                   /* longueur de s1 */
+    size_t    len2;                   /* longueur de s2 */
+
+    if (!s1 || !s2)
+        return (NULL);                /* argument invalide */
+    len1 = ft_strlen(s1);
+    len2 = ft_strlen(s2);
+    joined_str = (char *) malloc((len1 + len2 + 1) * sizeof(char));
+    if (!joined_str)
+        return (NULL);
+    ft_memcpy(joined_str, s1, len1);          /* copie s1 */
+    ft_memcpy(joined_str + len1, s2, len2);   /* copie s2 après */
+    joined_str[len1 + len2] = '\0';           /* termine */
+    return (joined_str);
+}</code></pre>
+<p><strong>Exemple</strong> — <code>ft_strjoin("hello ", "world")</code> → <code>"hello world"</code>.</p>
+<ul><li>Un argument <code>NULL</code> renvoie <code>NULL</code>.</li><li>Le <code>+ 1</code> réserve la place du <code>'\0'</code>.</li></ul>
+
+<h3 id="ft_strtrim"><code>ft_strtrim</code></h3>
+<p><strong>Rôle</strong> — Alloue une copie de <code>s1</code> sans les caractères présents dans <code>set</code> au début et à la fin ; <code>set</code> est un ensemble de caractères, pas un motif. Renvoie <code>NULL</code> si l'allocation échoue. <span class="fn-cost">O(n·m)</span></p>
+<p><strong>Ligne par ligne</strong></p>
+<pre><code class="language-c">char    *ft_strtrim(char const *s1, char const *set)
+{
+    char    *trimmed_str;             /* résultat alloué */
+    size_t    start;                  /* premier caractère gardé */
+    size_t    end;                    /* fin exclusive */
+
+    if (!s1 || !set)
+        return (NULL);
+    start = 0;
+    while (s1[start] &amp;&amp; ft_strchr(set, s1[start]))
+        start++;                      /* avance sur les caractères de set */
+    end = ft_strlen(s1);
+    while (end &gt; start &amp;&amp; ft_strchr(set, s1[end - 1]))
+        end--;                        /* recule sur les caractères de set */
+    trimmed_str = (char *) malloc((end - start + 1) * sizeof(char));
+    if (!trimmed_str)
+        return (NULL);
+    ft_strlcpy(trimmed_str, s1 + start, end - start + 1);
+    return (trimmed_str);             /* copie la partie utile */
+}</code></pre>
+<p><strong>Exemple</strong> — <code>ft_strtrim("  hello  ", " ")</code> → <code>"hello"</code> · <code>ft_strtrim("xxhixx", "x")</code> → <code>"hi"</code>.</p>
+<ul><li><code>set</code> est un ensemble de caractères, pas une sous-chaîne.</li><li>Si tout est retiré, renvoie une chaîne vide allouée.</li></ul>
+
+<h3 id="ft_split"><code>ft_split</code></h3>
+<p><strong>Rôle</strong> — Alloue un tableau de chaînes terminé par <code>NULL</code> en découpant <code>s</code> sur le caractère <code>c</code> ; les délimiteurs consécutifs sont ignorés. Renvoie <code>NULL</code> en cas d'échec, après avoir tout libéré. <span class="fn-cost">O(n)</span></p>
+<p><strong>Ligne par ligne</strong> — trois helpers <code>static</code> préparent le travail :</p>
+<pre><code class="language-c">static size_t    ft_count_words(char const *s, char c)
+{
+    size_t    count;                  /* nombre de mots */
+    size_t    i;                      /* index dans s */
+
+    count = 0;
+    i = 0;
+    while (s[i])                      /* parcourt la chaîne */
+    {
+        while (s[i] &amp;&amp; s[i] == c)     /* saute les délimiteurs */
+            i++;
+        if (s[i])                     /* un mot commence */
+            count++;
+        while (s[i] &amp;&amp; s[i] != c)     /* avance jusqu'au délimiteur */
+            i++;
+    }
+    return (count);
 }
-return (str);
-</code></pre>
-<p><strong>Exemple</strong> :</p>
-<pre><code class="language-c">char    *str = ft_itoa(-42);
 
-/* str = &quot;-42&quot; */
-free(str);
+static void    ft_free_split(char **result, size_t count)
+{
+    while (count &gt; 0)                 /* libère les mots déjà créés */
+    {
+        count--;
+        free(result[count]);
+    }
+    free(result);                     /* puis le tableau */
+}
 
-ft_itoa(0);        /* &quot;0&quot; */
-ft_itoa(INT_MIN);  /* &quot;-2147483648&quot; */
-</code></pre>
-<p><strong>Cas limites / pièges</strong> :</p>
-<ul>
-<li><code>INT_MIN</code> est correctement géré grâce au passage par <code>long</code> : <code>-INT_MIN</code>
-déborderait dans un <code>int</code>.</li>
-<li><code>n == 0</code> est un cas particulier car la boucle <code>while (num)</code> ne s&#39;exécute
-pas.</li>
-<li>Le signe occupe une position, d&#39;où l&#39;initialisation de <code>len</code> à <code>1</code> pour
-<code>n &lt;= 0</code>.</li>
-<li>L&#39;appelant doit libérer le résultat ; la chaîne reste modifiable tant
-qu&#39;elle n&#39;est pas libérée.</li>
-</ul>
-<p><strong>Complexité</strong> : <code>O(log10|n|)</code>.</p>
+static int    ft_fill_split(char **result, char const *s, char c)
+{
+    char    *word;                    /* mot extrait */
+    size_t    i;                      /* index dans s */
+    size_t    j;                      /* index dans result */
+    size_t    start;                  /* début du mot */
+
+    i = 0;
+    j = 0;
+    while (s[i])
+    {
+        while (s[i] &amp;&amp; s[i] == c)     /* saute les délimiteurs */
+            i++;
+        start = i;                    /* début du mot */
+        while (s[i] &amp;&amp; s[i] != c)     /* cherche la fin du mot */
+            i++;
+        if (start &lt; i)                /* mot non vide */
+        {
+            word = ft_substr(s, start, i - start);
+            if (!word)                /* échec : tout libérer */
+                return (ft_free_split(result, j), 0);
+            result[j++] = word;       /* range le mot */
+        }
+    }
+    result[j] = NULL;                 /* termine le tableau */
+    return (1);
+}</code></pre>
+<p><strong>La fonction principale</strong></p>
+<pre><code class="language-c">char    **ft_split(char const *s, char c)
+{
+    char    **result;                 /* tableau de mots */
+
+    if (!s)
+        return (NULL);
+    result = malloc((ft_count_words(s, c) + 1) * sizeof(char *));
+    if (!result)
+        return (NULL);                /* +1 pour le NULL final */
+    if (!ft_fill_split(result, s, c))
+        return (NULL);                /* le remplissage a déjà libéré */
+    return (result);
+}</code></pre>
+<p><strong>Exemple</strong> — <code>ft_split("hello world 42", ' ')</code> → <code>{"hello", "world", "42", NULL}</code>.</p>
+<ul><li>Les délimiteurs consécutifs et ceux en début/fin sont ignorés.</li><li>Libérer <strong>chaque chaîne</strong> puis le tableau.</li></ul>
+
+<h3 id="ft_itoa"><code>ft_itoa</code></h3>
+<p><strong>Rôle</strong> — Alloue la représentation décimale de <code>n</code>, signe compris, et renvoie la chaîne. Renvoie <code>NULL</code> si l'allocation échoue ; <code>INT_MIN</code> est traité via un <code>long</code>. <span class="fn-cost">O(log n)</span></p>
+<p><strong>Ligne par ligne</strong> — deux helpers calculent la taille et remplissent les chiffres :</p>
+<pre><code class="language-c">static size_t    ft_num_len(int n)
+{
+    long    num;                      /* copie pour INT_MIN */
+    size_t    len;                    /* longueur calculée */
+
+    num = n;
+    len = (n &lt;= 0);                   /* 1 pour le signe ou zéro */
+    while (num)                       /* compte les chiffres */
+    {
+        num /= 10;
+        len++;
+    }
+    return (len);
+}
+
+static void    ft_fill_num(char *str, long num, size_t len)
+{
+    while (num)                       /* remplit de la fin au début */
+    {
+        str[--len] = (num % 10) + '0';  /* dernier chiffre */
+        num /= 10;                    /* retire le dernier chiffre */
+    }
+}</code></pre>
+<p><strong>La fonction principale</strong></p>
+<pre><code class="language-c">char    *ft_itoa(int n)
+{
+    char    *str;                     /* résultat alloué */
+    long    num;                      /* évite le débordement */
+    size_t    len;                    /* nombre de caractères */
+
+    len = ft_num_len(n);
+    str = (char *) malloc(len + 1);
+    if (!str)
+        return (NULL);
+    str[len] = '\0';                  /* terminateur */
+    if (n == 0)
+        str[0] = '0';                 /* cas particulier */
+    else
+    {
+        num = n;
+        if (n &lt; 0)
+        {
+            str[0] = '-';             /* signe */
+            num = -num;               /* négatif → positif */
+        }
+        ft_fill_num(str, num, len);
+    }
+    return (str);
+}</code></pre>
+<p><strong>Exemple</strong> — <code>ft_itoa(-42)</code> → <code>"-42"</code> · <code>ft_itoa(INT_MIN)</code> → <code>"-2147483648"</code>.</p>
+<ul><li><code>INT_MIN</code> est géré via <code>long</code> : <code>-INT_MIN</code> déborderait dans un <code>int</code>.</li></ul>
+
 <h3 id="ft_strmapi"><code>ft_strmapi</code></h3>
-<p><strong>Fichier</strong> : <code>ft_strmapi.c</code></p>
-<pre><code class="language-c">char    *ft_strmapi(char const *s, char (*f)(unsigned int, char));
-</code></pre>
-<p><strong>Rôle</strong> : créer une nouvelle chaîne en appliquant <code>f</code> à chaque caractère de
-<code>s</code>.</p>
-<p><strong>Paramètres</strong> :</p>
-<table>
-<thead>
-<tr>
-<th>Nom</th>
-<th>Sens</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>s</code></td>
-<td>chaîne source</td>
-</tr>
-<tr>
-<td><code>f</code></td>
-<td>fonction appliquée à <code>(index, caractère)</code></td>
-</tr>
-</tbody></table>
-<p><strong>Retour</strong> : nouvelle chaîne allouée, ou <code>NULL</code> si un argument est nul ou si
-l&#39;allocation échoue.</p>
-<p><strong>Algorithme</strong> :</p>
-<ol>
-<li>si <code>s == NULL</code> ou <code>f == NULL</code>, renvoyer <code>NULL</code> ;</li>
-<li>allouer <code>strlen(s) + 1</code> ;</li>
-<li>pour chaque <code>i</code>, écrire <code>f(i, s[i])</code> dans <code>new_str[i]</code> ;</li>
-<li>écrire <code>&#39;\0&#39;</code> ;</li>
-<li>renvoyer <code>new_str</code>.</li>
-</ol>
-<pre><code class="language-c">if (!s || !f)
-    return (NULL);
-new_str = (char *) malloc((ft_strlen(s) + 1) * sizeof(char));
-if (!new_str)
-    return (NULL);
-i = 0;
-while (s[i])
+<p><strong>Rôle</strong> — Alloue une nouvelle chaîne et y place, pour chaque index <code>i</code>, le caractère renvoyé par le callback <code>f</code>. Ici <code>f</code> est une fonction fournie par l'appelant, de signature <code>char f(unsigned int i, char c)</code> : elle reçoit l'index et le caractère d'origine, et renvoie le caractère transformé. La chaîne <code>s</code> n'est pas modifiée. <span class="fn-cost">O(n)</span></p>
+<p><strong>Ligne par ligne</strong></p>
+<pre><code class="language-c">char    *ft_strmapi(char const *s, char (*f)(unsigned int, char))
 {
-    new_str[i] = f(i, s[i]);
-    i++;
-}
-new_str[i] = &#39;\0&#39;;
-return (new_str);
-</code></pre>
-<p><strong>Exemple</strong> :</p>
-<pre><code class="language-c">static char    upper_even(unsigned int i, char c)
-{
-    if (i % 2 == 0)
-        return (ft_toupper(c));
-    return (c);
-}
+    char    *new_str;                 /* nouvelle chaîne */
+    size_t    i;                      /* index */
 
-char    *str = ft_strmapi(&quot;hello&quot;, upper_even);
-/* &quot;HeLlO&quot; */
-free(str);
-</code></pre>
-<p><strong>Cas limites / pièges</strong> :</p>
-<ul>
-<li>La chaîne source n&#39;est pas modifiée.</li>
-<li><code>f</code> peut renvoyer n&#39;importe quel <code>char</code>, y compris <code>&#39;\0&#39;</code> : la chaîne
-résultat peut contenir des zéros intermédiaires, mais <code>ft_strlen</code> s&#39;arrêtera
-au premier.</li>
-<li><code>f</code> est appelée exactement une fois par caractère, avec l&#39;indice en
-<code>unsigned int</code>.</li>
-<li>L&#39;appelant doit libérer le résultat.</li>
-<li>Le prototype du callback doit correspondre exactement, sinon <code>-Werror</code>
-refuse la compilation.</li>
-</ul>
-<p><strong>Complexité</strong> : <code>O(n)</code>.</p>
+    if (!s || !f)
+        return (NULL);
+    new_str = (char *) malloc((ft_strlen(s) + 1) * sizeof(char));
+    if (!new_str)
+        return (NULL);
+    i = 0;
+    while (s[i])
+    {
+        new_str[i] = f(i, s[i]);      /* applique f à chaque caractère */
+        i++;
+    }
+    new_str[i] = '\0';                /* termine */
+    return (new_str);
+}</code></pre>
+<p><strong>Exemple</strong> — <code>ft_strmapi("hello", upper_even)</code> → <code>"HeLlO"</code>.</p>
+<ul><li>La chaîne source n'est pas modifiée.</li><li>Le callback doit avoir exactement la bonne signature.</li></ul>
+
 <h3 id="ft_striteri"><code>ft_striteri</code></h3>
-<p><strong>Fichier</strong> : <code>ft_striteri.c</code></p>
-<pre><code class="language-c">void    ft_striteri(char *s, void (*f)(unsigned int, char *));
-</code></pre>
-<p><strong>Rôle</strong> : appliquer <code>f</code> à chaque caractère de <code>s</code>, en modifiant la chaîne sur
-place.</p>
-<p><strong>Paramètres</strong> :</p>
-<table>
-<thead>
-<tr>
-<th>Nom</th>
-<th>Sens</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>s</code></td>
-<td>chaîne modifiable</td>
-</tr>
-<tr>
-<td><code>f</code></td>
-<td>fonction appliquée à <code>(index, adresse du caractère)</code></td>
-</tr>
-</tbody></table>
-<p><strong>Retour</strong> : aucun.</p>
-<p><strong>Algorithme</strong> :</p>
-<ol>
-<li>si <code>s == NULL</code> ou <code>f == NULL</code>, ne rien faire ;</li>
-<li>pour <code>i</code> de 0 à <code>strlen(s) - 1</code>, appeler <code>f(i, &amp;s[i])</code> ;</li>
-<li>incrémenter <code>i</code>.</li>
-</ol>
-<pre><code class="language-c">if (!s || !f)
-    return ;
-i = 0;
-while (s[i])
+<p><strong>Rôle</strong> — Parcourt <code>s</code> et appelle le callback <code>f</code> sur chaque caractère. Ici <code>f</code> a la signature <code>void f(unsigned int i, char *c)</code> : elle reçoit l'index et l'adresse du caractère, ce qui lui permet de le modifier directement. Rien n'est alloué ni renvoyé. <span class="fn-cost">O(n)</span></p>
+<p><strong>Ligne par ligne</strong></p>
+<pre><code class="language-c">void    ft_striteri(char *s, void (*f)(unsigned int, char *))
 {
-    f(i, &amp;s[i]);
-    i++;
-}
-</code></pre>
-<p><strong>Exemple</strong> :</p>
-<pre><code class="language-c">static void    to_upper(unsigned int i, char *c)
-{
-    (void)i;
-    *c = ft_toupper(*c);
-}
+    unsigned int    i;                /* index */
 
-char    str[] = &quot;hello&quot;;
+    if (!s || !f)
+        return ;
+    i = 0;
+    while (s[i])
+    {
+        f(i, &amp;s[i]);                  /* passe l'adresse du caractère */
+        i++;
+    }
+}</code></pre>
+<p><strong>Exemple</strong> — <code>char str[] = "hello"; ft_striteri(str, to_upper);</code> → <code>"HELLO"</code>.</p>
+<ul><li><code>s</code> doit être modifiable : un littéral provoque un comportement indéfini.</li></ul>
 
-ft_striteri(str, to_upper);
-/* str = &quot;HELLO&quot; */
-</code></pre>
-<p><strong>Cas limites / pièges</strong> :</p>
-<ul>
-<li><code>s</code> doit être modifiable : un littéral (<code>char *s = &quot;hello&quot;</code>) provoque un
-comportement indéfini.</li>
-<li>Le callback reçoit l&#39;<strong>adresse</strong> du caractère : il peut le modifier avec
-<code>*c = ...</code>.</li>
-<li>Le callback est appelé exactement une fois par caractère.</li>
-<li>Si <code>s</code> ou <code>f</code> est <code>NULL</code>, la fonction ne fait rien (garde).</li>
-<li>L&#39;index est un <code>unsigned int</code> ; pour une chaîne de plus de <code>UINT_MAX</code>
-caractères, il déborderait (théorique).</li>
-</ul>
-<p><strong>Complexité</strong> : <code>O(n)</code>.</p>
 <h2 id="f-sortie-sur-descripteur">F. Sortie sur descripteur</h2>
-<p>Les quatre fonctions suivantes écrivent sur un descripteur de fichier
-(<code>fd</code>). Elles ignorent le retour de <code>write</code> : une erreur d&#39;écriture n&#39;est pas
-signalée. Elles ne tamponnent pas les données, contrairement à <code>printf</code>.</p>
+<p>Ces fonctions écrivent sur un <code>fd</code> et ignorent le retour de <code>write</code> : aucune erreur n'est signalée, aucun buffering.</p>
 <h3 id="ft_putchar_fd"><code>ft_putchar_fd</code></h3>
-<p><strong>Fichier</strong> : <code>ft_putchar_fd.c</code></p>
-<pre><code class="language-c">void    ft_putchar_fd(char c, int fd);
-</code></pre>
-<p><strong>Rôle</strong> : écrire un caractère sur <code>fd</code>.</p>
-<p><strong>Paramètres</strong> : <code>c</code> — caractère ; <code>fd</code> — descripteur de destination.</p>
-<p><strong>Retour</strong> : aucun.</p>
-<p><strong>Algorithme</strong> : <code>write(fd, &amp;c, 1)</code>.</p>
+<p><strong>Rôle</strong> — Écrit exactement un octet, le caractère <code>c</code>, sur le descripteur <code>fd</code> avec <code>write</code>. Le retour de <code>write</code> n'est pas vérifié. <span class="fn-cost">O(1)</span></p>
+<p><strong>Ligne par ligne</strong></p>
 <pre><code class="language-c">void    ft_putchar_fd(char c, int fd)
 {
-    write(fd, &amp;c, 1);
-}
-</code></pre>
-<p><strong>Exemple</strong> :</p>
-<pre><code class="language-c">ft_putchar_fd(&#39;a&#39;, 1);   /* affiche a sur la sortie standard */
-ft_putchar_fd(&#39;\n&#39;, 2);  /* saut de ligne sur la sortie d&#39;erreur */
-</code></pre>
-<p><strong>Cas limites / pièges</strong> :</p>
-<ul>
-<li>Il faut passer l&#39;adresse <code>&amp;c</code>, car <code>write</code> attend un pointeur.</li>
-<li><code>fd</code> invalide : <code>write</code> renvoie <code>-1</code>, ignoré ici.</li>
-<li><code>write</code> peut écrire partiellement ; sur un seul octet, le cas est rare mais
-possible.</li>
-<li>Aucun <code>&#39;\0&#39;</code> n&#39;est ajouté.</li>
-</ul>
-<p><strong>Complexité</strong> : <code>O(1)</code>.</p>
+    write(fd, &amp;c, 1);                 /* 1 octet depuis l'adresse de c */
+}</code></pre>
+<p><strong>Exemple</strong> — <code>ft_putchar_fd('a', 1)</code> → <code>a</code> sur stdout.</p>
+<ul><li>Il faut <code>&amp;c</code>, pas <code>c</code> : <code>write</code> attend un pointeur.</li></ul>
+
 <h3 id="ft_putstr_fd"><code>ft_putstr_fd</code></h3>
-<p><strong>Fichier</strong> : <code>ft_putstr_fd.c</code></p>
-<pre><code class="language-c">void    ft_putstr_fd(char *s, int fd);
-</code></pre>
-<p><strong>Rôle</strong> : écrire une chaîne sur <code>fd</code>.</p>
-<p><strong>Paramètres</strong> : <code>s</code> — chaîne ; <code>fd</code> — descripteur.</p>
-<p><strong>Retour</strong> : aucun.</p>
-<p><strong>Algorithme</strong> :</p>
-<ol>
-<li>si <code>s == NULL</code>, ne rien faire ;</li>
-<li><code>write(fd, s, ft_strlen(s))</code>.</li>
-</ol>
-<pre><code class="language-c">if (s)
-    write(fd, s, ft_strlen(s));
-</code></pre>
-<p><strong>Exemple</strong> :</p>
-<pre><code class="language-c">ft_putstr_fd(&quot;hello&quot;, 1);   /* hello */
-</code></pre>
-<p><strong>Cas limites / pièges</strong> :</p>
-<ul>
-<li>Le <code>&#39;\0&#39;</code> n&#39;est pas écrit.</li>
-<li><code>s == NULL</code> est toléré (aucune écriture).</li>
-<li>Le retour de <code>write</code> est ignoré.</li>
-<li>Une écriture partielle n&#39;est pas gérée.</li>
-<li><code>ft_strlen</code> exige une chaîne terminée.</li>
-</ul>
-<p><strong>Complexité</strong> : <code>O(n)</code>.</p>
+<p><strong>Rôle</strong> — Écrit la chaîne <code>s</code> sur <code>fd</code>, sans son <code>'\0'</code>, si <code>s</code> n'est pas <code>NULL</code>. Le retour de <code>write</code> n'est pas vérifié. <span class="fn-cost">O(n)</span></p>
+<p><strong>Ligne par ligne</strong></p>
+<pre><code class="language-c">void    ft_putstr_fd(char *s, int fd)
+{
+    if (s)                            /* tolère NULL */
+        write(fd, s, ft_strlen(s));   /* écrit sans le '\0' */
+}</code></pre>
+<p><strong>Exemple</strong> — <code>ft_putstr_fd("hello", 1)</code> → <code>hello</code>.</p>
+<ul><li>Le <code>'\0'</code> n'est pas écrit ; <code>s == NULL</code> est toléré.</li></ul>
+
 <h3 id="ft_putendl_fd"><code>ft_putendl_fd</code></h3>
-<p><strong>Fichier</strong> : <code>ft_putendl_fd.c</code></p>
-<pre><code class="language-c">void    ft_putendl_fd(char *s, int fd);
-</code></pre>
-<p><strong>Rôle</strong> : écrire une chaîne suivie d&#39;un saut de ligne sur <code>fd</code>.</p>
-<p><strong>Paramètres</strong> : <code>s</code> — chaîne ; <code>fd</code> — descripteur.</p>
-<p><strong>Retour</strong> : aucun.</p>
-<p><strong>Algorithme</strong> :</p>
-<ol>
-<li>si <code>s == NULL</code>, ne rien faire ;</li>
-<li>écrire <code>s</code> avec <code>ft_strlen(s)</code> octets ;</li>
-<li>écrire <code>&quot;\n&quot;</code> (1 octet).</li>
-</ol>
-<pre><code class="language-c">if (s)
+<p><strong>Rôle</strong> — Écrit <code>s</code> sur <code>fd</code> puis un <code>'\n'</code>, en deux appels à <code>write</code>. Si <code>s</code> est <code>NULL</code>, rien n'est écrit. <span class="fn-cost">O(n)</span></p>
+<p><strong>Ligne par ligne</strong></p>
+<pre><code class="language-c">void    ft_putendl_fd(char *s, int fd)
 {
-    write(fd, s, ft_strlen(s));
-    write(fd, &quot;\n&quot;, 1);
-}
-</code></pre>
-<p><strong>Exemple</strong> :</p>
-<pre><code class="language-c">ft_putendl_fd(&quot;hello&quot;, 1);
-/* hello
-   (retour à la ligne) */
-</code></pre>
-<p><strong>Cas limites / pièges</strong> :</p>
-<ul>
-<li>Deux appels à <code>write</code> : une erreur sur le second n&#39;est pas détectée.</li>
-<li><code>s == NULL</code> ne produit rien, pas même un saut de ligne.</li>
-<li>Le <code>&#39;\0&#39;</code> de <code>s</code> n&#39;est pas écrit.</li>
-<li><code>ft_strlen</code> exige une chaîne terminée.</li>
-</ul>
-<p><strong>Complexité</strong> : <code>O(n)</code>.</p>
+    if (s)
+    {
+        write(fd, s, ft_strlen(s));   /* la chaîne */
+        write(fd, "\n", 1);           /* puis le saut de ligne */
+    }
+}</code></pre>
+<p><strong>Exemple</strong> — <code>ft_putendl_fd("hello", 1)</code> → <code>hello\n</code>.</p>
+<ul><li>Deux appels à <code>write</code> : une erreur sur le second n'est pas détectée.</li><li><code>s == NULL</code> ne produit rien, pas même un saut de ligne.</li></ul>
+
 <h3 id="ft_putnbr_fd"><code>ft_putnbr_fd</code></h3>
-<p><strong>Fichier</strong> : <code>ft_putnbr_fd.c</code></p>
-<pre><code class="language-c">void    ft_putnbr_fd(int n, int fd);
-</code></pre>
-<p><strong>Rôle</strong> : écrire la représentation décimale de <code>n</code> sur <code>fd</code>.</p>
-<p><strong>Paramètres</strong> : <code>n</code> — entier ; <code>fd</code> — descripteur.</p>
-<p><strong>Retour</strong> : aucun.</p>
-<p><strong>Algorithme</strong> :</p>
-<ol>
-<li>si <code>n == INT_MIN</code> (<code>-2147483648</code>), écrire la chaîne <code>&quot;-2147483648&quot;</code> et
-terminer ;</li>
-<li>si <code>n &lt; 0</code>, écrire <code>&#39;-&#39;</code> et rendre <code>n</code> positif ;</li>
-<li>si <code>n &gt;= 10</code>, appeler récursivement <code>ft_putnbr_fd(n / 10, fd)</code> ;</li>
-<li>écrire le chiffre des unités <code>(n % 10) + &#39;0&#39;</code>.</li>
-</ol>
-<pre><code class="language-c">if (n == -2147483648)
+<p><strong>Rôle</strong> — Écrit <code>n</code> en décimal sur <code>fd</code>, chiffre par chiffre, en gérant le signe et le cas <code>INT_MIN</code>. Aucune allocation, aucune valeur renvoyée. <span class="fn-cost">O(log n)</span></p>
+<p><strong>Ligne par ligne</strong></p>
+<pre><code class="language-c">void    ft_putnbr_fd(int n, int fd)
 {
-    write(fd, &quot;-2147483648&quot;, 11);
-    return ;
-}
-if (n &lt; 0)
-{
-    ft_putchar_fd(&#39;-&#39;, fd);
-    n = -n;
-}
-if (n &gt;= 10)
-    ft_putnbr_fd(n / 10, fd);
-ft_putchar_fd((n % 10) + &#39;0&#39;, fd);
-</code></pre>
-<p><strong>Exemple</strong> :</p>
-<pre><code class="language-c">ft_putnbr_fd(42, 1);           /* 42 */
-ft_putnbr_fd(-42, 1);          /* -42 */
-ft_putnbr_fd(INT_MIN, 1);      /* -2147483648 */
-ft_putnbr_fd(0, 1);            /* 0 */
-</code></pre>
-<p><strong>Cas limites / pièges</strong> :</p>
-<ul>
-<li><code>INT_MIN</code> est traité séparément car <code>-INT_MIN</code> déborde dans un <code>int</code>.</li>
-<li>La récursion affiche les chiffres de gauche à droite : l&#39;appel sur
-<code>n / 10</code> précède l&#39;écriture de <code>n % 10</code>.</li>
-<li>Profondeur maximale : 10 chiffres, donc pas de risque de pile.</li>
-<li>Le retour de <code>write</code> est ignoré.</li>
-<li><code>n == 0</code> : <code>n &gt;= 10</code> est faux, on écrit <code>&#39;0&#39;</code>.</li>
-<li>Le littéral <code>&quot;-2147483648&quot;</code> est écrit sur 11 octets (10 chiffres + signe).</li>
-</ul>
-<p><strong>Complexité</strong> : <code>O(log10|n|)</code>.</p>
+    if (n == -2147483648)             /* INT_MIN : -n déborderait */
+    {
+        write(fd, "-2147483648", 11);
+        return ;
+    }
+    if (n &lt; 0)                        /* négatif */
+    {
+        ft_putchar_fd('-', fd);       /* écrit le signe */
+        n = -n;                       /* rend positif */
+    }
+    if (n &gt;= 10)                      /* plus d'un chiffre */
+        ft_putnbr_fd(n / 10, fd);     /* affiche les chiffres de gauche */
+    ft_putchar_fd((n % 10) + '0', fd);  /* puis l'unité */
+}</code></pre>
+<p><strong>Exemple</strong> — <code>ft_putnbr_fd(42, 1)</code> → <code>42</code> · <code>ft_putnbr_fd(INT_MIN, 1)</code> → <code>-2147483648</code>.</p>
+<ul><li>La récursion affiche les chiffres de gauche à droite.</li><li>Profondeur maximale : 10 chiffres, donc pas de risque de pile.</li></ul>
+
 <h2 id="g-listes-chaînées">G. Listes chaînées</h2>
-<p>Rappel de la structure :</p>
 <pre><code class="language-c">typedef struct s_list
 {
-    void            *content;
-    struct s_list    *next;
-}    t_list;
-</code></pre>
+    void            *content;         /* donnée, de type inconnu */
+    struct s_list    *next;           /* nœud suivant ou NULL */
+}    t_list;</code></pre>
 <p>Une liste vide est un pointeur <code>NULL</code>. Le dernier nœud a <code>next == NULL</code>.</p>
 <h3 id="ft_lstnew"><code>ft_lstnew</code></h3>
-<p><strong>Fichier</strong> : <code>ft_lstnew.c</code></p>
-<pre><code class="language-c">t_list    *ft_lstnew(void *content);
-</code></pre>
-<p><strong>Rôle</strong> : allouer et initialiser un nouveau nœud.</p>
-<p><strong>Paramètres</strong> : <code>content</code> — pointeur stocké dans le nœud (non copié).</p>
-<p><strong>Retour</strong> : nouveau nœud, ou <code>NULL</code> si <code>malloc</code> échoue.</p>
-<p><strong>Algorithme</strong> :</p>
-<ol>
-<li><code>malloc(sizeof(t_list))</code> ;</li>
-<li>si échec, renvoyer <code>NULL</code> ;</li>
-<li><code>new_node-&gt;content = content</code> ;</li>
-<li><code>new_node-&gt;next = NULL</code> ;</li>
-<li>renvoyer <code>new_node</code>.</li>
-</ol>
-<pre><code class="language-c">new_node = (t_list *) malloc(sizeof(t_list));
-if (!new_node)
-    return (NULL);
-new_node-&gt;content = content;
-new_node-&gt;next = NULL;
-return (new_node);
-</code></pre>
-<p><strong>Exemple</strong> :</p>
-<pre><code class="language-c">t_list    *node = ft_lstnew(ft_strdup(&quot;hello&quot;));
+<p><strong>Rôle</strong> — Alloue un nœud <code>t_list</code>, y stocke le pointeur <code>content</code> tel quel et met <code>next</code> à <code>NULL</code>. Renvoie le nœud, ou <code>NULL</code> si l'allocation échoue ; <code>content</code> n'est pas copié. <span class="fn-cost">O(1)</span></p>
+<p><strong>Ligne par ligne</strong></p>
+<pre><code class="language-c">t_list    *ft_lstnew(void *content)
+{
+    t_list    *new_node;              /* nœud alloué */
 
-/* node-&gt;content = &quot;hello&quot;, node-&gt;next = NULL */
-ft_lstclear(&amp;node, free);
-</code></pre>
-<p><strong>Cas limites / pièges</strong> :</p>
-<ul>
-<li><code>content</code> peut être <code>NULL</code> : le nœud est valide, seul son contenu est nul.</li>
-<li>Le contenu n&#39;est pas copié : si c&#39;est un pointeur vers une variable locale,
-sa durée de vie doit dépasser celle du nœud.</li>
-<li><code>next</code> doit être initialisé à <code>NULL</code>, sinon le parcours est indéfini.</li>
-<li>L&#39;appelant possède le nœud et doit le libérer (avec <code>free</code> ou
-<code>ft_lstdelone</code>).</li>
-</ul>
-<p><strong>Complexité</strong> : <code>O(1)</code>.</p>
+    new_node = (t_list *) malloc(sizeof(t_list));
+    if (!new_node)
+        return (NULL);
+    new_node-&gt;content = content;      /* stocke le pointeur tel quel */
+    new_node-&gt;next = NULL;            /* dernier nœud */
+    return (new_node);
+}</code></pre>
+<p><strong>Exemple</strong> — <code>ft_lstnew(ft_strdup("hello"))</code> → nœud avec <code>content</code> et <code>next == NULL</code>.</p>
+<ul><li><code>content</code> n'est pas copié : la donnée doit vivre aussi longtemps que le nœud.</li></ul>
+
 <h3 id="ft_lstadd_front"><code>ft_lstadd_front</code></h3>
-<p><strong>Fichier</strong> : <code>ft_lstadd_front.c</code></p>
-<pre><code class="language-c">void    ft_lstadd_front(t_list **lst, t_list *new);
-</code></pre>
-<p><strong>Rôle</strong> : insérer <code>new</code> en tête de liste.</p>
-<p><strong>Paramètres</strong> :</p>
-<table>
-<thead>
-<tr>
-<th>Nom</th>
-<th>Sens</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>lst</code></td>
-<td>adresse du pointeur de tête</td>
-</tr>
-<tr>
-<td><code>new</code></td>
-<td>nœud à insérer</td>
-</tr>
-</tbody></table>
-<p><strong>Retour</strong> : aucun.</p>
-<p><strong>Algorithme</strong> :</p>
-<ol>
-<li>si <code>lst == NULL</code> ou <code>new == NULL</code>, ne rien faire ;</li>
-<li><code>new-&gt;next = *lst</code> ;</li>
-<li><code>*lst = new</code>.</li>
-</ol>
-<pre><code class="language-c">if (lst &amp;&amp; new)
+<p><strong>Rôle</strong> — Insère <code>new</code> en tête de liste : son <code>next</code> devient l'ancienne tête, puis <code>*lst</code> pointe sur <code>new</code>. Coût constant, aucun parcours. <span class="fn-cost">O(1)</span></p>
+<p><strong>Ligne par ligne</strong></p>
+<pre><code class="language-c">void    ft_lstadd_front(t_list **lst, t_list *new)
 {
-    new-&gt;next = *lst;
-    *lst = new;
-}
-</code></pre>
-<p><strong>Exemple</strong> :</p>
-<pre><code class="language-c">t_list    *lst = ft_lstnew(ft_strdup(&quot;b&quot;));
+    if (lst &amp;&amp; new)
+    {
+        new-&gt;next = *lst;             /* chaîne l'ancienne tête */
+        *lst = new;                   /* remplace la tête */
+    }
+}</code></pre>
+<p><strong>Exemple</strong> — liste <code>b</code>, puis <code>ft_lstadd_front(&amp;lst, a)</code> → <code>a -&gt; b</code>.</p>
+<ul><li>Inverser les deux affectations fait perdre l'ancienne tête.</li><li><code>new</code> ne doit pas déjà être chaîné, sinon on crée un cycle.</li></ul>
 
-ft_lstadd_front(&amp;lst, ft_lstnew(ft_strdup(&quot;a&quot;)));
-/* lst = a -&gt; b */
-</code></pre>
-<p><strong>Cas limites / pièges</strong> :</p>
-<ul>
-<li>L&#39;ordre des deux affectations est important : si on remplace <code>*lst</code> avant de
-chaîner, on perd l&#39;ancienne tête.</li>
-<li>Liste vide (<code>*lst == NULL</code>) : <code>new-&gt;next = NULL</code>, puis <code>*lst = new</code>.</li>
-<li><code>new</code> doit être un nœud non déjà chaîné ; sinon on crée un cycle.</li>
-<li><code>new == NULL</code> est ignoré silencieusement.</li>
-<li><code>lst</code> doit être l&#39;adresse d&#39;un pointeur valide.</li>
-</ul>
-<p><strong>Complexité</strong> : <code>O(1)</code>.</p>
 <h3 id="ft_lstsize"><code>ft_lstsize</code></h3>
-<p><strong>Fichier</strong> : <code>ft_lstsize.c</code></p>
-<pre><code class="language-c">int    ft_lstsize(t_list *lst);
-</code></pre>
-<p><strong>Rôle</strong> : compter le nombre de nœuds.</p>
-<p><strong>Paramètres</strong> : <code>lst</code> — premier nœud (ou <code>NULL</code>).</p>
-<p><strong>Retour</strong> : nombre de nœuds.</p>
-<p><strong>Algorithme</strong> :</p>
-<ol>
-<li>initialiser <code>count</code> à 0 ;</li>
-<li>tant que <code>lst</code> est non nul, incrémenter <code>count</code> et avancer ;</li>
-<li>renvoyer <code>count</code>.</li>
-</ol>
-<pre><code class="language-c">count = 0;
-while (lst)
+<p><strong>Rôle</strong> — Parcourt la liste depuis <code>lst</code> jusqu'au <code>NULL</code> final et renvoie le nombre de nœuds. Renvoie <code>0</code> pour une liste vide. <span class="fn-cost">O(n)</span></p>
+<p><strong>Ligne par ligne</strong></p>
+<pre><code class="language-c">int    ft_lstsize(t_list *lst)
 {
-    count++;
-    lst = lst-&gt;next;
-}
-return (count);
-</code></pre>
-<p><strong>Exemple</strong> :</p>
-<pre><code class="language-c">ft_lstsize(NULL);              /* 0 */
-ft_lstsize(ft_lstnew(NULL));   /* 1 */
-</code></pre>
-<p><strong>Cas limites / pièges</strong> :</p>
-<ul>
-<li>Liste vide : renvoie <code>0</code>.</li>
-<li>Si la liste contient un cycle, la fonction boucle indéfiniment.</li>
-<li>Le type de retour est <code>int</code> : une liste de plus de <code>INT_MAX</code> nœuds
-déborderait (théorique).</li>
-<li>Ne modifie pas la liste (le paramètre est une copie du pointeur).</li>
-</ul>
-<p><strong>Complexité</strong> : <code>O(n)</code>.</p>
+    int    count;                     /* nombre de nœuds */
+
+    count = 0;
+    while (lst)                       /* jusqu'au NULL final */
+    {
+        count++;
+        lst = lst-&gt;next;              /* nœud suivant */
+    }
+    return (count);
+}</code></pre>
+<p><strong>Exemple</strong> — <code>ft_lstsize(NULL)</code> → <code>0</code>.</p>
+<ul><li>Un cycle provoque une boucle infinie.</li></ul>
+
 <h3 id="ft_lstlast"><code>ft_lstlast</code></h3>
-<p><strong>Fichier</strong> : <code>ft_lstlast.c</code></p>
-<pre><code class="language-c">t_list    *ft_lstlast(t_list *lst);
-</code></pre>
-<p><strong>Rôle</strong> : renvoyer le dernier nœud.</p>
-<p><strong>Paramètres</strong> : <code>lst</code> — premier nœud (ou <code>NULL</code>).</p>
-<p><strong>Retour</strong> : dernier nœud, ou <code>NULL</code> si la liste est vide.</p>
-<p><strong>Algorithme</strong> :</p>
-<ol>
-<li>si <code>lst == NULL</code>, renvoyer <code>NULL</code> ;</li>
-<li>tant que <code>lst-&gt;next</code> est non nul, avancer ;</li>
-<li>renvoyer <code>lst</code>.</li>
-</ol>
-<pre><code class="language-c">if (!lst)
-    return (NULL);
-while (lst-&gt;next)
-    lst = lst-&gt;next;
-return (lst);
-</code></pre>
-<p><strong>Exemple</strong> :</p>
-<pre><code class="language-c">t_list    *last = ft_lstlast(lst);
+<p><strong>Rôle</strong> — Parcourt la liste depuis <code>lst</code> jusqu'au nœud dont <code>next</code> vaut <code>NULL</code> et le renvoie. Renvoie <code>NULL</code> si la liste est vide. <span class="fn-cost">O(n)</span></p>
+<p><strong>Ligne par ligne</strong></p>
+<pre><code class="language-c">t_list    *ft_lstlast(t_list *lst)
+{
+    if (!lst)
+        return (NULL);                /* liste vide */
+    while (lst-&gt;next)                 /* tant qu'il y a un suivant */
+        lst = lst-&gt;next;
+    return (lst);                     /* dernier nœud */
+}</code></pre>
+<p><strong>Exemple</strong> — <code>ft_lstlast(lst)</code> → dernier nœud, ou <code>NULL</code> si la liste est vide.</p>
+<ul><li>Un seul nœud : renvoie ce nœud.</li></ul>
 
-if (last)
-    ft_putendl_fd((char *)last-&gt;content, 1);
-</code></pre>
-<p><strong>Cas limites / pièges</strong> :</p>
-<ul>
-<li>Liste vide : <code>NULL</code>.</li>
-<li>Un seul nœud : renvoie ce nœud.</li>
-<li>Un cycle provoque une boucle infinie.</li>
-<li>Le pointeur retourné est un nœud de la liste : ne pas le libérer
-séparément sans recoudre la liste.</li>
-</ul>
-<p><strong>Complexité</strong> : <code>O(n)</code>.</p>
 <h3 id="ft_lstadd_back"><code>ft_lstadd_back</code></h3>
-<p><strong>Fichier</strong> : <code>ft_lstadd_back.c</code></p>
-<pre><code class="language-c">void    ft_lstadd_back(t_list **lst, t_list *new);
-</code></pre>
-<p><strong>Rôle</strong> : ajouter <code>new</code> à la fin de la liste.</p>
-<p><strong>Paramètres</strong> :</p>
-<table>
-<thead>
-<tr>
-<th>Nom</th>
-<th>Sens</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>lst</code></td>
-<td>adresse du pointeur de tête</td>
-</tr>
-<tr>
-<td><code>new</code></td>
-<td>nœud à ajouter</td>
-</tr>
-</tbody></table>
-<p><strong>Retour</strong> : aucun.</p>
-<p><strong>Algorithme</strong> :</p>
-<ol>
-<li>si <code>lst == NULL</code> ou <code>new == NULL</code>, ne rien faire ;</li>
-<li>si <code>*lst == NULL</code>, <code>*lst = new</code> et terminer ;</li>
-<li>sinon, trouver le dernier avec <code>ft_lstlast</code> ;</li>
-<li><code>last-&gt;next = new</code>.</li>
-</ol>
-<pre><code class="language-c">if (!lst || !new)
-    return ;
-if (*lst == NULL)
+<p><strong>Rôle</strong> — Ajoute <code>new</code> après le dernier nœud de la liste, ou comme tête si elle est vide. Doit parcourir la liste pour trouver la queue, d'où un coût <code>O(n)</code>. <span class="fn-cost">O(n)</span></p>
+<p><strong>Ligne par ligne</strong></p>
+<pre><code class="language-c">void    ft_lstadd_back(t_list **lst, t_list *new)
 {
-    *lst = new;
-    return ;
-}
-last = ft_lstlast(*lst);
-last-&gt;next = new;
-</code></pre>
-<p><strong>Exemple</strong> :</p>
-<pre><code class="language-c">t_list    *lst = NULL;
+    t_list    *last;                  /* dernier nœud */
 
-ft_lstadd_back(&amp;lst, ft_lstnew(ft_strdup(&quot;a&quot;)));
-ft_lstadd_back(&amp;lst, ft_lstnew(ft_strdup(&quot;b&quot;)));
-/* lst = a -&gt; b */
-</code></pre>
-<p><strong>Cas limites / pièges</strong> :</p>
-<ul>
-<li><code>new-&gt;next</code> n&#39;est <strong>pas</strong> remis à <code>NULL</code> par cette fonction. <code>ft_lstnew</code>
-l&#39;initialise, mais si on passe un nœud déjà utilisé, la liste peut devenir
-cyclique.</li>
-<li>Liste vide : le nouveau nœud devient la tête.</li>
-<li><code>new == NULL</code> est ignoré.</li>
-<li>Complexité linéaire : pour ajouter <code>n</code> éléments en queue, le coût total est
-<code>O(n²)</code> si on n&#39;a pas de pointeur de queue.</li>
-<li>Le paramètre est <code>t_list **</code> car la tête change quand la liste est vide.</li>
-</ul>
-<p><strong>Complexité</strong> : <code>O(n)</code>.</p>
+    if (!lst || !new)
+        return ;
+    if (*lst == NULL)                 /* liste vide */
+    {
+        *lst = new;
+        return ;
+    }
+    last = ft_lstlast(*lst);          /* trouve la queue */
+    last-&gt;next = new;                 /* accroche le nouveau nœud */
+}</code></pre>
+<p><strong>Exemple</strong> — liste <code>a</code>, puis <code>ft_lstadd_back(&amp;lst, b)</code> → <code>a -&gt; b</code>.</p>
+<ul><li>Ne remet pas <code>new-&gt;next</code> à <code>NULL</code> : un nœud déjà chaîné crée un cycle.</li><li>Ajouter <code>n</code> éléments en queue coûte <code>O(n²)</code> au total.</li></ul>
+
 <h3 id="ft_lstdelone"><code>ft_lstdelone</code></h3>
-<p><strong>Fichier</strong> : <code>ft_lstdelone.c</code></p>
-<pre><code class="language-c">void    ft_lstdelone(t_list *lst, void (*del)(void *));
-</code></pre>
-<p><strong>Rôle</strong> : libérer le contenu d&#39;un nœud puis le nœud lui-même.</p>
-<p><strong>Paramètres</strong> :</p>
-<table>
-<thead>
-<tr>
-<th>Nom</th>
-<th>Sens</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>lst</code></td>
-<td>nœud à supprimer</td>
-</tr>
-<tr>
-<td><code>del</code></td>
-<td>fonction de libération du contenu</td>
-</tr>
-</tbody></table>
-<p><strong>Retour</strong> : aucun.</p>
-<p><strong>Algorithme</strong> :</p>
-<ol>
-<li>si <code>lst == NULL</code> ou <code>del == NULL</code>, ne rien faire ;</li>
-<li><code>del(lst-&gt;content)</code> ;</li>
-<li><code>free(lst)</code>.</li>
-</ol>
-<pre><code class="language-c">if (lst &amp;&amp; del)
+<p><strong>Rôle</strong> — Libère le contenu du nœud avec le callback <code>del</code>, puis libère le nœud lui-même. Ici <code>del</code> a la signature <code>void del(void *content)</code> : elle reçoit le pointeur stocké dans <code>content</code> et doit savoir le libérer (souvent <code>free</code>). Le nœud précédent n'est pas recousu. <span class="fn-cost">O(1)</span></p>
+<p><strong>Ligne par ligne</strong></p>
+<pre><code class="language-c">void    ft_lstdelone(t_list *lst, void (*del)(void *))
 {
-    del(lst-&gt;content);
-    free(lst);
-}
-</code></pre>
-<p><strong>Exemple</strong> :</p>
-<pre><code class="language-c">t_list    *node = ft_lstnew(ft_strdup(&quot;a&quot;));
+    if (lst &amp;&amp; del)
+    {
+        del(lst-&gt;content);            /* libère le contenu */
+        free(lst);                    /* puis le nœud */
+    }
+}</code></pre>
+<p><strong>Exemple</strong> — <code>ft_lstdelone(node, free)</code> → contenu et nœud libérés.</p>
+<ul><li>Ne recoud pas la liste : le <code>next</code> du nœud précédent reste à mettre à jour.</li><li>Le pointeur <code>lst</code> devient <em>dangling</em>.</li></ul>
 
-ft_lstdelone(node, free);
-/* node ne doit plus être utilisé */
-</code></pre>
-<p><strong>Cas limites / pièges</strong> :</p>
-<ul>
-<li>La fonction <strong>ne recoud pas</strong> la liste : elle ne met pas à jour le <code>next</code>
-du nœud précédent. C&#39;est à l&#39;appelant de le faire.</li>
-<li>Elle ne libère <strong>pas</strong> <code>lst-&gt;next</code>.</li>
-<li>Si <code>del</code> est <code>NULL</code>, rien n&#39;est libéré (même pas le nœud).</li>
-<li><code>del(lst-&gt;content)</code> est appelé même si <code>content == NULL</code> ; <code>free(NULL)</code> est
-sûr, mais une autre fonction <code>del</code> doit tolérer <code>NULL</code> si le contenu peut
-l&#39;être.</li>
-<li>Après l&#39;appel, le pointeur <code>lst</code> est dangling.</li>
-</ul>
-<p><strong>Complexité</strong> : <code>O(1)</code> (+ coût de <code>del</code>).</p>
 <h3 id="ft_lstclear"><code>ft_lstclear</code></h3>
-<p><strong>Fichier</strong> : <code>ft_lstclear.c</code></p>
-<pre><code class="language-c">void    ft_lstclear(t_list **lst, void (*del)(void *));
-</code></pre>
-<p><strong>Rôle</strong> : libérer tous les nœuds de la liste et remettre la tête à <code>NULL</code>.</p>
-<p><strong>Paramètres</strong> :</p>
-<table>
-<thead>
-<tr>
-<th>Nom</th>
-<th>Sens</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>lst</code></td>
-<td>adresse du pointeur de tête</td>
-</tr>
-<tr>
-<td><code>del</code></td>
-<td>fonction de libération du contenu</td>
-</tr>
-</tbody></table>
-<p><strong>Retour</strong> : aucun.</p>
-<p><strong>Algorithme</strong> :</p>
-<ol>
-<li>si <code>lst == NULL</code> ou <code>del == NULL</code>, ne rien faire ;</li>
-<li><code>current = *lst</code> ;</li>
-<li>tant que <code>current</code> est non nul :<ul>
-<li>sauvegarder <code>next_node = current-&gt;next</code> ;</li>
-<li><code>ft_lstdelone(current, del)</code> ;</li>
-<li><code>current = next_node</code> ;</li>
-</ul>
-</li>
-<li><code>*lst = NULL</code>.</li>
-</ol>
-<pre><code class="language-c">current = *lst;
-while (current)
+<p><strong>Rôle</strong> — Parcourt la liste et, pour chaque nœud, appelle <code>del(content)</code> puis libère le nœud, en sauvegardant <code>next</code> avant chaque <code>free</code>. Ici <code>del</code> est le callback de libération du contenu, de signature <code>void del(void *content)</code>. À la fin, <code>*lst</code> vaut <code>NULL</code>. <span class="fn-cost">O(n)</span></p>
+<p><strong>Ligne par ligne</strong></p>
+<pre><code class="language-c">void    ft_lstclear(t_list **lst, void (*del)(void *))
 {
-    next_node = current-&gt;next;
-    ft_lstdelone(current, del);
-    current = next_node;
-}
-*lst = NULL;
-</code></pre>
-<p><strong>Exemple</strong> :</p>
-<pre><code class="language-c">t_list    *lst = ft_lstnew(ft_strdup(&quot;a&quot;));
+    t_list    *current;               /* nœud courant */
+    t_list    *next_node;             /* suivant sauvegardé */
 
-ft_lstadd_back(&amp;lst, ft_lstnew(ft_strdup(&quot;b&quot;)));
-ft_lstclear(&amp;lst, free);
-/* lst == NULL */
-</code></pre>
-<p><strong>Cas limites / pièges</strong> :</p>
-<ul>
-<li><code>del == NULL</code> : la fonction retourne sans rien faire, la liste et son
-contenu restent alloués. Il faut toujours fournir <code>del</code>.</li>
-<li>Sauvegarder <code>next_node</code> avant <code>ft_lstdelone</code> est indispensable : après
-<code>free(current)</code>, <code>current-&gt;next</code> serait une lecture après libération.</li>
-<li><code>lst == NULL</code> : rien à faire.</li>
-<li>Liste vide (<code>*lst == NULL</code>) : la boucle ne s&#39;exécute pas, <code>*lst = NULL</code>.</li>
-<li>Ne pas appeler <code>ft_lstclear</code> sur une liste déjà libérée : double free.</li>
-</ul>
-<p><strong>Complexité</strong> : <code>O(n)</code>.</p>
+    if (!lst || !del)
+        return ;
+    current = *lst;
+    while (current)
+    {
+        next_node = current-&gt;next;    /* sauve AVANT free */
+        ft_lstdelone(current, del);
+        current = next_node;
+    }
+    *lst = NULL;                      /* tête remise à NULL */
+}</code></pre>
+<p><strong>Exemple</strong> — <code>ft_lstclear(&amp;lst, free)</code> → <code>lst == NULL</code>.</p>
+<ul><li><code>del == NULL</code> : la fonction ne fait rien, la liste reste allouée.</li><li>Ne pas appeler sur une liste déjà libérée (double free).</li></ul>
+
 <h3 id="ft_lstiter"><code>ft_lstiter</code></h3>
-<p><strong>Fichier</strong> : <code>ft_lstiter.c</code></p>
-<pre><code class="language-c">void    ft_lstiter(t_list *lst, void (*f)(void *));
-</code></pre>
-<p><strong>Rôle</strong> : appliquer <code>f</code> au contenu de chaque nœud.</p>
-<p><strong>Paramètres</strong> :</p>
-<table>
-<thead>
-<tr>
-<th>Nom</th>
-<th>Sens</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>lst</code></td>
-<td>premier nœud</td>
-</tr>
-<tr>
-<td><code>f</code></td>
-<td>fonction appliquée à <code>content</code></td>
-</tr>
-</tbody></table>
-<p><strong>Retour</strong> : aucun.</p>
-<p><strong>Algorithme</strong> :</p>
-<ol>
-<li>si <code>lst == NULL</code> ou <code>f == NULL</code>, ne rien faire ;</li>
-<li>tant que <code>lst</code> est non nul :<ul>
-<li>appeler <code>f(lst-&gt;content)</code> ;</li>
-<li>avancer <code>lst = lst-&gt;next</code>.</li>
-</ul>
-</li>
-</ol>
-<pre><code class="language-c">if (!lst || !f)
-    return ;
-while (lst)
+<p><strong>Rôle</strong> — Parcourt la liste et appelle le callback <code>f</code> sur le contenu de chaque nœud. Ici <code>f</code> a la signature <code>void f(void *content)</code> : elle reçoit le pointeur brut stocké dans <code>content</code> et peut modifier la donnée pointée, mais pas remplacer le pointeur dans le nœud. Aucune allocation, rien n'est renvoyé. <span class="fn-cost">O(n)</span></p>
+<p><strong>Ligne par ligne</strong></p>
+<pre><code class="language-c">void    ft_lstiter(t_list *lst, void (*f)(void *))
 {
-    f(lst-&gt;content);
-    lst = lst-&gt;next;
-}
-</code></pre>
-<p><strong>Exemple</strong> :</p>
-<pre><code class="language-c">static void    print(void *content)
-{
-    ft_putendl_fd((char *)content, 1);
-}
+    if (!lst || !f)
+        return ;
+    while (lst)
+    {
+        f(lst-&gt;content);              /* applique f au contenu */
+        lst = lst-&gt;next;              /* nœud suivant */
+    }
+}</code></pre>
+<p><strong>Exemple</strong> — <code>ft_lstiter(lst, print)</code> affiche chaque contenu.</p>
+<ul><li><code>f</code> peut modifier le contenu, mais pas la structure de la liste.</li><li>La fonction ne libère rien.</li></ul>
 
-ft_lstiter(lst, print);
-</code></pre>
-<p><strong>Cas limites / pièges</strong> :</p>
-<ul>
-<li><code>f</code> peut modifier le contenu, mais pas la structure de la liste.</li>
-<li><code>f == NULL</code> est ignoré.</li>
-<li>La fonction ne libère rien.</li>
-<li>Si <code>f</code> modifie <code>content</code> et que celui-ci est partagé, attention aux
-effets de bord.</li>
-<li>Un cycle dans la liste provoque une boucle infinie.</li>
-</ul>
-<p><strong>Complexité</strong> : <code>O(n)</code> (+ coût de <code>f</code>).</p>
 <h3 id="ft_lstmap"><code>ft_lstmap</code></h3>
-<p><strong>Fichier</strong> : <code>ft_lstmap.c</code></p>
-<pre><code class="language-c">t_list    *ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *));
-</code></pre>
-<p><strong>Rôle</strong> : créer une nouvelle liste en appliquant <code>f</code> au contenu de chaque
-nœud.</p>
-<p><strong>Paramètres</strong> :</p>
-<table>
-<thead>
-<tr>
-<th>Nom</th>
-<th>Sens</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>lst</code></td>
-<td>premier nœud de la liste source</td>
-</tr>
-<tr>
-<td><code>f</code></td>
-<td>transformation du contenu</td>
-</tr>
-<tr>
-<td><code>del</code></td>
-<td>libération du contenu en cas d&#39;échec</td>
-</tr>
-</tbody></table>
-<p><strong>Retour</strong> : nouvelle liste, ou <code>NULL</code> si <code>lst</code> ou <code>f</code> est nul, ou si une
-allocation échoue.</p>
-<p><strong>Algorithme</strong> :</p>
-<ol>
-<li>si <code>lst == NULL</code> ou <code>f == NULL</code>, renvoyer <code>NULL</code> ;</li>
-<li>initialiser <code>new_list = NULL</code> ;</li>
-<li>pour chaque nœud source :<ul>
-<li><code>content = f(lst-&gt;content)</code> ;</li>
-<li><code>new_node = ft_lstnew(content)</code> ;</li>
-<li>si <code>new_node == NULL</code> :<ul>
-<li>si <code>del</code>, <code>del(content)</code> ;</li>
-<li><code>ft_lstclear(&amp;new_list, del)</code> ;</li>
-<li>renvoyer <code>NULL</code> ;</li>
-</ul>
-</li>
-<li><code>ft_lstadd_back(&amp;new_list, new_node)</code> ;</li>
-<li>avancer dans la liste source ;</li>
-</ul>
-</li>
-<li>renvoyer <code>new_list</code>.</li>
-</ol>
-<pre><code class="language-c">content = f(lst-&gt;content);
-new_node = ft_lstnew(content);
-if (!new_node)
+<p><strong>Rôle</strong> — Construit une nouvelle liste en appliquant le callback <code>f</code> au contenu de chaque nœud source, puis en allouant un nœud pour le résultat. Ici <code>f</code> a la signature <code>void *f(void *content)</code> : elle reçoit un contenu, le transforme et renvoie un nouveau contenu (souvent une copie allouée). Le callback <code>del</code>, de signature <code>void del(void *content)</code>, sert uniquement en cas d'échec : il libère le contenu produit et les nœuds déjà créés avant de renvoyer <code>NULL</code>. La liste source n'est pas modifiée. <span class="fn-cost">O(n²)</span></p>
+<p><strong>Ligne par ligne</strong></p>
+<pre><code class="language-c">t_list    *ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *))
 {
-    if (del)
-        del(content);
-    ft_lstclear(&amp;new_list, del);
-    return (NULL);
-}
-ft_lstadd_back(&amp;new_list, new_node);
-lst = lst-&gt;next;
-</code></pre>
-<p><strong>Exemple</strong> :</p>
-<pre><code class="language-c">static void    *dup_str(void *content)
-{
-    return (ft_strdup((char *)content));
-}
+    t_list    *new_list;              /* nouvelle liste */
+    t_list    *new_node;              /* nœud créé */
+    void    *content;                 /* contenu transformé */
 
-t_list    *copy = ft_lstmap(lst, dup_str, free);
+    if (!lst || !f)
+        return (NULL);
+    new_list = NULL;
+    while (lst)
+    {
+        content = f(lst-&gt;content);    /* transforme le contenu */
+        new_node = ft_lstnew(content);
+        if (!new_node)                /* échec d'allocation */
+        {
+            if (del)
+                del(content);         /* libère le contenu produit */
+            ft_lstclear(&amp;new_list, del);
+            return (NULL);
+        }
+        ft_lstadd_back(&amp;new_list, new_node);
+        lst = lst-&gt;next;              /* avance dans la source */
+    }
+    return (new_list);
+}</code></pre>
+<p><strong>Exemple</strong> — <code>ft_lstmap(lst, dup_str, free)</code> → nouvelle liste de copies.</p>
+<ul><li><code>f</code> doit renvoyer un contenu alloué que <code>del</code> sait libérer.</li><li>La liste source n'est pas modifiée.</li><li><code>ft_lstadd_back</code> rend <code>ft_lstmap</code> <code>O(n²)</code>.</li></ul>
 
-/* copy est une nouvelle liste de copies */
-ft_lstclear(&amp;copy, free);
-</code></pre>
-<p><strong>Cas limites / pièges</strong> :</p>
-<ul>
-<li><code>f</code> doit renvoyer un contenu alloué (ou <code>NULL</code>) que <code>del</code> sait libérer.</li>
-<li>Si <code>del == NULL</code> et qu&#39;une allocation échoue, le contenu produit et la
-liste partielle ne sont pas libérés : fuite. Fournir <code>del</code> est essentiel.</li>
-<li>La liste d&#39;origine n&#39;est pas modifiée.</li>
-<li>Les nœuds de la nouvelle liste sont distincts, mais <code>f</code> peut renvoyer le
-même pointeur de contenu : dans ce cas, libérer les deux listes avec <code>free</code>
-provoquerait un double free. Le contrat habituel est que <code>f</code> duplique.</li>
-<li><code>ft_lstadd_back</code> est <code>O(n)</code> : <code>ft_lstmap</code> est donc <code>O(n²)</code> avec cette
-implémentation (on pourrait garder un pointeur de queue pour rester en
-<code>O(n)</code>).</li>
-<li>Si <code>f</code> renvoie <code>NULL</code>, <code>ft_lstnew(NULL)</code> réussit et crée un nœud au contenu
-nul ; <code>del(NULL)</code> doit être sûr.</li>
-</ul>
-<p><strong>Complexité</strong> : <code>O(n²)</code> à cause de <code>ft_lstadd_back</code>, ou <code>O(n)</code> si on ignore
-le parcours de queue.</p>
 <h2 id="tableau-récapitulatif">Tableau récapitulatif</h2>
 <table>
-<thead>
-<tr>
-<th>Fonction</th>
-<th>Alloue</th>
-<th>Libère</th>
-<th>Retour d&#39;erreur</th>
-<th>Complexité</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>ft_isalpha</code> … <code>ft_isprint</code></td>
-<td>non</td>
-<td>non</td>
-<td>—</td>
-<td><code>O(1)</code></td>
-</tr>
-<tr>
-<td><code>ft_strlen</code></td>
-<td>non</td>
-<td>non</td>
-<td>—</td>
-<td><code>O(n)</code></td>
-</tr>
-<tr>
-<td><code>ft_memset</code></td>
-<td>non</td>
-<td>non</td>
-<td>—</td>
-<td><code>O(n)</code></td>
-</tr>
-<tr>
-<td><code>ft_bzero</code></td>
-<td>non</td>
-<td>non</td>
-<td>—</td>
-<td><code>O(n)</code></td>
-</tr>
-<tr>
-<td><code>ft_memcpy</code></td>
-<td>non</td>
-<td>non</td>
-<td>—</td>
-<td><code>O(n)</code></td>
-</tr>
-<tr>
-<td><code>ft_memmove</code></td>
-<td>non</td>
-<td>non</td>
-<td>—</td>
-<td><code>O(n)</code></td>
-</tr>
-<tr>
-<td><code>ft_strlcpy</code></td>
-<td>non</td>
-<td>non</td>
-<td>—</td>
-<td><code>O(n)</code></td>
-</tr>
-<tr>
-<td><code>ft_strlcat</code></td>
-<td>non</td>
-<td>non</td>
-<td>—</td>
-<td><code>O(n + m)</code></td>
-</tr>
-<tr>
-<td><code>ft_toupper</code>, <code>ft_tolower</code></td>
-<td>non</td>
-<td>non</td>
-<td>—</td>
-<td><code>O(1)</code></td>
-</tr>
-<tr>
-<td><code>ft_strchr</code>, <code>ft_strrchr</code></td>
-<td>non</td>
-<td>non</td>
-<td><code>NULL</code></td>
-<td><code>O(n)</code></td>
-</tr>
-<tr>
-<td><code>ft_strncmp</code></td>
-<td>non</td>
-<td>non</td>
-<td>—</td>
-<td><code>O(n)</code></td>
-</tr>
-<tr>
-<td><code>ft_memchr</code></td>
-<td>non</td>
-<td>non</td>
-<td><code>NULL</code></td>
-<td><code>O(n)</code></td>
-</tr>
-<tr>
-<td><code>ft_memcmp</code></td>
-<td>non</td>
-<td>non</td>
-<td>—</td>
-<td><code>O(n)</code></td>
-</tr>
-<tr>
-<td><code>ft_strnstr</code></td>
-<td>non</td>
-<td>non</td>
-<td><code>NULL</code></td>
-<td><code>O(n·m)</code></td>
-</tr>
-<tr>
-<td><code>ft_atoi</code></td>
-<td>non</td>
-<td>non</td>
-<td>—</td>
-<td><code>O(n)</code></td>
-</tr>
-<tr>
-<td><code>ft_strdup</code></td>
-<td>oui</td>
-<td>non</td>
-<td><code>NULL</code></td>
-<td><code>O(n)</code></td>
-</tr>
-<tr>
-<td><code>ft_calloc</code></td>
-<td>oui</td>
-<td>non</td>
-<td><code>NULL</code></td>
-<td><code>O(n)</code></td>
-</tr>
-<tr>
-<td><code>ft_substr</code></td>
-<td>oui</td>
-<td>non</td>
-<td><code>NULL</code></td>
-<td><code>O(n)</code></td>
-</tr>
-<tr>
-<td><code>ft_strjoin</code></td>
-<td>oui</td>
-<td>non</td>
-<td><code>NULL</code></td>
-<td><code>O(n + m)</code></td>
-</tr>
-<tr>
-<td><code>ft_strtrim</code></td>
-<td>oui</td>
-<td>non</td>
-<td><code>NULL</code></td>
-<td><code>O(n·m)</code></td>
-</tr>
-<tr>
-<td><code>ft_split</code></td>
-<td>oui</td>
-<td>non</td>
-<td><code>NULL</code></td>
-<td><code>O(n)</code></td>
-</tr>
-<tr>
-<td><code>ft_itoa</code></td>
-<td>oui</td>
-<td>non</td>
-<td><code>NULL</code></td>
-<td><code>O(log n)</code></td>
-</tr>
-<tr>
-<td><code>ft_strmapi</code></td>
-<td>oui</td>
-<td>non</td>
-<td><code>NULL</code></td>
-<td><code>O(n)</code></td>
-</tr>
-<tr>
-<td><code>ft_striteri</code></td>
-<td>non</td>
-<td>non</td>
-<td>—</td>
-<td><code>O(n)</code></td>
-</tr>
-<tr>
-<td><code>ft_putchar_fd</code></td>
-<td>non</td>
-<td>non</td>
-<td>—</td>
-<td><code>O(1)</code></td>
-</tr>
-<tr>
-<td><code>ft_putstr_fd</code>, <code>ft_putendl_fd</code></td>
-<td>non</td>
-<td>non</td>
-<td>—</td>
-<td><code>O(n)</code></td>
-</tr>
-<tr>
-<td><code>ft_putnbr_fd</code></td>
-<td>non</td>
-<td>non</td>
-<td>—</td>
-<td><code>O(log n)</code></td>
-</tr>
-<tr>
-<td><code>ft_lstnew</code></td>
-<td>oui</td>
-<td>non</td>
-<td><code>NULL</code></td>
-<td><code>O(1)</code></td>
-</tr>
-<tr>
-<td><code>ft_lstadd_front</code></td>
-<td>non</td>
-<td>non</td>
-<td>—</td>
-<td><code>O(1)</code></td>
-</tr>
-<tr>
-<td><code>ft_lstsize</code></td>
-<td>non</td>
-<td>non</td>
-<td>—</td>
-<td><code>O(n)</code></td>
-</tr>
-<tr>
-<td><code>ft_lstlast</code></td>
-<td>non</td>
-<td>non</td>
-<td><code>NULL</code></td>
-<td><code>O(n)</code></td>
-</tr>
-<tr>
-<td><code>ft_lstadd_back</code></td>
-<td>non</td>
-<td>non</td>
-<td>—</td>
-<td><code>O(n)</code></td>
-</tr>
-<tr>
-<td><code>ft_lstdelone</code></td>
-<td>non</td>
-<td>oui (via <code>del</code>)</td>
-<td>—</td>
-<td><code>O(1)</code></td>
-</tr>
-<tr>
-<td><code>ft_lstclear</code></td>
-<td>non</td>
-<td>oui (via <code>del</code>)</td>
-<td>—</td>
-<td><code>O(n)</code></td>
-</tr>
-<tr>
-<td><code>ft_lstiter</code></td>
-<td>non</td>
-<td>non</td>
-<td>—</td>
-<td><code>O(n)</code></td>
-</tr>
-<tr>
-<td><code>ft_lstmap</code></td>
-<td>oui</td>
-<td>oui (via <code>del</code>, en cas d&#39;échec)</td>
-<td><code>NULL</code></td>
-<td><code>O(n²)</code> avec <code>ft_lstadd_back</code></td>
-</tr>
+<thead><tr><th>Famille</th><th>Fonctions</th><th>Alloue</th><th>Coût</th></tr></thead>
+<tbody>
+<tr><td>A</td><td>5 tests</td><td>non</td><td><code>O(1)</code></td></tr>
+<tr><td>B</td><td>7 mémoire</td><td>non</td><td><code>O(n)</code></td></tr>
+<tr><td>C</td><td>8 chaînes</td><td>non</td><td><code>O(n)</code>, <code>strnstr</code> en <code>O(n·m)</code></td></tr>
+<tr><td>D</td><td>3 conversion</td><td><code>strdup</code>, <code>calloc</code></td><td><code>O(n)</code></td></tr>
+<tr><td>E</td><td>7 supplémentaires</td><td>toutes sauf <code>striteri</code></td><td><code>O(n)</code>, <code>trim</code> en <code>O(n·m)</code></td></tr>
+<tr><td>F</td><td>4 sorties</td><td>non</td><td><code>O(1)</code> à <code>O(n)</code></td></tr>
+<tr><td>G</td><td>9 listes</td><td><code>lstnew</code>, <code>lstmap</code></td><td><code>O(1)</code> à <code>O(n²)</code></td></tr>
 </tbody></table>
 </article>
 <div class="page-next"><span>Pour aller plus loin</span><a href="notions.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="m11 18-6-6 6-6"></path></svg> Revoir les notions de C</a></div><footer class="site-footer"><p>Libft — documentation du projet, compilée depuis le code source.</p><p><a href="index.html">Accueil</a> · <a href="notions.html">Notions</a> · <a href="fonctions.html">Fonctions</a></p></footer>

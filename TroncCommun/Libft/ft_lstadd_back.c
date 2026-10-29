@@ -40,14 +40,21 @@ void	ft_lstadd_back(t_list **lst, t_list *new)
 }
 
 /*
+#include <stdio.h>
+
 int	main(void)
 {
+	t_list	a;
+	t_list	b;
 	t_list	*lst;
 
-	lst = ft_lstnew(ft_strdup("a"));
-	ft_lstadd_back(&lst, ft_lstnew(ft_strdup("b")));
-	ft_putendl_fd((char *)ft_lstlast(lst)->content, 1);
-	ft_lstclear(&lst, free);
+	a.content = "a";
+	a.next = NULL;
+	b.content = "b";
+	b.next = NULL;
+	lst = &a;
+	ft_lstadd_back(&lst, &b);
+	printf("%s\n", (char *)lst->next->content);
 	return (0);
 }
 */

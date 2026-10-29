@@ -34,19 +34,23 @@ void	ft_lstiter(t_list *lst, void (*f)(void *))
 }
 
 /*
+#include <stdio.h>
+
 static void	show(void *content)
 {
-	ft_putendl_fd((char *)content, 1);
+	printf("[%s]\n", (char *)content);
 }
 
 int	main(void)
 {
-	t_list	*lst;
+	t_list	a;
+	t_list	b;
 
-	lst = ft_lstnew(ft_strdup("a"));
-	ft_lstadd_back(&lst, ft_lstnew(ft_strdup("b")));
-	ft_lstiter(lst, show);
-	ft_lstclear(&lst, free);
+	a.content = "a";
+	a.next = &b;
+	b.content = "b";
+	b.next = NULL;
+	ft_lstiter(&a, show);
 	return (0);
 }
 */

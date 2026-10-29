@@ -6,7 +6,7 @@
 /*   By: tobillet <tobillet@student.42lehavre.fr>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/10/21 14:03:43 by tobillet         #+#    #+#              */
-/*   Updated: 2026/10/21 14:08:44 by tobillet        ###   ########.fr        */
+/*   Updated: 2026/10/27 10:09:32 by tobillet        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,22 +54,36 @@ t_list	*ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *))
 }
 
 /*
+#include <stdio.h>
+#include <string.h>
+
 static void	*dup_content(void *content)
 {
-	return (ft_strdup((char *)content));
+	char	*dst;
+
+	dst = malloc(strlen((char *)content) + 1);
+	if (!dst)
+		return (NULL);
+	strcpy(dst, (char *)content);
+	return (dst);
 }
 
 int	main(void)
 {
-	t_list	*lst;
+	t_list	a;
+	t_list	b;
 	t_list	*map;
 
-	lst = ft_lstnew(ft_strdup("a"));
-	ft_lstadd_back(&lst, ft_lstnew(ft_strdup("b")));
-	map = ft_lstmap(lst, dup_content, free);
-	ft_putendl_fd((char *)map->content, 1);
-	ft_lstclear(&lst, free);
-	ft_lstclear(&map, free);
+	a.content = "a";
+	a.next = &b;
+	b.content = "b";
+	b.next = NULL;
+	map = ft_lstmap(&a, dup_content, free);
+	printf("%s %s\n", (char *)map->content, (char *)map->next->content);
+	free(map->next->content);
+	free(map->next);
+	free(map->content);
+	free(map);
 	return (0);
 }
 */

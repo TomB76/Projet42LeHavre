@@ -28,14 +28,21 @@ void	ft_lstadd_front(t_list **lst, t_list *new)
 }
 
 /*
+#include <stdio.h>
+
 int	main(void)
 {
+	t_list	a;
+	t_list	b;
 	t_list	*lst;
 
-	lst = ft_lstnew(ft_strdup("b"));
-	ft_lstadd_front(&lst, ft_lstnew(ft_strdup("a")));
-	ft_putendl_fd((char *)lst->content, 1);
-	ft_lstclear(&lst, free);
+	a.content = "a";
+	a.next = NULL;
+	b.content = "b";
+	b.next = NULL;
+	lst = &b;
+	ft_lstadd_front(&lst, &a);
+	printf("%s %s\n", (char *)lst->content, (char *)lst->next->content);
 	return (0);
 }
 */

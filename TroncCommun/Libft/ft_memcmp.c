@@ -41,9 +41,11 @@ int	ft_memcmp(const void *s1, const void *s2, size_t n)
 }
 
 /*
+#include <stdio.h>
+
 int	main(void)
 {
-	ft_putnbr_fd(ft_memcmp("abc", "abd", 3), 1);
+	printf("%d\n", ft_memcmp("abc", "abd", 3));
 	return (0);
 }
 */

@@ -12,9 +12,9 @@
 
 #include "libft.h"
 
-int	ft_isprint(int print)
+int	ft_isprint(int c)
 {
-	return (print >= 32 && print <= 126);
+	return (c >= 32 && c <= 126);
 }
 
 /*

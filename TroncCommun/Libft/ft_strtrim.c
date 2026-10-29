@@ -42,12 +42,14 @@ char	*ft_strtrim(char const *s1, char const *set)
 }
 
 /*
+#include <stdio.h>
+
 int	main(void)
 {
 	char	*str;
 
 	str = ft_strtrim("  hello  ", " ");
-	ft_putendl_fd(str, 1);
+	printf("%s\n", str);
 	free(str);
 	return (0);
 }

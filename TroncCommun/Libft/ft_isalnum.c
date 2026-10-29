@@ -12,11 +12,11 @@
 
 #include "libft.h"
 
-int	ft_isalnum(int alnum)
+int	ft_isalnum(int c)
 {
-	return ((alnum >= 'A' && alnum <= 'Z')
-		|| (alnum >= 'a' && alnum <= 'z')
-		|| (alnum >= '0' && alnum <= '9'));
+	return ((c >= 'A' && c <= 'Z')
+		|| (c >= 'a' && c <= 'z')
+		|| (c >= '0' && c <= '9'));
 }
 
 /*

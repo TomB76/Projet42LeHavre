@@ -112,15 +112,21 @@ char	**ft_split(char const *s, char c)
 }
 
 /*
+#include <stdio.h>
+
 int	main(void)
 {
 	char	**tab;
+	int		i;
 
 	tab = ft_split("hello world 42", ' ');
-	ft_putendl_fd(tab[1], 1);
-	free(tab[0]);
-	free(tab[1]);
-	free(tab[2]);
+	i = 0;
+	while (tab[i])
+	{
+		printf("%s\n", tab[i]);
+		free(tab[i]);
+		i++;
+	}
 	free(tab);
 	return (0);
 }

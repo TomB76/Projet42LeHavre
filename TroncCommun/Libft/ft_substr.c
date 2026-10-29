@@ -45,12 +45,14 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 }
 
 /*
+#include <stdio.h>
+
 int	main(void)
 {
 	char	*str;
 
 	str = ft_substr("hello", 1, 3);
-	ft_putendl_fd(str, 1);
+	printf("%s\n", str);
 	free(str);
 	return (0);
 }

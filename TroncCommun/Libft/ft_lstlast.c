@@ -34,14 +34,18 @@ t_list	*ft_lstlast(t_list *lst)
 }
 
 /*
+#include <stdio.h>
+
 int	main(void)
 {
-	t_list	*lst;
+	t_list	a;
+	t_list	b;
 
-	lst = ft_lstnew(ft_strdup("a"));
-	ft_lstadd_back(&lst, ft_lstnew(ft_strdup("b")));
-	ft_putendl_fd((char *)ft_lstlast(lst)->content, 1);
-	ft_lstclear(&lst, free);
+	a.content = "a";
+	a.next = &b;
+	b.content = "b";
+	b.next = NULL;
+	printf("%s\n", (char *)ft_lstlast(&a)->content);
 	return (0);
 }
 */

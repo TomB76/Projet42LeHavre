@@ -31,12 +31,17 @@ void	ft_lstdelone(t_list *lst, void (*del)(void *))
 }
 
 /*
+#include <stdio.h>
+
 int	main(void)
 {
 	t_list	*lst;
 
-	lst = ft_lstnew(ft_strdup("a"));
+	lst = malloc(sizeof(t_list));
+	lst->content = malloc(1);
+	lst->next = NULL;
 	ft_lstdelone(lst, free);
+	printf("ok\n");
 	return (0);
 }
 */
