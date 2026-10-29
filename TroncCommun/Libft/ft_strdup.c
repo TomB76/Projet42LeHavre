@@ -31,3 +31,17 @@ char	*ft_strdup(const char *s)
 	ft_strlcpy(ptr, s, len + 1);
 	return (ptr);
 }
+
+/*
+#include <stdio.h>
+
+int	main(void)
+{
+	char	*copy;
+
+	copy = ft_strdup("hello");
+	printf("%s\n", copy);
+	free(copy);
+	return (0);
+}
+*/

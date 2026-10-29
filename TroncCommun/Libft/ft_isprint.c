@@ -12,7 +12,16 @@
 
 #include "libft.h"
 
-int	ft_isprint(int print)
+int	ft_isprint(int c)
 {
-	return (print >= 32 && print <= 126);
+	return (c >= 32 && c <= 126);
 }
+
+/*
+int	main(void)
+{
+	if (!ft_isprint(' ') || ft_isprint('\n'))
+		return (1);
+	return (0);
+}
+*/

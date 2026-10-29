@@ -35,3 +35,13 @@ char	*ft_strrchr(const char *s, int c)
 		return ((char *) s);
 	return ((char *) last);
 }
+
+/*
+#include <stdio.h>
+
+int	main(void)
+{
+	printf("%s\n", ft_strrchr("hello", 'l'));
+	return (0);
+}
+*/

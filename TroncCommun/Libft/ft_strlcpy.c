@@ -16,23 +16,23 @@
 * @file ft_strlcpy.c
 * @brief Implementation of the strlcpy function.
 *
-* This function copies up to dstsize - 1 characters from the string src to dst,
-* null-terminating the result if dstsize is not 0.
+* This function copies up to size - 1 characters from the string src to dst,
+* null-terminating the result if size is not 0.
 *
 * @param dst The destination buffer where the string will be copied.
 * @param src The source string to be copied.
-* @param dstsize The size of the destination buffer.
+* @param size The size of the destination buffer.
 * @return The total length of the string it tried to create (length of src).
 */
 
-size_t	ft_strlcpy(char *dst, const char *src, size_t dstsize)
+size_t	ft_strlcpy(char *dst, const char *src, size_t size)
 {
 	size_t	i;
 
-	if (dstsize == 0)
+	if (size == 0)
 		return (ft_strlen(src));
 	i = 0;
-	while (src[i] && i < dstsize - 1)
+	while (src[i] && i < size - 1)
 	{
 		dst[i] = src[i];
 		i++;
@@ -40,3 +40,16 @@ size_t	ft_strlcpy(char *dst, const char *src, size_t dstsize)
 	dst[i] = '\0';
 	return (ft_strlen(src));
 }
+
+/*
+#include <stdio.h>
+
+int	main(void)
+{
+	char	dst[6];
+
+	ft_strlcpy(dst, "hello", 6);
+	printf("%s\n", dst);
+	return (0);
+}
+*/

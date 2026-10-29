@@ -29,3 +29,19 @@ void	ft_lstdelone(t_list *lst, void (*del)(void *))
 		free(lst);
 	}
 }
+
+/*
+#include <stdio.h>
+
+int	main(void)
+{
+	t_list	*lst;
+
+	lst = malloc(sizeof(t_list));
+	lst->content = malloc(1);
+	lst->next = NULL;
+	ft_lstdelone(lst, free);
+	printf("ok\n");
+	return (0);
+}
+*/

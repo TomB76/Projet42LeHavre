@@ -36,3 +36,13 @@ int	ft_strncmp(const char *s1, const char *s2, size_t n)
 		return ((unsigned char) s1[i] - (unsigned char) s2[i]);
 	return (0);
 }
+
+/*
+#include <stdio.h>
+
+int	main(void)
+{
+	printf("%d\n", ft_strncmp("abc", "abd", 3));
+	return (0);
+}
+*/

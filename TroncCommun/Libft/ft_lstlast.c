@@ -32,3 +32,20 @@ t_list	*ft_lstlast(t_list *lst)
 		lst = lst->next;
 	return (lst);
 }
+
+/*
+#include <stdio.h>
+
+int	main(void)
+{
+	t_list	a;
+	t_list	b;
+
+	a.content = "a";
+	a.next = &b;
+	b.content = "b";
+	b.next = NULL;
+	printf("%s\n", (char *)ft_lstlast(&a)->content);
+	return (0);
+}
+*/

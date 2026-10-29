@@ -1,0 +1,771 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="L'essentiel du C pour la Libft : compilation, types, pointeurs, mémoire, chaînes, listes chaînées, Makefile et Norm, en fiches courtes.">
+<meta name="theme-color" content="#5856d6">
+<title>Les notions de C — Libft</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235856d6'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3Eft%3C/text%3E%3C/svg%3E">
+<script>(function(){try{var t=localStorage.getItem("libft-theme");if(!t){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="notions">
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+<a class="brand" href="index.html"><span class="brand-mark">ft</span><span class="brand-text"><strong>libft</strong><small>cours &amp; référence</small></span></a>
+<button class="icon-btn sidebar-close" id="sidebar-close" type="button" aria-label="Fermer le menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+<nav class="nav-primary" aria-label="Navigation principale"><a class="nav-link" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V21h14V9.5"></path><path d="M9 21v-6h6v6"></path></svg>Accueil</a><a class="nav-link active" href="notions.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>Notions de C</a><a class="nav-link" href="fonctions.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Les 43 fonctions</a></nav>
+<div class="side-nav"><p class="side-label">Chapitres</p><div class="side-nav-scroll"><ul class="side-list"><li><a href="#1-de-la-source-à-libfta">1. Compilation</a></li><li><a href="#2-types-entiers-caractères-et-ascii">2. Types et ASCII</a></li><li><a href="#3-opérateurs-expressions-et-logique">3. Opérateurs et logique</a></li><li><a href="#4-fonctions-portée-et-contrôle-de-flux">4. Fonctions et portée</a></li><li><a href="#5-pointeurs-et-mémoire">5. Pointeurs</a></li><li><a href="#6-chaînes-de-caractères">6. Chaînes</a></li><li><a href="#7-mémoire-dynamique">7. Mémoire dynamique</a></li><li><a href="#8-manipulation-mémoire-bas-niveau">8. Mémoire bas niveau</a></li><li><a href="#9-buffers-bornés--strlcpy-et-strlcat">9. Buffers bornés</a></li><li><a href="#10-recherche-dans-les-chaînes-et-la-mémoire">10. Recherche</a></li><li><a href="#11-conversions-nombre-↔-texte">11. Conversions</a></li><li><a href="#12-pointeurs-de-fonction-et-callbacks">12. Callbacks</a></li><li><a href="#13-structures-typedef-et-auto-référence">13. Structures</a></li><li><a href="#14-listes-chaînées">14. Listes chaînées</a></li><li><a href="#15-descripteurs-de-fichiers-et-write">15. Fichiers et write</a></li><li><a href="#16-préprocesseur-header-et-norm">16. Préprocesseur et Norm</a></li><li><a href="#17-tester-déboguer-et-valider">17. Tests et débogage</a></li><li><a href="#18-glossaire">18. Glossaire</a></li></ul></div></div><div class="sidebar-footer"><span class="badge-42">42</span><span>Le Havre · Tronc commun</span></div></aside>
+<div class="sidebar-backdrop"></div>
+<div class="main">
+<header class="topbar"><div class="topbar-inner"><button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Ouvrir le menu" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"></path><path d="M4 12h16"></path><path d="M4 18h16"></path></svg></button><nav class="crumbs" aria-label="Fil d'Ariane"><a class="crumb-home" href="index.html" aria-label="Accueil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V21h14V9.5"></path><path d="M9 21v-6h6v6"></path></svg></a><span class="crumb-sep">/</span><span class="crumb-current">Notions de C</span></nav><div class="topbar-actions"><button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Changer de thème" title="Changer de thème"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="M4.9 4.9l1.4 1.4"></path><path d="M17.7 17.7l1.4 1.4"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="M4.9 19.1l1.4-1.4"></path><path d="M17.7 6.3l1.4-1.4"></path></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"></path></svg></button></div></div><div class="progress" aria-hidden="true"><span id="progress-bar"></span></div></header>
+<main class="content" id="contenu">
+<section class="page-hero"><p class="eyebrow">Partie 1 · Cours</p><h1>Les notions de C</h1><p class="lead">L'essentiel pour lire, écrire et défendre la Libft. Chaque chapitre tient en quelques points, un exemple et un piège.</p><div class="meta-row"><span class="chip">18 chapitres</span><span class="chip">≈ 18 min</span><span class="chip">Débutant → avancé</span></div></section>
+<article class="doc-body">
+<p>Objectif : pouvoir expliquer chaque ligne du projet, pas réciter un manuel.</p>
+<aside class="essentials">
+<p class="essentials-title">Les 5 réflexes</p>
+<ul>
+<li>Toute chaîne allouée réserve <code>len + 1</code> octets.</li>
+<li>Tout <code>malloc</code> est testé et finit par un <code>free</code>.</li>
+<li>Une taille mémoire se compte en <strong>octets</strong>, pas en éléments.</li>
+<li><code>size_t</code> ne descend jamais sous 0 : pas de boucle <code>i &gt;= 0</code>.</li>
+<li>En cas de doute sur les priorités : des parenthèses.</li>
+</ul>
+</aside>
+
+<h2 id="1-de-la-source-à-libfta">1. De la source à <code>libft.a</code></h2>
+<aside class="essentials">
+<p class="essentials-title">L'essentiel</p>
+<ul>
+<li>4 étapes : préprocesseur → compilation → assemblage → édition de liens.</li>
+<li><code>libft.a</code> est une archive de fichiers <code>.o</code>.</li>
+<li>À la liaison, les sources se placent <strong>avant</strong> <code>-lft</code>.</li>
+</ul>
+</aside>
+<pre><code class="language-text">ft_strlen.c → .i → .s → .o → exécutable
+             cc -E  cc -S  cc -c  cc</code></pre>
+<table>
+<thead><tr><th>Étape</th><th>Outil</th><th>Résultat</th></tr></thead>
+<tbody>
+<tr><td>Préprocesseur</td><td><code>cc -E</code></td><td>includes et macros développés</td></tr>
+<tr><td>Compilation</td><td><code>cc -S</code></td><td>assembleur <code>.s</code></td></tr>
+<tr><td>Assemblage</td><td><code>cc -c</code></td><td>objet <code>.o</code> + symboles</td></tr>
+<tr><td>Édition de liens</td><td><code>cc</code></td><td>exécutable</td></tr>
+</tbody></table>
+<p><strong>Archive</strong> — <code>ar rcs libft.a *.o</code> : <code>r</code> insère, <code>c</code> crée, <code>s</code> écrit l'index des symboles.</p>
+<pre><code class="language-sh">cc -Wall -Wextra -Werror -I. main.c -L. -lft -o programme</code></pre>
+<ul>
+<li><code>-I.</code> : cherche <code>libft.h</code> dans le dossier courant.</li>
+<li><code>-L.</code> : cherche les bibliothèques dans le dossier courant.</li>
+<li><code>-lft</code> : lie <code>libft.a</code>.</li>
+</ul>
+<p><strong>Header</strong> — des prototypes et des types, jamais de code :</p>
+<pre><code class="language-c">#ifndef LIBFT_H
+# define LIBFT_H
+
+# include &lt;stdlib.h&gt;
+# include &lt;unistd.h&gt;
+
+int     ft_isalpha(int c);
+size_t  ft_strlen(const char *s);
+
+typedef struct s_list
+{
+    void            *content;
+    struct s_list    *next;
+}   t_list;
+
+#endif</code></pre>
+<p><strong>Makefile</strong> — retenir 5 idées : variables, substitution, règle, motif, variables automatiques.</p>
+<ul>
+<li><code>$(SRCS)</code> est remplacé par sa valeur ; <code>$(SRCS:.c=.o)</code> transforme les extensions.</li>
+<li><code>cible: dépendances</code> puis la recette, indentée par une tabulation.</li>
+<li><code>%.o: %.c</code> compile n'importe quel objet depuis son source.</li>
+<li><code>$&lt;</code> = première dépendance, <code>$@</code> = cible.</li>
+<li><code>.PHONY</code> protège les cibles qui ne sont pas des fichiers.</li>
+</ul>
+<pre><code class="language-make">NAME = libft.a
+CC = cc
+CFLAGS = -Wall -Wextra -Werror
+SRCS = ft_atoi.c ft_bzero.c ... ft_toupper.c
+OBJS = $(SRCS:.c=.o)
+
+all: $(NAME)
+$(NAME): $(OBJS)
+	ar rcs $(NAME) $(OBJS)
+%.o: %.c libft.h
+	$(CC) $(CFLAGS) -c $&lt; -o $@
+clean:
+	rm -f $(OBJS)
+fclean: clean
+	rm -f $(NAME)
+re: fclean all
+.PHONY: all clean fclean re</code></pre>
+<blockquote><p><strong>Piège</strong> — oublier un <code>.c</code> dans <code>SRCS</code> : il compile seul mais n'entre pas dans <code>libft.a</code>.</p></blockquote>
+
+<h2 id="2-types-entiers-caractères-et-ascii">2. Types, entiers, caractères et ASCII</h2>
+<aside class="essentials">
+<p class="essentials-title">L'essentiel</p>
+<ul>
+<li><code>char</code> = 1 octet, <code>int</code> = 4, <code>size_t</code> = 8 (x86-64).</li>
+<li><code>size_t</code> est non signé : <code>i &gt;= 0</code> est toujours vrai.</li>
+<li>ASCII : <code>'0'</code> = 48, <code>'A'</code> = 65, <code>'a'</code> = 97.</li>
+<li><code>char</code> est signé sur x86 : caster en <code>(unsigned char)</code> pour les octets.</li>
+</ul>
+</aside>
+<table>
+<thead><tr><th>Type</th><th>Taille</th><th>Usage dans la Libft</th></tr></thead>
+<tbody>
+<tr><td><code>char</code></td><td>1</td><td>caractères, octets</td></tr>
+<tr><td><code>int</code></td><td>4</td><td>retours, caractères, entiers</td></tr>
+<tr><td><code>unsigned int</code></td><td>4</td><td><code>start</code> de <code>ft_substr</code></td></tr>
+<tr><td><code>size_t</code></td><td>8</td><td>longueurs, tailles, indices</td></tr>
+<tr><td><code>long</code></td><td>8</td><td><code>ft_itoa</code>, pour éviter <code>INT_MIN</code></td></tr>
+<tr><td><code>void *</code></td><td>8</td><td>pointeur générique</td></tr>
+</tbody></table>
+<p><strong>Débordements</strong></p>
+<ul>
+<li>Signé : comportement <strong>indéfini</strong>. <code>INT_MAX + 1</code> n'est pas garanti.</li>
+<li>Non signé : défini, modulo <code>2^N</code>. <code>(unsigned)0 - 1 == UINT_MAX</code>.</li>
+<li><code>(size_t)-1</code> vaut <code>SIZE_MAX</code>.</li>
+</ul>
+<pre><code class="language-c">if (size != 0 &amp;&amp; count &gt; ((size_t)-1) / size)
+    return (NULL);
+total = count * size;</code></pre>
+<p><strong>ASCII</strong> — les chiffres et les lettres sont contigus :</p>
+<pre><code class="language-c">c - '0'          /* '7' → 7 */
+n % 10 + '0'     /* 7 → '7' */
+c - 'A' + 'a'    /* 'A' → 'a' */</code></pre>
+<p><strong><code>char</code> signé</strong> — <code>0xE9</code> lu dans un <code>char</code> vaut <code>-23</code>. Pour manipuler des octets, on caste :</p>
+<pre><code class="language-c">str = (unsigned char *) s;
+str[i] = (unsigned char) c;</code></pre>
+<blockquote><p><strong>Piège</strong> — <code>c - 48</code> fonctionne mais est illisible : on écrit <code>c - '0'</code>.</p></blockquote>
+<blockquote><p><strong>Piège</strong> — <code>sizeof</code> renvoie un <code>size_t</code> : <code>printf("%zu", sizeof(x))</code>, pas <code>%d</code>.</p></blockquote>
+
+<h2 id="3-opérateurs-expressions-et-logique">3. Opérateurs, expressions et logique</h2>
+<aside class="essentials">
+<p class="essentials-title">L'essentiel</p>
+<ul>
+<li><code>/</code> tronque vers zéro ; <code>%</code> a le signe du dividende.</li>
+<li><code>0</code> est faux, tout le reste est vrai.</li>
+<li><code>&amp;&amp;</code> et <code>||</code> s'arrêtent dès que le résultat est connu.</li>
+<li><code>*d++ = *s++</code> signifie <code>*(d++) = *(s++)</code>.</li>
+</ul>
+</aside>
+<pre><code class="language-c">5 / 2    /*  2 */
+-5 / 2   /* -2 */
+-5 % 2   /* -1 */</code></pre>
+<p><strong>Court-circuit</strong> — <code>b</code> n'est pas évalué si <code>a</code> suffit :</p>
+<pre><code class="language-c">if (ptr &amp;&amp; ptr-&gt;next)        /* sûr */
+while (s[i] &amp;&amp; s[i] == c)   /* borne la lecture */</code></pre>
+<blockquote><p><strong>Piège</strong> — <code>&amp;</code> est bit-à-bit et toujours évalué. <code>if (ptr &amp; ptr-&gt;next)</code> déréférence <code>ptr</code> même s'il est nul.</p></blockquote>
+<p><strong>Ternaire</strong> — une expression, pas une instruction :</p>
+<pre><code class="language-c">c = (l &gt;= n) ? n - 1 : l;</code></pre>
+<p><strong>Incréments</strong> — <code>i++</code> renvoie l'ancienne valeur, <code>++i</code> la nouvelle.</p>
+<pre><code class="language-c">*d++ = *s++;          /* affecte puis avance les deux pointeurs */
+str[--len] = ...;     /* décrémente puis écrit */</code></pre>
+<p><strong>Priorités</strong> — postfixes → préfixes et <code>*</code> → <code>* / %</code> → <code>+ -</code> → comparaisons → <code>==</code> → <code>&amp;&amp;</code> → <code>||</code> → <code>?:</code> → <code>=</code>.</p>
+<p><strong>Casts</strong> — ils changent l'interprétation, pas les octets :</p>
+<pre><code class="language-c">(unsigned char) c    /* ramène dans 0..255 */
+(char *) str         /* retire le const */
+(size_t)-1           /* SIZE_MAX */</code></pre>
+<blockquote><p><strong>Piège</strong> — modifier deux fois la même variable dans une expression (<code>i = i++ + 1</code>) est un comportement indéfini.</p></blockquote>
+
+<h2 id="4-fonctions-portée-et-contrôle-de-flux">4. Fonctions, portée et contrôle de flux</h2>
+<aside class="essentials">
+<p class="essentials-title">L'essentiel</p>
+<ul>
+<li>Prototype dans <code>.h</code>, définition dans <code>.c</code>.</li>
+<li><code>static</code> = visible uniquement dans le fichier.</li>
+<li>Passage par valeur : pour modifier, passer l'adresse.</li>
+<li><code>if (!ptr) return</code> = garde en début de fonction.</li>
+</ul>
+</aside>
+<pre><code class="language-c">/* libft.h */
+size_t    ft_strlen(const char *s);
+
+/* ft_strlen.c */
+size_t    ft_strlen(const char *s)
+{
+    size_t    i;
+
+    i = 0;
+    while (s[i])
+        i++;
+    return (i);
+}</code></pre>
+<p><strong><code>static</code></strong> — le projet l'utilise pour ses helpers : <code>ft_num_len</code>, <code>ft_fill_num</code>, <code>ft_count_words</code>, <code>ft_free_split</code>, <code>ft_fill_split</code>.</p>
+<p><strong>Passage par valeur</strong> — une copie est transmise :</p>
+<pre><code class="language-c">void    f(int x)  { x = 42; }   /* aucun effet dehors */
+void    g(int *x) { *x = 42; }  /* modifie l'appelant */</code></pre>
+<p>C'est pourquoi <code>ft_lstadd_front</code>, <code>ft_lstadd_back</code> et <code>ft_lstclear</code> reçoivent <code>t_list **</code> : ils peuvent remplacer la tête.</p>
+<p><strong>Récursion</strong> — <code>ft_putnbr_fd</code> :</p>
+<pre><code class="language-c">if (n &gt;= 10)
+    ft_putnbr_fd(n / 10, fd);
+ft_putchar_fd((n % 10) + '0', fd);</code></pre>
+<p>Chaque appel a sa copie de <code>n</code> et <code>fd</code>. Le cas de base est <code>n &lt; 10</code>.</p>
+<blockquote><p><strong>Piège</strong> — ne jamais retourner l'adresse d'une variable locale : elle disparaît au retour (pointeur <em>dangling</em>).</p></blockquote>
+
+<h2 id="5-pointeurs-et-mémoire">5. Pointeurs et mémoire</h2>
+<aside class="essentials">
+<p class="essentials-title">L'essentiel</p>
+<ul>
+<li><code>&amp;x</code> = adresse ; <code>*p</code> = valeur pointée ; <code>NULL</code> = ne pointe rien.</li>
+<li><code>p + 1</code> avance de <code>sizeof(*p)</code> octets.</li>
+<li><code>void *</code> est générique : caster avant de lire.</li>
+<li><code>const char *</code> = contenu en lecture seule.</li>
+<li><code>t_list **</code> = adresse du pointeur de tête.</li>
+</ul>
+</aside>
+<pre><code class="language-c">int    x = 42;
+int    *p = &amp;x;
+
+*p = 43;        /* x vaut 43 */</code></pre>
+<table>
+<thead><tr><th>Syntaxe</th><th>Sens</th></tr></thead>
+<tbody>
+<tr><td><code>&amp;x</code></td><td>adresse de <code>x</code></td></tr>
+<tr><td><code>*p</code></td><td>valeur pointée</td></tr>
+<tr><td><code>p</code></td><td>adresse contenue dans <code>p</code></td></tr>
+<tr><td><code>NULL</code></td><td>pointeur nul</td></tr>
+</tbody></table>
+<p><strong>Arithmétique</strong> — <code>p + 1</code> avance d'un élément, pas d'un octet :</p>
+<pre><code class="language-c">char    *c;   /* + 1 octet  */
+int     *i;   /* + 4 octets */
+t_list  *l;   /* + 16 octets */</code></pre>
+<p><strong><code>void *</code></strong> — retour de <code>malloc</code>, <code>ft_memset</code>, <code>ft_memcpy</code>, <code>ft_memchr</code> ; contenu de <code>t_list</code> :</p>
+<pre><code class="language-c">void            *ptr = malloc(10);
+unsigned char   *bytes = (unsigned char *)ptr;
+bytes[0] = 0;</code></pre>
+<p><strong><code>const</code></strong></p>
+<table>
+<thead><tr><th>Déclaration</th><th>Ce qui est constant</th></tr></thead>
+<tbody>
+<tr><td><code>const char *s</code></td><td>le caractère pointé</td></tr>
+<tr><td><code>char * const s</code></td><td>le pointeur</td></tr>
+<tr><td><code>const char * const s</code></td><td>les deux</td></tr>
+</tbody></table>
+<p><strong>Double pointeur</strong></p>
+<pre><code class="language-text">lst  ──► [ *lst ] ──► [ node A | next ] ──► [ node B | NULL ]</code></pre>
+<ul>
+<li><code>lst</code> : adresse du pointeur de tête de l'appelant.</li>
+<li><code>*lst</code> : le pointeur de tête.</li>
+<li><code>**lst</code> : le premier nœud.</li>
+</ul>
+<pre><code class="language-c">ft_lstadd_front(&amp;lst, new);   /* on passe l'adresse de la tête */</code></pre>
+<blockquote><p><strong>Piège</strong> — après <code>free(p)</code>, <code>p</code> est <em>dangling</em> : ne plus le lire ni le libérer. Deux pointeurs sur la même zone sont <strong>aliasés</strong>.</p></blockquote>
+
+<h2 id="6-chaînes-de-caractères">6. Chaînes de caractères</h2>
+<aside class="essentials">
+<p class="essentials-title">L'essentiel</p>
+<ul>
+<li>Une chaîne est un tableau de <code>char</code> terminé par <code>'\0'</code>.</li>
+<li><code>strlen</code> ne compte pas <code>'\0'</code> ; <code>sizeof("abc")</code> vaut 4.</li>
+<li>Toute copie allouée réserve <code>len + 1</code> octets.</li>
+<li>Un littéral (<code>char *s = "abc"</code>) est en lecture seule.</li>
+</ul>
+</aside>
+<table>
+<thead><tr><th>Indice</th><th>0</th><th>1</th><th>2</th><th>3</th></tr></thead>
+<tbody>
+<tr><td>Valeur</td><td><code>'a'</code></td><td><code>'b'</code></td><td><code>'c'</code></td><td><code>'\0'</code></td></tr>
+<tr><td>Code</td><td>97</td><td>98</td><td>99</td><td>0</td></tr>
+</tbody></table>
+<ul>
+<li><code>ft_strlen("abc")</code> → 3 ; <code>sizeof("abc")</code> → 4.</li>
+<li><code>sizeof(s)</code> vaut la taille du tableau, mais 8 si <code>s</code> est un paramètre <code>char *</code>.</li>
+<li>La chaîne vide <code>""</code> occupe 1 octet.</li>
+</ul>
+<pre><code class="language-c">char    s1[] = "abc";   /* tableau modifiable */
+char    *s2 = "abc";     /* littéral en lecture seule */
+
+s1[0] = 'X';   /* OK */
+s2[0] = 'X';   /* interdit */</code></pre>
+<p><strong>Parcours</strong> — indices ou pointeur, au choix :</p>
+<pre><code class="language-c">while (s[i])  i++;
+while (*s)    s++;</code></pre>
+<p><strong>Allocation</strong> — toujours <code>len + 1</code> :</p>
+<pre><code class="language-c">ptr = malloc(len + 1);                 /* ft_strdup */
+joined = malloc(len1 + len2 + 1);      /* ft_strjoin */</code></pre>
+<p><strong>Binaire</strong> — <code>ft_str*</code> s'arrête au premier <code>'\0'</code> ; <code>ft_mem*</code> non :</p>
+<pre><code class="language-c">ft_strlen("a\0b");          /* 1 */
+ft_memchr("a\0b", 'b', 3);  /* trouve 'b' */</code></pre>
+<blockquote><p><strong>Piège</strong> — oublier le <code>+ 1</code> déborde d'un octet à l'écriture du <code>'\0'</code>. Sans <code>'\0'</code>, <code>strlen</code> lit hors zone.</p></blockquote>
+
+<h2 id="7-mémoire-dynamique">7. Mémoire dynamique</h2>
+<aside class="essentials">
+<p class="essentials-title">L'essentiel</p>
+<ul>
+<li>Pile = automatique ; tas = <code>malloc</code>/<code>free</code>.</li>
+<li><code>malloc</code> n'initialise pas ; <code>calloc</code> met à zéro.</li>
+<li>Qui alloue doit libérer (ou transférer la propriété).</li>
+<li>Tester chaque allocation et libérer ce qui l'est déjà en cas d'échec.</li>
+</ul>
+</aside>
+<table>
+<thead><tr><th>Zone</th><th>Allocation</th><th>Durée de vie</th></tr></thead>
+<tbody>
+<tr><td>Pile</td><td>automatique</td><td>jusqu'au retour de la fonction</td></tr>
+<tr><td>Tas</td><td><code>malloc</code> / <code>calloc</code></td><td>jusqu'à <code>free</code></td></tr>
+<tr><td>Statique</td><td>à la compilation</td><td>toute la durée du programme</td></tr>
+</tbody></table>
+<pre><code class="language-c">void    *malloc(size_t size);   /* size octets, non initialisés */
+void    free(void *ptr);        /* accepte NULL */</code></pre>
+<p><strong>Règles de <code>free</code></strong></p>
+<ul>
+<li>Libérer uniquement un pointeur renvoyé par <code>malloc</code>/<code>calloc</code>/<code>realloc</code>.</li>
+<li>Jamais <code>p + 1</code>, une variable de pile ou un littéral.</li>
+<li>Un <code>double free</code> est un comportement indéfini.</li>
+</ul>
+<p><strong>Propriété</strong> — les fonctions qui allouent laissent l'appelant libérer : <code>ft_strdup</code>, <code>ft_substr</code>, <code>ft_strjoin</code>, <code>ft_strtrim</code>, <code>ft_split</code>, <code>ft_itoa</code>, <code>ft_strmapi</code>, <code>ft_lstnew</code>, <code>ft_lstmap</code>.</p>
+<p><strong><code>calloc</code></strong> — trois étapes : vérifier le débordement, <code>malloc(total)</code>, <code>bzero</code>.</p>
+<pre><code class="language-c">if (size != 0 &amp;&amp; count &gt; ((size_t)-1) / size)
+    return (NULL);
+total = count * size;
+ptr = malloc(total);
+if (!ptr)
+    return (NULL);
+ft_bzero(ptr, total);</code></pre>
+<p><strong>Échec partiel</strong> — libérer avant de retourner <code>NULL</code> :</p>
+<pre><code class="language-c">/* ft_split : un mot échoue */
+if (!word)
+{
+    ft_free_split(result, j);
+    return (NULL);
+}
+
+/* ft_lstmap : un nœud échoue */
+if (!new_node)
+{
+    if (del)
+        del(content);
+    ft_lstclear(&amp;new_list, del);
+    return (NULL);
+}</code></pre>
+<blockquote><p><strong>Piège</strong> — <code>malloc(sizeof(ptr))</code> alloue la taille d'un pointeur. Utiliser <code>sizeof(*ptr) * n</code>.</p></blockquote>
+
+<h2 id="8-manipulation-mémoire-bas-niveau">8. Manipulation mémoire bas niveau</h2>
+<aside class="essentials">
+<p class="essentials-title">L'essentiel</p>
+<ul>
+<li>On manipule les octets via <code>unsigned char *</code>.</li>
+<li><code>memset</code> remplit des <strong>octets</strong>, pas des entiers.</li>
+<li><code>memcpy</code> = zones disjointes ; <code>memmove</code> = chevauchement.</li>
+<li><code>memcmp</code> et <code>memchr</code> ignorent <code>'\0'</code>.</li>
+</ul>
+</aside>
+<pre><code class="language-c">void    *ft_memset(void *s, int c, size_t n);
+void    ft_bzero(void *s, size_t n);
+void    *ft_memcpy(void *dest, const void *src, size_t n);
+void    *ft_memmove(void *dest, const void *src, size_t n);</code></pre>
+<p><code>memset</code> écrit <code>(unsigned char)c</code> dans chaque octet. <code>bzero</code> = <code>memset(s, 0, n)</code>.</p>
+<blockquote><p><strong>Piège</strong> — <code>memset(tab, 1, n * sizeof(int))</code> ne met pas les <code>int</code> à 1 : chaque octet vaut <code>0x01</code>, soit <code>0x01010101</code>.</p></blockquote>
+<p><strong><code>memcpy</code></strong> — copie binaire de <code>n</code> octets. Les zones ne doivent <strong>pas</strong> se chevaucher.</p>
+<pre><code class="language-text">src = "abcdef", dst = src + 2, n = 4
+copie à gauche : 'a' écrase 'c' avant de le lire</code></pre>
+<p><strong><code>memmove</code></strong> — choisit le sens de copie :</p>
+<pre><code class="language-text">dst &lt; src :  [dst ....... src .......]  →→→
+dst &gt; src :  [src ....... dst .......]  ←←←</code></pre>
+<pre><code class="language-c">if (d &lt; s)
+    while (n--)
+        *d++ = *s++;
+else
+{
+    d += n;
+    s += n;
+    while (n--)
+        *--d = *--s;
+}</code></pre>
+<p><strong><code>memcmp</code></strong> — compare des <code>unsigned char</code> et renvoie la différence au premier octet différent. Seul le <strong>signe</strong> est garanti.</p>
+<p><strong><code>memchr</code></strong> — renvoie un pointeur dans <code>s</code> ou <code>NULL</code>. <code>n == 0</code> → <code>NULL</code>.</p>
+<blockquote><p><strong>Piège</strong> — ces fonctions ne connaissent pas la taille réelle des buffers : c'est à l'appelant de garantir <code>n</code>.</p></blockquote>
+
+<h2 id="9-buffers-bornés--strlcpy-et-strlcat">9. Buffers bornés : <code>strlcpy</code> et <code>strlcat</code></h2>
+<aside class="essentials">
+<p class="essentials-title">L'essentiel</p>
+<ul>
+<li><code>size</code> = taille <strong>totale</strong> du buffer, pas la longueur à copier.</li>
+<li><code>strlcpy</code> copie au plus <code>size - 1</code> caractères et termine par <code>'\0'</code>.</li>
+<li><code>strlcat</code> renvoie la longueur voulue ; <code>retour &gt;= size</code> = troncature.</li>
+<li><code>size == 0</code> : <code>strlcpy</code> ne touche pas <code>dst</code>.</li>
+</ul>
+</aside>
+<pre><code class="language-c">char    dst[5];
+strcpy(dst, "hello world");   /* débordement */</code></pre>
+<p><strong><code>ft_strlcpy</code></strong></p>
+<pre><code class="language-c">size_t    ft_strlcpy(char *dst, const char *src, size_t size);</code></pre>
+<ul>
+<li>Copie <code>size - 1</code> caractères maximum.</li>
+<li>Écrit toujours <code>'\0'</code> si <code>size &gt; 0</code>.</li>
+<li>Renvoie <code>strlen(src)</code>, la longueur <em>qu'aurait</em> la chaîne.</li>
+</ul>
+<table>
+<thead><tr><th><code>src</code></th><th><code>size</code></th><th><code>dst</code></th><th>Retour</th></tr></thead>
+<tbody>
+<tr><td><code>"hello"</code></td><td>6</td><td><code>"hello"</code></td><td>5</td></tr>
+<tr><td><code>"hello"</code></td><td>5</td><td><code>"hell"</code></td><td>5</td></tr>
+<tr><td><code>"hello"</code></td><td>0</td><td>inchangé</td><td>5</td></tr>
+</tbody></table>
+<p><strong><code>ft_strlcat</code></strong></p>
+<pre><code class="language-c">size_t    ft_strlcat(char *dst, const char *src, size_t size);</code></pre>
+<ul>
+<li><code>dst</code> doit déjà être une chaîne valide terminée par <code>'\0'</code>.</li>
+<li>Ajoute au plus <code>size - strlen(dst) - 1</code> caractères.</li>
+<li>Renvoie <code>strlen(dst) + strlen(src)</code>, ou <code>size + strlen(src)</code> si <code>dst</code> est déjà plein.</li>
+</ul>
+<pre><code class="language-c">char    dst[10] = "hello";
+ft_strlcat(dst, "42", 10);   /* "hello42", retour 7 */</code></pre>
+<blockquote><p><strong>Piège</strong> — <code>sizeof(ptr)</code> vaut 8, pas la taille du buffer. Et <code>ft_strlcat</code> lit <code>strlen(dst)</code> même quand <code>size == 0</code> : <code>dst</code> doit rester valide.</p></blockquote>
+
+<h2 id="10-recherche-dans-les-chaînes-et-la-mémoire">10. Recherche dans les chaînes et la mémoire</h2>
+<aside class="essentials">
+<p class="essentials-title">L'essentiel</p>
+<ul>
+<li><code>strchr</code>/<code>strrchr</code> renvoient un pointeur dans <code>s</code>, ou <code>NULL</code>.</li>
+<li><code>strchr(s, '\0')</code> renvoie le terminateur, pas <code>NULL</code>.</li>
+<li><code>memchr</code> cherche dans <code>n</code> octets, même après un <code>'\0'</code>.</li>
+<li><code>strnstr</code> : <code>needle</code> vide → <code>haystack</code> ; coût <code>O(n·m)</code>.</li>
+</ul>
+</aside>
+<pre><code class="language-c">char    *ft_strchr(const char *s, int c);    /* première occurrence */
+char    *ft_strrchr(const char *s, int c);   /* dernière occurrence */
+
+ft_strchr("hello", 'l');    /* premier 'l' */
+ft_strrchr("hello", 'l');   /* dernier 'l' */
+ft_strchr("hello", '\0');   /* fin de chaîne */</code></pre>
+<ul>
+<li>Le <code>int c</code> est converti en <code>char</code> : <code>'l' + 256</code> retrouve <code>'l'</code>.</li>
+<li>Le pointeur renvoyé pointe <strong>dans</strong> <code>s</code> : ne pas le libérer.</li>
+</ul>
+<p><strong><code>memchr</code></strong> — borné par <code>n</code>, sans terminateur :</p>
+<pre><code class="language-c">ft_memchr("a\0b", 'b', 3);   /* trouve 'b' */</code></pre>
+<p><strong><code>strnstr</code></strong> — cherche <code>needle</code> dans les <code>len</code> premiers caractères :</p>
+<pre><code class="language-c">ft_strnstr("hello world", "world", 11);   /* trouvé */
+ft_strnstr("hello world", "world", 10);   /* NULL */
+ft_strnstr("hello world", "", 0);         /* haystack */</code></pre>
+<p>Indice d'un résultat : <code>p - s</code> (type <code>ptrdiff_t</code>, format <code>%td</code>).</p>
+<blockquote><p><strong>Piège</strong> — <code>strnstr</code> est naïf : <code>O(n·m)</code> dans le pire cas.</p></blockquote>
+
+<h2 id="11-conversions-nombre-↔-texte">11. Conversions nombre ↔ texte</h2>
+<aside class="essentials">
+<p class="essentials-title">L'essentiel</p>
+<ul>
+<li><code>c - '0'</code> : caractère → chiffre ; <code>n % 10 + '0'</code> : chiffre → caractère.</li>
+<li><code>atoi</code> ignore les espaces, lit un signe, s'arrête au premier non-chiffre.</li>
+<li>Aucune erreur ni débordement détecté : <code>"abc"</code> → 0.</li>
+<li><code>INT_MIN</code> : passer par un <code>long</code> ou traiter le cas à part.</li>
+</ul>
+</aside>
+<p><strong><code>ft_atoi</code></strong> — algorithme :</p>
+<ol>
+<li>ignorer les blancs : codes 9 à 13 et espace ;</li>
+<li>lire un signe <code>+</code> ou <code>-</code> optionnel ;</li>
+<li>accumuler <code>result = result * 10 + (c - '0')</code> ;</li>
+<li>s'arrêter au premier caractère non chiffre.</li>
+</ol>
+<pre><code class="language-c">ft_atoi("  -42abc");   /* -42 */
+ft_atoi("42 43");      /* 42 */
+ft_atoi("+-42");       /* 0 */
+ft_atoi("abc");        /* 0 */</code></pre>
+<blockquote><p><strong>Piège</strong> — pas de détection de débordement : <code>"2147483648"</code> dépasse <code>INT_MAX</code>. <code>atoi</code> ne convient qu'aux entrées déjà validées.</p></blockquote>
+<p><strong><code>ft_itoa</code></strong> — compter, allouer <code>len + 1</code>, remplir de la fin vers le début. <code>INT_MIN</code> passe par un <code>long</code> :</p>
+<pre><code class="language-c">long    num = n;
+num = -num;   /* 2147483648 tient dans long */</code></pre>
+<p><strong><code>ft_putnbr_fd</code></strong> — récursif ; <code>INT_MIN</code> est écrit en dur car <code>-INT_MIN</code> déborde.</p>
+<table>
+<thead><tr><th>Constante</th><th>Valeur</th></tr></thead>
+<tbody>
+<tr><td><code>INT_MAX</code></td><td>2 147 483 647</td></tr>
+<tr><td><code>INT_MIN</code></td><td>-2 147 483 648</td></tr>
+<tr><td><code>SIZE_MAX</code></td><td>2^64 - 1</td></tr>
+</tbody></table>
+
+<h2 id="12-pointeurs-de-fonction-et-callbacks">12. Pointeurs de fonction et callbacks</h2>
+<aside class="essentials">
+<p class="essentials-title">L'essentiel</p>
+<ul>
+<li><code>char (*f)(unsigned int, char)</code> = pointeur de fonction ; les parenthèses sont obligatoires.</li>
+<li>On appelle avec <code>f(i, c)</code> et on passe une fonction sans parenthèses.</li>
+<li>Callbacks : <code>strmapi</code>, <code>striteri</code>, <code>lstiter</code>, <code>lstmap</code>, <code>del</code>.</li>
+<li><code>free</code> a la bonne signature pour être passé comme <code>del</code>.</li>
+</ul>
+</aside>
+<pre><code class="language-c">char    (*f)(unsigned int, char);   /* pointeur de fonction */
+char    *g(unsigned int, char);     /* fonction qui renvoie char * */
+
+f = ft_toupper;   /* sans parenthèses : on passe l'adresse */</code></pre>
+<table>
+<thead><tr><th>Fonction</th><th>Callback</th><th>Effet</th></tr></thead>
+<tbody>
+<tr><td><code>ft_strmapi</code></td><td><code>char (*)(unsigned int, char)</code></td><td>nouvelle chaîne</td></tr>
+<tr><td><code>ft_striteri</code></td><td><code>void (*)(unsigned int, char *)</code></td><td>modification sur place</td></tr>
+<tr><td><code>ft_lstiter</code></td><td><code>void (*)(void *)</code></td><td>parcours</td></tr>
+<tr><td><code>ft_lstmap</code></td><td><code>void *(*)(void *)</code></td><td>nouvelle liste</td></tr>
+<tr><td><code>ft_lstdelone</code> / <code>clear</code></td><td><code>void (*)(void *)</code></td><td>libération du contenu</td></tr>
+</tbody></table>
+<p><strong>Échec de <code>lstmap</code></strong> — libérer le contenu produit puis la liste partielle :</p>
+<pre><code class="language-c">content = f(lst-&gt;content);
+new_node = ft_lstnew(content);
+if (!new_node)
+{
+    if (del)
+        del(content);
+    ft_lstclear(&amp;new_list, del);
+    return (NULL);
+}</code></pre>
+<blockquote><p><strong>Piège</strong> — <code>ft_strmapi("abc", ft_toupper)</code> ne compile pas : la signature est <code>int (int)</code>, pas <code>char (unsigned int, char)</code>. Il faut un wrapper.</p></blockquote>
+
+<h2 id="13-structures-typedef-et-auto-référence">13. Structures, <code>typedef</code> et auto-référence</h2>
+<aside class="essentials">
+<p class="essentials-title">L'essentiel</p>
+<ul>
+<li><code>typedef struct s_list {...} t_list;</code> crée un alias de type.</li>
+<li>Auto-référence : <code>struct s_list *next</code>, pas <code>t_list *next</code>.</li>
+<li><code>node-&gt;content</code> si pointeur ; <code>node.content</code> si valeur.</li>
+<li><code>malloc(sizeof(t_list))</code> puis initialiser <strong>tous</strong> les membres.</li>
+</ul>
+</aside>
+<pre><code class="language-c">typedef struct s_list
+{
+    void            *content;
+    struct s_list    *next;
+}   t_list;</code></pre>
+<p><code>sizeof(t_list)</code> vaut 16 octets sur x86-64 : deux pointeurs de 8 octets.</p>
+<table>
+<thead><tr><th>Syntaxe</th><th>Contexte</th></tr></thead>
+<tbody>
+<tr><td><code>node.content</code></td><td><code>node</code> est une valeur</td></tr>
+<tr><td><code>node-&gt;content</code></td><td><code>node</code> est un pointeur</td></tr>
+<tr><td><code>(*node).content</code></td><td>équivalent à <code>node-&gt;content</code></td></tr>
+</tbody></table>
+<pre><code class="language-c">new_node = malloc(sizeof(t_list));
+if (!new_node)
+    return (NULL);
+new_node-&gt;content = content;   /* initialiser TOUS les membres */
+new_node-&gt;next = NULL;</code></pre>
+<p><code>content</code> est un <code>void *</code> : la liste ne connaît pas son type. C'est l'appelant qui caste et fournit <code>del</code>.</p>
+<pre><code class="language-c">t_list    *node = ft_lstnew(ft_strdup("hello"));
+ft_putendl_fd((char *)node-&gt;content, 1);</code></pre>
+<blockquote><p><strong>Piège</strong> — le padding peut s'ajouter entre les membres : ne pas sérialiser une structure avec <code>write(fd, &amp;s, sizeof(s))</code>.</p></blockquote>
+
+<h2 id="14-listes-chaînées">14. Listes chaînées</h2>
+<aside class="essentials">
+<p class="essentials-title">L'essentiel</p>
+<ul>
+<li>Liste = suite de nœuds ; vide = <code>NULL</code> ; dernier <code>next == NULL</code>.</li>
+<li>Ajout en tête <code>O(1)</code>, en queue <code>O(n)</code>.</li>
+<li><code>t_list **</code> quand la tête peut changer.</li>
+<li>Sauvegarder <code>next</code> avant <code>free</code>.</li>
+</ul>
+</aside>
+<pre><code class="language-text">head
+ │
+ ▼
+┌──────────┬──────┐    ┌──────────┬──────┐
+│ content  │ next │───►│ content  │ NULL │
+└──────────┴──────┘    └──────────┴──────┘</code></pre>
+<table>
+<thead><tr><th>Opération</th><th>Fonction</th><th>Coût</th></tr></thead>
+<tbody>
+<tr><td>Accès au n-ième</td><td>—</td><td><code>O(n)</code></td></tr>
+<tr><td>Ajout en tête</td><td><code>ft_lstadd_front</code></td><td><code>O(1)</code></td></tr>
+<tr><td>Ajout en queue</td><td><code>ft_lstadd_back</code></td><td><code>O(n)</code></td></tr>
+<tr><td>Taille / dernier</td><td><code>ft_lstsize</code>, <code>ft_lstlast</code></td><td><code>O(n)</code></td></tr>
+<tr><td>Suppression totale</td><td><code>ft_lstclear</code></td><td><code>O(n)</code></td></tr>
+</tbody></table>
+<pre><code class="language-c">/* parcours */
+while (lst)
+    lst = lst-&gt;next;
+
+/* ajout en tête : chaîner AVANT de remplacer la tête */
+new-&gt;next = *lst;
+*lst = new;
+
+/* ajout en queue */
+if (*lst == NULL)
+{
+    *lst = new;
+    return ;
+}
+last = ft_lstlast(*lst);
+last-&gt;next = new;</code></pre>
+<p><strong>Suppression</strong> — <code>ft_lstdelone</code> libère un nœud sans recoudre la liste. <code>ft_lstclear</code> sauvegarde <code>next</code> avant <code>free</code> :</p>
+<pre><code class="language-c">next_node = current-&gt;next;
+ft_lstdelone(current, del);
+current = next_node;</code></pre>
+<blockquote><p><strong>Piège</strong> — <code>ft_lstclear(&amp;lst, NULL)</code> ne fait rien. Sans <code>del</code>, les nœuds et les contenus restent alloués.</p></blockquote>
+<blockquote><p><strong>Piège</strong> — <code>ft_lstadd_back</code> ne remet pas <code>new-&gt;next</code> à <code>NULL</code> : passer un nœud déjà chaîné crée un cycle.</p></blockquote>
+
+<h2 id="15-descripteurs-de-fichiers-et-write">15. Descripteurs de fichiers et <code>write</code></h2>
+<aside class="essentials">
+<p class="essentials-title">L'essentiel</p>
+<ul>
+<li><code>fd</code> 0, 1, 2 = entrée, sortie, erreur.</li>
+<li><code>write(fd, buf, n)</code> renvoie le nombre d'octets écrits ou <code>-1</code>.</li>
+<li>Les <code>ft_put*</code> ignorent le retour et ne tamponnent pas.</li>
+<li><code>ft_putchar_fd</code> écrit <code>&amp;c</code>, pas <code>c</code>.</li>
+</ul>
+</aside>
+<table>
+<thead><tr><th><code>fd</code></th><th>Nom</th><th>Flux</th></tr></thead>
+<tbody>
+<tr><td>0</td><td><code>STDIN_FILENO</code></td><td>entrée standard</td></tr>
+<tr><td>1</td><td><code>STDOUT_FILENO</code></td><td>sortie standard</td></tr>
+<tr><td>2</td><td><code>STDERR_FILENO</code></td><td>sortie d'erreur</td></tr>
+</tbody></table>
+<pre><code class="language-c">void    ft_putchar_fd(char c, int fd)
+{
+    write(fd, &amp;c, 1);
+}
+
+void    ft_putstr_fd(char *s, int fd)
+{
+    if (s)
+        write(fd, s, ft_strlen(s));
+}</code></pre>
+<ul>
+<li><code>write</code> attend un pointeur : <code>&amp;c</code>, pas <code>c</code>.</li>
+<li>Le <code>'\0'</code> n'est pas écrit.</li>
+<li>Une écriture partielle ou une erreur n'est pas signalée.</li>
+</ul>
+<p><strong><code>putendl</code></strong> — deux écritures : la chaîne puis <code>"\n"</code>. <strong><code>putnbr</code></strong> — récursif, avec <code>INT_MIN</code> en dur.</p>
+<pre><code class="language-c">void    ft_putnbr_fd(int n, int fd)
+{
+    if (n == -2147483648)
+    {
+        write(fd, "-2147483648", 11);
+        return ;
+    }
+    if (n &lt; 0)
+    {
+        ft_putchar_fd('-', fd);
+        n = -n;
+    }
+    if (n &gt;= 10)
+        ft_putnbr_fd(n / 10, fd);
+    ft_putchar_fd((n % 10) + '0', fd);
+}</code></pre>
+<blockquote><p><strong>Piège</strong> — <code>write</code> peut écrire moins que demandé (pipe plein, <code>EINTR</code>). Une version robuste boucle sur les octets restants.</p></blockquote>
+
+<h2 id="16-préprocesseur-header-et-norm">16. Préprocesseur, header et Norm</h2>
+<aside class="essentials">
+<p class="essentials-title">L'essentiel</p>
+<ul>
+<li><code>#include</code> copie, <code>#define</code> remplace, <code>#ifndef</code> protège de la double inclusion.</li>
+<li>Header = prototypes, types, macros ; jamais de définition.</li>
+<li>Norm : 25 lignes, 80 colonnes, tabulations, déclarations en début de bloc.</li>
+<li>Flags : <code>-Wall -Wextra -Werror</code>.</li>
+</ul>
+</aside>
+<table>
+<thead><tr><th>Directive</th><th>Rôle</th></tr></thead>
+<tbody>
+<tr><td><code>#include</code></td><td>insère un fichier</td></tr>
+<tr><td><code>#define</code></td><td>définit une macro</td></tr>
+<tr><td><code>#ifndef</code> / <code>#endif</code></td><td>compilation conditionnelle</td></tr>
+</tbody></table>
+<pre><code class="language-c">#ifndef LIBFT_H
+# define LIBFT_H
+
+/* prototypes et types */
+
+#endif</code></pre>
+<p><strong><code>static</code></strong> — liaison interne : pas de symbole exporté, pas de collision. On vérifie avec <code>nm</code> :</p>
+<pre><code class="language-sh">nm libft.a | grep ' T '   # symboles globaux
+nm libft.a | grep ' t '   # symboles locaux (static)</code></pre>
+<p><strong>Norm 42</strong> — les règles qui tombent le plus souvent :</p>
+<ul>
+<li>25 lignes maximum par fonction, 80 colonnes ;</li>
+<li>tabulations, une instruction par ligne, déclarations en début de bloc ;</li>
+<li>pas de variable globale ; une fonction non <code>static</code> par fichier ;</li>
+<li>header avec garde et en-tête 42 ;</li>
+<li>seuls <code>malloc</code>, <code>free</code> et <code>write</code> sont autorisés.</li>
+</ul>
+<pre><code class="language-sh">norminette *.c *.h</code></pre>
+<p><strong>Doxygen</strong> — commentaire avant la fonction :</p>
+<pre><code class="language-c">/**
+ * @brief Convertit une chaîne en entier.
+ * @param nptr La chaîne à convertir.
+ * @return La valeur entière lue.
+ */
+int    ft_atoi(const char *nptr);</code></pre>
+<p><strong>Options utiles</strong> — <code>-Wall</code>, <code>-Wextra</code>, <code>-Werror</code>, <code>-g</code>, <code>-fsanitize=address</code>, <code>-fsanitize=undefined</code>.</p>
+<blockquote><p><strong>Piège</strong> — un prototype manquant ou différent devient une erreur avec <code>-Werror</code>. Garder <code>libft.h</code> synchronisé.</p></blockquote>
+
+<h2 id="17-tester-déboguer-et-valider">17. Tester, déboguer et valider</h2>
+<aside class="essentials">
+<p class="essentials-title">L'essentiel</p>
+<ul>
+<li>Chaque fichier contient un <code>main</code> commenté pour tester la fonction seule.</li>
+<li><code>bash test_libft.sh</code> ; <code>bash test_libft.sh valgrind</code> pour la mémoire.</li>
+<li>ASan : compiler avec <code>-fsanitize=address</code>.</li>
+<li>Tester : <code>NULL</code>, vide, <code>0</code>, bornes, <code>INT_MIN</code>, échec d'allocation.</li>
+</ul>
+</aside>
+<pre><code class="language-sh">make
+cc -Wall -Wextra -Werror -I. ft_itoa.c -L. -lft -o test_itoa
+./test_itoa</code></pre>
+<p><strong>Testeur</strong> — depuis le dossier <code>Libft</code> :</p>
+<pre><code class="language-sh">bash test_libft.sh                 # tout
+bash test_libft.sh split itoa      # quelques fonctions
+bash test_libft.sh valgrind        # mémoire</code></pre>
+<p>Il vérifie la compilation stricte, les prototypes, les symboles interdits, <code>make</code>, le contenu de <code>libft.a</code>, la Norm, les cas fonctionnels et les fuites. Il instrumente <code>malloc</code> pour simuler les échecs d'allocation.</p>
+<p><strong>ASan</strong> — débordements, use-after-free, double free, fuites :</p>
+<pre><code class="language-sh">cc -Wall -Wextra -Werror -g -fsanitize=address -I. main.c -L. -lft -o test
+ASAN_OPTIONS=detect_leaks=1:allocator_may_return_null=1 ./test</code></pre>
+<p><strong>Valgrind</strong> — plus lent, traces détaillées :</p>
+<pre><code class="language-sh">valgrind --leak-check=full --show-leak-kinds=all --track-origins=yes ./test</code></pre>
+<table>
+<thead><tr><th>Message</th><th>Sens</th></tr></thead>
+<tbody>
+<tr><td><code>Invalid read/write</code></td><td>accès hors zone</td></tr>
+<tr><td><code>Use of uninitialised value</code></td><td>variable non initialisée</td></tr>
+<tr><td><code>definitely lost</code></td><td>fuite certaine</td></tr>
+<tr><td><code>still reachable</code></td><td>encore accessible (global)</td></tr>
+</tbody></table>
+<p><strong>Checklist</strong> — les cas qui cassent le plus souvent :</p>
+<table>
+<thead><tr><th>Famille</th><th>À tester</th></tr></thead>
+<tbody>
+<tr><td><code>ft_is*</code></td><td><code>0</code>, <code>127</code>, <code>128</code>, <code>-1</code>, <code>INT_MIN</code></td></tr>
+<tr><td>Chaînes</td><td><code>""</code>, un caractère, <code>'\0'</code> au milieu, très longue</td></tr>
+<tr><td><code>ft_mem*</code></td><td><code>n = 0</code>, chevauchement, octets <code>0xFF</code></td></tr>
+<tr><td><code>strlcpy</code>/<code>strlcat</code></td><td><code>size</code> = 0, 1, exact, troncature</td></tr>
+<tr><td><code>ft_atoi</code>/<code>ft_itoa</code></td><td>signe seul, <code>INT_MIN</code>, <code>INT_MAX</code></td></tr>
+<tr><td><code>ft_split</code>/<code>strtrim</code></td><td>vide, délimiteurs consécutifs, tout dans <code>set</code></td></tr>
+<tr><td>Listes</td><td><code>NULL</code>, un nœud, tête/queue, échec d'allocation</td></tr>
+</tbody></table>
+<p><strong>Déboguer</strong> — lire la <strong>première</strong> erreur, reproduire en minimal, vérifier les retours et les bornes, puis ASan ou Valgrind.</p>
+
+<h2 id="18-glossaire">18. Glossaire</h2>
+<table>
+<thead><tr><th>Terme</th><th>Définition</th></tr></thead>
+<tbody>
+<tr><td><strong>Adresse</strong></td><td>Numéro d'un octet en mémoire, obtenu avec <code>&amp;</code>.</td></tr>
+<tr><td><strong>ASan</strong></td><td>AddressSanitizer, détecteur d'erreurs mémoire.</td></tr>
+<tr><td><strong>Cast</strong></td><td>Conversion explicite de type.</td></tr>
+<tr><td><strong>Dangling pointer</strong></td><td>Pointeur vers une zone libérée ou disparue.</td></tr>
+<tr><td><strong>Double free</strong></td><td>Libérer deux fois la même zone.</td></tr>
+<tr><td><strong>Fuite mémoire</strong></td><td>Zone allouée jamais libérée.</td></tr>
+<tr><td><strong>Heap / tas</strong></td><td>Mémoire de <code>malloc</code>/<code>free</code>.</td></tr>
+<tr><td><strong>Linkage</strong></td><td>Visibilité d'un symbole (<code>static</code> = interne).</td></tr>
+<tr><td><strong>Littéral</strong></td><td><code>"abc"</code>, stocké en lecture seule.</td></tr>
+<tr><td><strong>Padding</strong></td><td>Octets de remplissage pour l'alignement.</td></tr>
+<tr><td><strong>Pile / stack</strong></td><td>Mémoire automatique des variables locales.</td></tr>
+<tr><td><strong>Prototype</strong></td><td>Déclaration d'une fonction.</td></tr>
+<tr><td><strong>Segfault</strong></td><td><code>SIGSEGV</code>, accès mémoire invalide.</td></tr>
+<tr><td><strong><code>size_t</code></strong></td><td>Entier non signé pour les tailles.</td></tr>
+<tr><td><strong>UB</strong></td><td>Comportement indéfini : rien n'est garanti.</td></tr>
+<tr><td><strong>Use-after-free</strong></td><td>Utiliser une zone après <code>free</code>.</td></tr>
+</tbody></table>
+</article>
+<div class="page-next"><span>Partie suivante</span><a href="fonctions.html">Les 43 fonctions <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></a></div><footer class="site-footer"><p>Libft — documentation du projet, compilée depuis le code source.</p><p><a href="index.html">Accueil</a> · <a href="notions.html">Notions</a> · <a href="fonctions.html">Fonctions</a></p></footer>
+</main>
+</div>
+</div>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

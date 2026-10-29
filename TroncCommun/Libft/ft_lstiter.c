@@ -32,3 +32,25 @@ void	ft_lstiter(t_list *lst, void (*f)(void *))
 		lst = lst->next;
 	}
 }
+
+/*
+#include <stdio.h>
+
+static void	show(void *content)
+{
+	printf("[%s]\n", (char *)content);
+}
+
+int	main(void)
+{
+	t_list	a;
+	t_list	b;
+
+	a.content = "a";
+	a.next = &b;
+	b.content = "b";
+	b.next = NULL;
+	ft_lstiter(&a, show);
+	return (0);
+}
+*/

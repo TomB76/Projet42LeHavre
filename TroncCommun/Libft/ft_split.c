@@ -110,3 +110,24 @@ char	**ft_split(char const *s, char c)
 		return (NULL);
 	return (result);
 }
+
+/*
+#include <stdio.h>
+
+int	main(void)
+{
+	char	**tab;
+	int		i;
+
+	tab = ft_split("hello world 42", ' ');
+	i = 0;
+	while (tab[i])
+	{
+		printf("%s\n", tab[i]);
+		free(tab[i]);
+		i++;
+	}
+	free(tab);
+	return (0);
+}
+*/

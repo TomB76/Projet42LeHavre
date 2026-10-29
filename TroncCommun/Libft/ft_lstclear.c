@@ -37,3 +37,23 @@ void	ft_lstclear(t_list **lst, void (*del)(void *))
 	}
 	*lst = NULL;
 }
+
+/*
+#include <stdio.h>
+
+int	main(void)
+{
+	t_list	*a;
+	t_list	*b;
+
+	a = malloc(sizeof(t_list));
+	b = malloc(sizeof(t_list));
+	a->content = malloc(1);
+	b->content = malloc(1);
+	a->next = b;
+	b->next = NULL;
+	ft_lstclear(&a, free);
+	printf("%d\n", a == NULL);
+	return (0);
+}
+*/

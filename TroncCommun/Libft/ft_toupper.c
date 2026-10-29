@@ -25,3 +25,13 @@ int	ft_toupper(int c)
 		return (c - 'a' + 'A');
 	return (c);
 }
+
+/*
+#include <stdio.h>
+
+int	main(void)
+{
+	printf("%c\n", ft_toupper('a'));
+	return (0);
+}
+*/

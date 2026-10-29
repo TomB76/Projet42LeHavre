@@ -13,27 +13,40 @@
 #include "libft.h"
 
 /**
-* @brief Copies n bytes from memory area src to memory area dst.
+* @brief Copies n bytes from memory area src to memory area dest.
 *
-* @param dst Pointer to the destination memory area.
+* @param dest Pointer to the destination memory area.
 * @param src Pointer to the source memory area.
-* @param num The number of bytes to copy.
-* @return A pointer to the destination memory area dst.
+* @param n The number of bytes to copy.
+* @return A pointer to the destination memory area dest.
 */
 
-void	*ft_memcpy(void *dst, const void *src, size_t num)
+void	*ft_memcpy(void *dest, const void *src, size_t n)
 {
 	unsigned char	*d;
 	unsigned char	*s;
 	size_t			i;
 
-	d = (unsigned char *) dst;
+	d = (unsigned char *) dest;
 	s = (unsigned char *) src;
 	i = 0;
-	while (i < num)
+	while (i < n)
 	{
 		d[i] = s[i];
 		i++;
 	}
-	return (dst);
+	return (dest);
 }
+
+/*
+#include <stdio.h>
+
+int	main(void)
+{
+	char	dst[6];
+
+	ft_memcpy(dst, "hello", 6);
+	printf("%s\n", dst);
+	return (0);
+}
+*/

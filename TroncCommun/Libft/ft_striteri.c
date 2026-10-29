@@ -33,3 +33,23 @@ void	ft_striteri(char *s, void (*f)(unsigned int, char *))
 		i++;
 	}
 }
+
+/*
+#include <ctype.h>
+#include <stdio.h>
+
+static void	upper(unsigned int i, char *c)
+{
+	(void)i;
+	*c = toupper((unsigned char)*c);
+}
+
+int	main(void)
+{
+	char	str[] = "hello";
+
+	ft_striteri(str, upper);
+	printf("%s\n", str);
+	return (0);
+}
+*/

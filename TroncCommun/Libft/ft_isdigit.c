@@ -12,7 +12,16 @@
 
 #include "libft.h"
 
-int	ft_isdigit(int digit)
+int	ft_isdigit(int c)
 {
-	return (digit >= '0' && digit <= '9');
+	return (c >= '0' && c <= '9');
 }
+
+/*
+int	main(void)
+{
+	if (!ft_isdigit('9') || ft_isdigit('a'))
+		return (1);
+	return (0);
+}
+*/

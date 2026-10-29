@@ -36,3 +36,13 @@ void	*ft_memchr(const void *s, int c, size_t n)
 	}
 	return (0);
 }
+
+/*
+#include <stdio.h>
+
+int	main(void)
+{
+	printf("%s\n", (char *)ft_memchr("hello", 'l', 5));
+	return (0);
+}
+*/

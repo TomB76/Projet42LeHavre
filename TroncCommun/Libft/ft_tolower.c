@@ -25,3 +25,13 @@ int	ft_tolower(int c)
 		return (c - 'A' + 'a');
 	return (c);
 }
+
+/*
+#include <stdio.h>
+
+int	main(void)
+{
+	printf("%c\n", ft_tolower('A'));
+	return (0);
+}
+*/

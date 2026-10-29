@@ -30,3 +30,17 @@ t_list	*ft_lstnew(void *content)
 	new_node->next = NULL;
 	return (new_node);
 }
+
+/*
+#include <stdio.h>
+
+int	main(void)
+{
+	t_list	*lst;
+
+	lst = ft_lstnew("a");
+	printf("%s\n", (char *)lst->content);
+	free(lst);
+	return (0);
+}
+*/

@@ -12,7 +12,16 @@
 
 #include "libft.h"
 
-int	ft_isalpha(int alpha)
+int	ft_isalpha(int c)
 {
-	return ((alpha >= 'A' && alpha <= 'Z') || (alpha >= 'a' && alpha <= 'z'));
+	return ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z'));
 }
+
+/*
+int	main(void)
+{
+	if (!ft_isalpha('z') || ft_isalpha('4'))
+		return (1);
+	return (0);
+}
+*/

@@ -30,3 +30,20 @@ int	ft_lstsize(t_list *lst)
 	}
 	return (count);
 }
+
+/*
+#include <stdio.h>
+
+int	main(void)
+{
+	t_list	a;
+	t_list	b;
+
+	a.content = "a";
+	a.next = &b;
+	b.content = "b";
+	b.next = NULL;
+	printf("%d\n", ft_lstsize(&a));
+	return (0);
+}
+*/

@@ -26,3 +26,23 @@ void	ft_lstadd_front(t_list **lst, t_list *new)
 		*lst = new;
 	}
 }
+
+/*
+#include <stdio.h>
+
+int	main(void)
+{
+	t_list	a;
+	t_list	b;
+	t_list	*lst;
+
+	a.content = "a";
+	a.next = NULL;
+	b.content = "b";
+	b.next = NULL;
+	lst = &b;
+	ft_lstadd_front(&lst, &a);
+	printf("%s %s\n", (char *)lst->content, (char *)lst->next->content);
+	return (0);
+}
+*/

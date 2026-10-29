@@ -38,3 +38,23 @@ void	ft_lstadd_back(t_list **lst, t_list *new)
 	last = ft_lstlast(*lst);
 	last->next = new;
 }
+
+/*
+#include <stdio.h>
+
+int	main(void)
+{
+	t_list	a;
+	t_list	b;
+	t_list	*lst;
+
+	a.content = "a";
+	a.next = NULL;
+	b.content = "b";
+	b.next = NULL;
+	lst = &a;
+	ft_lstadd_back(&lst, &b);
+	printf("%s\n", (char *)lst->next->content);
+	return (0);
+}
+*/
