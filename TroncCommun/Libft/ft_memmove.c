@@ -6,7 +6,7 @@
 /*   By: tobillet <tobillet@student.42lehavre.fr>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/10/20 09:06:34 by tobillet         #+#    #+#              */
-/*   Updated: 2026/10/20 09:29:23 by tobillet        ###   ########.fr        */
+/*   Updated: 2026/11/02 14:58:46 by tobillet        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ void	*ft_memmove(void *dest, const void *src, size_t n)
 		return (dest);
 	if (d < s)
 		while (n--)
-			*d++ = *s++;
+		*d++ = *s++;
 	else
 	{
 		d += n;
@@ -49,10 +49,10 @@ void	*ft_memmove(void *dest, const void *src, size_t n)
 
 int	main(void)
 {
-	char	str[8] = "abcdef";
+char	str[8] = "abcdef";
 
-	ft_memmove(str + 2, str, 3);
-	printf("%s\n", str);
-	return (0);
+ft_memmove(str + 2, str, 3);
+printf("%s\n", str);
+return (0);
 }
 */

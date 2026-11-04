@@ -562,7 +562,7 @@
       var code = doc.createElement("code");
       var group = doc.createElement("span");
       link.className = "suggestion";
-      link.href = "fonctions.html#" + item.id;
+      link.href = item.href || "fonctions.html#" + item.id;
       code.textContent = item.name;
       group.textContent = item.group.replace(/^[A-G]\.\s*/, "");
       link.appendChild(code);

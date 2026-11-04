@@ -1,0 +1,7 @@
+Bonjour 42
+ligne courte
+
+ligne vide au dessus
+Cette ligne est volontairement tres longue pour depasser BUFFER_SIZE et forcer plusieurs read() dans get_next_line.
+fin
+derniere ligne sans newline

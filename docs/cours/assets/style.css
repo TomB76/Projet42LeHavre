@@ -277,6 +277,17 @@ svg {
   opacity: 1;
 }
 
+.nav-label {
+  margin: 12px 12px 2px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 9.5px;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
 .side-nav {
   display: flex;
   flex: 1;
@@ -1208,6 +1219,14 @@ body.is-searching .doc-body > .table-wrap {
   --card-accent: #4f56c9;
 }
 
+.function-card[data-group="P"] {
+  --card-accent: #c2410c;
+}
+
+.function-card[data-group="N"] {
+  --card-accent: #0f766e;
+}
+
 [data-theme="dark"] .function-card[data-group="A"] {
   --card-accent: #7ab8ff;
 }
@@ -1234,6 +1253,14 @@ body.is-searching .doc-body > .table-wrap {
 
 [data-theme="dark"] .function-card[data-group="G"] {
   --card-accent: #9aa0ff;
+}
+
+[data-theme="dark"] .function-card[data-group="P"] {
+  --card-accent: #ffb27a;
+}
+
+[data-theme="dark"] .function-card[data-group="N"] {
+  --card-accent: #5eead4;
 }
 
 .home-hero {

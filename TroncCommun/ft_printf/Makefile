@@ -5,10 +5,11 @@ CFLAGS		= -Wall -Wextra -Werror
 AR			= ar
 ARFLAGS		= rcs
 
-HEADER		= libft.h ft_printf.h
+HEADER		= libft/libft.h ft_printf.h
 
 # 1. Vos fichiers Libft d'origine
-SRCS_LIBFT	= ft_atoi.c \
+SRCS_LIBFT	= $(addprefix libft/, \
+			  ft_atoi.c \
 			  ft_bzero.c \
 			  ft_calloc.c \
 			  ft_isalnum.c \
@@ -50,7 +51,7 @@ SRCS_LIBFT	= ft_atoi.c \
 			  ft_strtrim.c \
 			  ft_substr.c \
 			  ft_tolower.c \
-			  ft_toupper.c
+			  ft_toupper.c)
 
 # 2. Ajoutez vos nouveaux fichiers ft_printf ici
 SRCS_PRINTF	= ft_printf.c \

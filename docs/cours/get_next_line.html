@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="get_next_line expliqué : stash statique, buffer, lecture par blocs, extraction des lignes, gestion mémoire et pièges.">
+<meta name="theme-color" content="#5856d6">
+<title>get_next_line — Tronc commun 42</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235856d6'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3E42%3C/text%3E%3C/svg%3E">
+<script>(function(){try{var t=localStorage.getItem("libft-theme");if(!t){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="gnl">
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+<a class="brand" href="index.html"><span class="brand-mark">42</span><span class="brand-text"><strong>tronc commun</strong><small>cours &amp; référence</small></span></a>
+<button class="icon-btn sidebar-close" id="sidebar-close" type="button" aria-label="Fermer le menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+<nav class="nav-primary" aria-label="Navigation principale">
+<a class="nav-link" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V21h14V9.5"></path><path d="M9 21v-6h6v6"></path></svg>Accueil</a>
+<p class="nav-label">Libft</p>
+<a class="nav-link" href="notions.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>Notions de C</a>
+<a class="nav-link" href="fonctions.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Les 43 fonctions</a>
+<p class="nav-label">ft_printf</p>
+<a class="nav-link" href="ft_printf.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>Le projet ft_printf</a>
+<p class="nav-label">get_next_line</p>
+<a class="nav-link active" href="get_next_line.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>Le projet get_next_line</a>
+</nav>
+<div class="side-nav">
+<p class="side-label">get_next_line</p>
+<div class="side-nav-scroll">
+<ul class="side-list side-functions">
+<li class="side-group"><span class="side-group-title">Chapitres</span><ul>
+<li><a href="#1-le-projet">1. Le projet</a></li>
+<li><a href="#2-le-stash">2. Le stash</a></li>
+<li><a href="#3-le-parcours-dun-appel">3. Parcours d'un appel</a></li>
+<li><a href="#4-les-fonctions">4. Les fonctions</a></li>
+<li><a href="#5-compiler-et-tester">5. Compiler et tester</a></li>
+<li><a href="#6-complexite-et-limites">6. Complexité et limites</a></li>
+<li><a href="#7-pieges">7. Pièges</a></li>
+</ul></li>
+<li class="side-group"><span class="side-group-title">Fonctions</span><ul>
+<li><a href="#get_next_line"><code>get_next_line</code></a></li>
+<li><a href="#ft_read_stash"><code>ft_read_stash</code></a></li>
+<li><a href="#ft_extract"><code>ft_extract</code></a></li>
+<li><a href="#ft_clear"><code>ft_clear</code></a></li>
+<li><a href="#ft_strlen"><code>ft_strlen</code></a></li>
+<li><a href="#ft_strchr"><code>ft_strchr</code></a></li>
+<li><a href="#ft_strjoin"><code>ft_strjoin</code></a></li>
+<li><a href="#ft_substr"><code>ft_substr</code></a></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<div class="sidebar-footer"><span class="badge-42">42</span><span>Le Havre · Tronc commun</span></div></aside>
+<div class="sidebar-backdrop"></div>
+<div class="main">
+<header class="topbar"><div class="topbar-inner"><button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Ouvrir le menu" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"></path><path d="M4 12h16"></path><path d="M4 18h16"></path></svg></button><nav class="crumbs" aria-label="Fil d'Ariane"><a class="crumb-home" href="index.html" aria-label="Accueil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V21h14V9.5"></path><path d="M9 21v-6h6v6"></path></svg></a><span class="crumb-sep">/</span><span class="crumb-current">get_next_line</span></nav><div class="topbar-actions"><button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Changer de thème" title="Changer de thème"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="M4.9 4.9l1.4 1.4"></path><path d="M17.7 17.7l1.4 1.4"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="M4.9 19.1l1.4-1.4"></path><path d="M17.7 6.3l1.4-1.4"></path></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"></path></svg></button></div></div><div class="progress" aria-hidden="true"><span id="progress-bar"></span></div></header>
+<main class="content" id="contenu">
+<section class="page-hero">
+<p class="eyebrow">42 · Tronc commun · get_next_line</p>
+<h1>get_next_line</h1>
+<p class="lead">Lire un descripteur de fichier ligne par ligne : un buffer de <code>BUFFER_SIZE</code> octets, un stash statique pour les octets lus en trop, et une extraction sans fuite à chaque appel.</p>
+<div class="meta-row"><span class="chip">BUFFER_SIZE</span><span class="chip">read · malloc · free</span><span class="chip">1 fd à la fois</span><span class="chip">Norm 42</span></div>
+</section>
+<article class="doc-body">
+<p>Chaque appel renvoie une ligne allouée, <code>'\n'</code> inclus quand il existe, ou <code>NULL</code> à la fin du fichier. Contrairement à la Libft, le projet ne dépend pas d'une bibliothèque externe : il ne doit utiliser que <code>read</code>, <code>malloc</code> et <code>free</code>.</p>
+
+<aside class="essentials">
+<p class="essentials-title">L'essentiel</p>
+<ul>
+<li>Une ligne va jusqu'au <code>'\n'</code> inclus ; la dernière ligne peut ne pas en avoir.</li>
+<li>Le stash garde les octets lus mais pas encore renvoyés entre deux appels.</li>
+<li><code>static char *stash</code> dans la fonction n'est pas une variable globale.</li>
+<li>Toute allocation est testée et libérée, y compris sur les chemins d'erreur.</li>
+</ul>
+</aside>
+
+<h2 id="1-le-projet">1. Le projet</h2>
+<p>Le sujet impose de compiler avec et sans <code>-D BUFFER_SIZE=…</code> : la valeur par défaut doit donc être définie dans le header. Ici <code>BUFFER_SIZE</code> vaut <code>42</code> par défaut, et toute valeur positive doit fonctionner, <code>1</code> compris.</p>
+
+<table>
+<thead><tr><th>Situation</th><th>Valeur renvoyée</th></tr></thead>
+<tbody>
+<tr><td>Ligne terminée par <code>'\n'</code></td><td>Chaîne allouée, <code>'\n'</code> inclus.</td></tr>
+<tr><td>Dernière ligne sans <code>'\n'</code></td><td>Chaîne allouée, sans <code>'\n'</code>.</td></tr>
+<tr><td>Fin du fichier</td><td><code>NULL</code>.</td></tr>
+<tr><td><code>fd</code> invalide, <code>BUFFER_SIZE &lt;= 0</code>, erreur de <code>read</code> ou de <code>malloc</code></td><td><code>NULL</code>.</td></tr>
+</tbody></table>
+
+<table>
+<thead><tr><th>Fichier</th><th>Rôle</th></tr></thead>
+<tbody>
+<tr><td><code>get_next_line.c</code></td><td><code>get_next_line</code>, boucle de lecture <code>ft_read_stash</code>, extraction <code>ft_extract</code> et libération <code>ft_clear</code>.</td></tr>
+<tr><td><code>get_next_line_utils.c</code></td><td><code>ft_strlen</code>, <code>ft_strchr</code>, <code>ft_strjoin</code> et <code>ft_substr</code>.</td></tr>
+<tr><td><code>get_next_line.h</code></td><td>Prototype, includes et <code>BUFFER_SIZE</code> par défaut.</td></tr>
+</tbody></table>
+
+<p><strong>Le header</strong> — la garde évite la double inclusion et <code>#ifndef</code> permet de compiler sans option :</p>
+<pre><code class="language-c">#ifndef GET_NEXT_LINE_H
+# define GET_NEXT_LINE_H
+
+# ifndef BUFFER_SIZE
+#  define BUFFER_SIZE 42
+# endif
+
+# include &lt;unistd.h&gt;
+# include &lt;stdlib.h&gt;
+
+char	*get_next_line(int fd);
+
+size_t	ft_strlen(const char *s);
+char	*ft_strchr(const char *s, int c);
+char	*ft_strjoin(char const *s1, char const *s2);
+char	*ft_substr(char const *s, unsigned int start, size_t len);
+
+#endif</code></pre>
+
+<h2 id="2-le-stash">2. Le stash</h2>
+<p>Le stash est la mémoire de la fonction entre deux appels. Une lecture de <code>BUFFER_SIZE</code> octets peut dépasser la fin de la ligne courante : les octets excédentaires ne doivent pas être perdus, ils commencent la ligne suivante.</p>
+
+<pre><code class="language-text">fd ──read──► buf ──join──► stash ──extract──► line
+                             │
+                             └── reste ──► conservé pour l'appel suivant</code></pre>
+
+<p>Le stash est stocké dans une variable <code>static</code> locale à <code>get_next_line</code>. Elle vit pendant toute la durée du programme, mais elle n'est pas globale : elle n'est visible que dans la fonction et respecte la Norme.</p>
+
+<table>
+<thead><tr><th>Valeur du stash</th><th>Sens</th></tr></thead>
+<tbody>
+<tr><td><code>NULL</code></td><td>Début, fin de fichier ou erreur : rien à réutiliser.</td></tr>
+<tr><td><code>""</code></td><td>Tous les octets lus ont déjà été renvoyés.</td></tr>
+<tr><td><code>"reste..."</code></td><td>Début de la ligne suivante, déjà lu mais pas encore renvoyé.</td></tr>
+</tbody></table>
+
+<p><strong>Exemple</strong> — avec <code>BUFFER_SIZE = 4</code> et un fichier <code>"abc\ndef\n"</code> :</p>
+<table>
+<thead><tr><th>Appel</th><th>Lecture</th><th>Stash après lecture</th><th>Ligne renvoyée</th><th>Stash final</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><code>"abc\n"</code></td><td><code>"abc\n"</code></td><td><code>"abc\n"</code></td><td><code>""</code></td></tr>
+<tr><td>2</td><td><code>"def\n"</code></td><td><code>"def\n"</code></td><td><code>"def\n"</code></td><td><code>""</code></td></tr>
+<tr><td>3</td><td><code>read</code> renvoie <code>0</code></td><td><code>""</code></td><td><code>NULL</code></td><td>libéré</td></tr>
+</tbody></table>
+<p>Une ligne plus longue que le buffer demande plusieurs lectures : le stash grandit par <code>ft_strjoin</code> jusqu'à contenir un <code>'\n'</code> ou la fin du fichier.</p>
+
+<h2 id="3-le-parcours-dun-appel">3. Le parcours d'un appel</h2>
+<ol>
+<li>Refuser <code>fd &lt; 0</code> et <code>BUFFER_SIZE &lt;= 0</code>.</li>
+<li>Créer un stash vide au premier appel avec <code>ft_substr("", 0, 0)</code>.</li>
+<li>Allouer un buffer de <code>BUFFER_SIZE + 1</code> octets pour le <code>'\0'</code>.</li>
+<li>Lire par blocs tant que le stash ne contient pas de <code>'\n'</code> ; concaténer chaque bloc et libérer l'ancien stash.</li>
+<li>Extraire la ligne avec <code>ft_strchr</code> et <code>ft_substr</code> ; conserver le reste dans le stash.</li>
+<li>Libérer le buffer et renvoyer la ligne, ou <code>NULL</code> en cas d'erreur.</li>
+</ol>
+
+<h3 id="get_next_line"><code>get_next_line</code></h3>
+<p><strong>Rôle</strong> — Point d'entrée public. Vérifie les paramètres, initialise le stash, alloue le buffer, lit puis extrait une ligne. Renvoie une chaîne allouée que l'appelant doit libérer, ou <code>NULL</code>. <span class="fn-cost">O(L²/B + L)</span></p>
+<pre><code class="language-c">char	*get_next_line(int fd)
+{
+	static char	*stash;
+	char		*buf;
+
+	if (fd &lt; 0 || BUFFER_SIZE &lt;= 0)
+		return (NULL);
+	if (!stash)
+		stash = ft_substr("", 0, 0);
+	if (!stash)
+		return (NULL);
+	buf = malloc(BUFFER_SIZE + 1);
+	if (!buf)
+	{
+		free(stash);
+		stash = NULL;
+		return (NULL);
+	}
+	stash = ft_read_stash(fd, stash, buf);
+	free(buf);
+	if (!stash)
+		return (NULL);
+	return (ft_extract(&amp;stash));
+}</code></pre>
+<ul>
+<li>Le buffer est libéré dans tous les cas après la lecture.</li>
+<li>Si <code>ft_read_stash</code> échoue, il a déjà libéré le stash et renvoyé <code>NULL</code>.</li>
+<li>Le stash est passé par adresse à <code>ft_extract</code> pour pouvoir le remplacer par le reste.</li>
+</ul>
+
+<h3 id="ft_read_stash"><code>ft_read_stash</code></h3>
+<p><strong>Rôle</strong> — Lit le descripteur par blocs de <code>BUFFER_SIZE</code> tant que le stash ne contient pas de <code>'\n'</code>. Termine chaque bloc par <code>'\0'</code>, concatène, libère l'ancien stash et renvoie le nouveau. Renvoie <code>NULL</code> si <code>read</code> échoue ou si une allocation échoue. <span class="fn-cost">O(L²/B)</span></p>
+<pre><code class="language-c">static char	*ft_read_stash(int fd, char *stash, char *buf)
+{
+	char	*tmp;
+	int		ret;
+
+	ret = 1;
+	while (ret &gt; 0 &amp;&amp; (!stash || !ft_strchr(stash, '\n')))
+	{
+		ret = read(fd, buf, BUFFER_SIZE);
+		if (ret &lt;= 0)
+			break ;
+		buf[ret] = '\0';
+		tmp = ft_strjoin(stash, buf);
+		free(stash);
+		if (!tmp)
+			return (NULL);
+		stash = tmp;
+	}
+	if (ret &lt; 0)
+	{
+		free(stash);
+		return (NULL);
+	}
+	return (stash);
+}</code></pre>
+<ul>
+<li><code>ret &gt; 0</code> suffit : <code>read</code> peut renvoyer moins que <code>BUFFER_SIZE</code> sans être à la fin.</li>
+<li><code>buf[ret] = '\0'</code> est indispensable avant <code>ft_strjoin</code>.</li>
+<li>L'ancien stash est libéré <strong>après</strong> la concaténation, jamais avant.</li>
+</ul>
+
+<h3 id="ft_extract"><code>ft_extract</code></h3>
+<p><strong>Rôle</strong> — Découpe le stash en une ligne et un reste. Sans <code>'\n'</code>, tout le stash devient la ligne et le pointeur statique passe à <code>NULL</code>. Avec un <code>'\n'</code>, la ligne l'inclut et le reste devient le nouveau stash. Renvoie <code>NULL</code> si le stash est vide ou si une allocation échoue. <span class="fn-cost">O(L)</span></p>
+<pre><code class="language-c">static char	*ft_extract(char **stash)
+{
+	char	*line;
+	char	*rest;
+
+	if (!**stash)
+		return (ft_clear(stash, NULL, NULL));
+	rest = ft_strchr(*stash, '\n');
+	if (!rest)
+	{
+		line = *stash;
+		*stash = NULL;
+		return (line);
+	}
+	line = ft_substr(*stash, 0, rest - *stash + 1);
+	rest = ft_substr(*stash, rest - *stash + 1, ft_strlen(*stash));
+	if (!line || !rest)
+		return (ft_clear(stash, line, rest));
+	free(*stash);
+	*stash = rest;
+	return (line);
+}</code></pre>
+<ul>
+<li><code>rest - *stash + 1</code> est la longueur de la ligne, <code>'\n'</code> compris.</li>
+<li>La seconde extraction part juste après le <code>'\n'</code> ; <code>ft_substr</code> borne <code>len</code> à la fin réelle.</li>
+<li>Le stash vide signifie fin de fichier : <code>ft_clear</code> le libère et renvoie <code>NULL</code>.</li>
+</ul>
+
+<h3 id="ft_clear"><code>ft_clear</code></h3>
+<p><strong>Rôle</strong> — Libère le stash, la ligne et le reste, remet le pointeur statique à <code>NULL</code> et renvoie <code>NULL</code>. <code>free(NULL)</code> étant autorisé, les trois arguments peuvent être <code>NULL</code>. <span class="fn-cost">O(1)</span></p>
+<pre><code class="language-c">static char	*ft_clear(char **stash, char *line, char *rest)
+{
+	free(*stash);
+	free(line);
+	free(rest);
+	*stash = NULL;
+	return (NULL);
+}</code></pre>
+<ul><li>Centralise les chemins d'erreur : pas de fuite partielle quand une allocation échoue.</li></ul>
+
+<h2 id="4-les-fonctions">4. Les fonctions</h2>
+<p>Les utilitaires ci-dessous sont volontairement locaux au projet : ils ne dépendent pas de la Libft et n'utilisent que les fonctions autorisées. Ils sont déclarés dans <code>get_next_line_utils.c</code>.</p>
+
+<section class="function-card" data-group="N">
+<h3 id="ft_strlen"><code>ft_strlen</code><span class="family-badge">Utilitaire</span></h3>
+<p><strong>Rôle</strong> — Renvoie la longueur de <code>s</code>, sans compter le <code>'\0'</code>. <span class="fn-cost">O(n)</span></p>
+<pre><code class="language-c">size_t	ft_strlen(const char *s)
+{
+	size_t	i;
+
+	i = 0;
+	while (s[i])
+		i++;
+	return (i);
+}</code></pre>
+<p><strong>Exemple</strong> — <code>ft_strlen("hello")</code> → <code>5</code>.</p>
+<ul><li>Utilisée par <code>ft_substr</code> et <code>ft_strjoin</code>.</li></ul>
+</section>
+
+<section class="function-card" data-group="N">
+<h3 id="ft_strchr"><code>ft_strchr</code><span class="family-badge">Utilitaire</span></h3>
+<p><strong>Rôle</strong> — Cherche la première occurrence de <code>c</code> dans <code>s</code>. Renvoie un pointeur dans <code>s</code>, ou <code>NULL</code>. Comme dans la libc, <code>c == '\0'</code> renvoie le terminateur. <span class="fn-cost">O(n)</span></p>
+<pre><code class="language-c">char	*ft_strchr(const char *s, int c)
+{
+	while (*s)
+	{
+		if (*s == (char) c)
+			return ((char *) s);
+		s++;
+	}
+	if (c == '\0')
+		return ((char *) s);
+	return (0);
+}</code></pre>
+<p><strong>Exemple</strong> — <code>ft_strchr("abc\n", '\n')</code> → pointeur sur le <code>'\n'</code> · <code>ft_strchr("abc", 'z')</code> → <code>NULL</code>.</p>
+<ul><li>Le test <code>!stash || !ft_strchr(stash, '\n')</code> évite de lire un stash <code>NULL</code>.</li></ul>
+</section>
+
+<section class="function-card" data-group="N">
+<h3 id="ft_strjoin"><code>ft_strjoin</code><span class="family-badge">Utilitaire</span></h3>
+<p><strong>Rôle</strong> — Alloue une nouvelle chaîne contenant <code>s1</code> puis <code>s2</code>, et renvoie <code>NULL</code> si l'allocation échoue. Les arguments <code>NULL</code> sont traités comme des chaînes vides. <span class="fn-cost">O(n + m)</span></p>
+<pre><code class="language-c">char	*ft_strjoin(char const *s1, char const *s2)
+{
+	char	*joined_str;
+	char	*dst;
+	size_t	len1;
+	size_t	len2;
+
+	if (!s1)
+		s1 = "";
+	if (!s2)
+		s2 = "";
+	len1 = ft_strlen(s1);
+	len2 = ft_strlen(s2);
+	joined_str = (char *) malloc(len1 + len2 + 1);
+	if (!joined_str)
+		return (NULL);
+	dst = joined_str;
+	while (*s1)
+		*dst++ = *s1++;
+	while (*s2)
+		*dst++ = *s2++;
+	*dst = '\0';
+	return (joined_str);
+}</code></pre>
+<p><strong>Exemple</strong> — <code>ft_strjoin("abc", "\n")</code> → <code>"abc\n"</code>.</p>
+<ul><li>L'appelant libère l'ancien stash après avoir récupéré le nouveau pointeur.</li></ul>
+</section>
+
+<section class="function-card" data-group="N">
+<h3 id="ft_substr"><code>ft_substr</code><span class="family-badge">Utilitaire</span></h3>
+<p><strong>Rôle</strong> — Alloue une copie d'au plus <code>len</code> caractères de <code>s</code> à partir de <code>start</code>. Si <code>start</code> dépasse la chaîne, la borne est ramenée à la fin ; si <code>len</code> dépasse le reste, elle est ramenée à ce reste. <span class="fn-cost">O(len)</span></p>
+<pre><code class="language-c">char	*ft_substr(char const *s, unsigned int start, size_t len)
+{
+	char	*substr;
+	size_t	i;
+	size_t	s_len;
+
+	if (!s)
+		return (NULL);
+	s_len = ft_strlen(s);
+	if (start &gt; s_len)
+		start = s_len;
+	if (len &gt; s_len - start)
+		len = s_len - start;
+	substr = (char *) malloc(len + 1);
+	if (!substr)
+		return (NULL);
+	i = len;
+	while (i--)
+		substr[i] = s[start + i];
+	substr[len] = '\0';
+	return (substr);
+}</code></pre>
+<p><strong>Exemple</strong> — <code>ft_substr("abcdef", 2, 3)</code> → <code>"cde"</code> · <code>ft_substr("abc", 10, 5)</code> → <code>""</code>.</p>
+<ul><li>Utilisée pour extraire la ligne et le reste, et pour créer le stash vide initial.</li></ul>
+</section>
+
+<h2 id="5-compiler-et-tester">5. Compiler et tester</h2>
+<p>Le projet n'a pas de <code>Makefile</code> : les sources se compilent avec le programme qui les utilise. Il faut tester avec <code>-D BUFFER_SIZE</code> et sans, puisque le header fournit la valeur par défaut.</p>
+<pre><code class="language-sh">cd "TroncCommun/Get Next Line"
+cc -Wall -Wextra -Werror -D BUFFER_SIZE=42 \
+	get_next_line.c get_next_line_utils.c main.c -o gnl
+./gnl test.txt</code></pre>
+<p>Exemple de <code>main.c</code> :</p>
+<pre><code class="language-c">#include "get_next_line.h"
+#include &lt;fcntl.h&gt;
+#include &lt;stdio.h&gt;
+
+int	main(int argc, char **argv)
+{
+	int		fd;
+	char	*line;
+
+	if (argc != 2)
+		return (1);
+	fd = open(argv[1], O_RDONLY);
+	if (fd &lt; 0)
+		return (1);
+	line = get_next_line(fd);
+	while (line)
+	{
+		printf("%s", line);
+		free(line);
+		line = get_next_line(fd);
+	}
+	close(fd);
+	return (0);
+}</code></pre>
+<pre><code class="language-sh">cc -Wall -Wextra -Werror -D BUFFER_SIZE=42 \
+	get_next_line.c get_next_line_utils.c main.c -o gnl
+./gnl test.txt</code></pre>
+<p><strong>Vérifications</strong> — Norme, plusieurs tailles de buffer et mémoire :</p>
+<pre><code class="language-sh">norminette get_next_line.c get_next_line_utils.c get_next_line.h
+bash test_gnl.sh
+bash test_gnl.sh 1 42
+valgrind --leak-check=full --show-leak-kinds=all ./gnl test.txt</code></pre>
+<ul>
+<li>Le testeur local compile plusieurs <code>BUFFER_SIZE</code> et compare chaque ligne attendue.</li>
+<li>Il couvre les fichiers, <code>stdin</code>, les pipes encore ouverts, les <code>fd</code> invalides, les erreurs de <code>read</code> et les échecs de <code>malloc</code>.</li>
+<li>AddressSanitizer et Valgrind détectent les débordements, les doubles libérations et les fuites.</li>
+</ul>
+
+<h2 id="6-complexite-et-limites">6. Complexité et limites</h2>
+<p>Soit <code>B = BUFFER_SIZE</code>, <code>L</code> la longueur d'une ligne et <code>N</code> la taille totale lue.</p>
+<table>
+<thead><tr><th>Opération</th><th>Coût</th></tr></thead>
+<tbody>
+<tr><td>Lectures d'une ligne longue</td><td><code>ceil(L / B)</code> appels à <code>read</code></td></tr>
+<tr><td>Concaténation du stash</td><td><code>O(L² / B + L)</code> par ligne longue</td></tr>
+<tr><td>Extraction</td><td><code>O(L + B)</code></td></tr>
+<tr><td>Fichier de lignes courtes (<code>L ≤ B</code>)</td><td><code>O(N)</code> au total</td></tr>
+<tr><td>Mémoire auxiliaire</td><td><code>O(L + B)</code>, plus la ligne renvoyée</td></tr>
+</tbody></table>
+<p><strong>Limites assumées</strong></p>
+<ul>
+<li>Un seul stash statique : un seul descripteur à la fois. Le bonus multi-<code>fd</code> n'est pas implémenté.</li>
+<li>La ligne est une chaîne C : un octet <code>'\0'</code> dans le fichier tronquerait la lecture.</li>
+<li>Après une erreur de <code>read</code> ou d'allocation, le stash est libéré et <code>NULL</code> est renvoyé : la ligne en cours est perdue.</li>
+<li>L'appelant doit libérer chaque ligne renvoyée.</li>
+<li>Le descripteur n'est jamais fermé par <code>get_next_line</code> : c'est le rôle de l'appelant.</li>
+</ul>
+
+<h2 id="7-pieges">7. Pièges</h2>
+<blockquote><p><strong>Piège</strong> — allouer <code>BUFFER_SIZE</code> octets au lieu de <code>BUFFER_SIZE + 1</code> : il n'y a plus de place pour le <code>'\0'</code> ajouté après <code>read</code>.</p></blockquote>
+<blockquote><p><strong>Piège</strong> — libérer l'ancien stash avant <code>ft_strjoin</code> : on lit une zone déjà libérée. Le bon ordre est concaténer, récupérer le nouveau pointeur, puis libérer l'ancien.</p></blockquote>
+<blockquote><p><strong>Piège</strong> — considérer <code>read(fd, buf, BUFFER_SIZE) &lt; BUFFER_SIZE</code> comme une fin de fichier. La fin est <code>0</code>, une erreur est <code>-1</code>, et une lecture partielle est parfaitement valide.</p></blockquote>
+<blockquote><p><strong>Piège</strong> — oublier le cas de la dernière ligne sans <code>'\n'</code> : le fichier n'est pas terminé pour autant, et l'appel suivant doit renvoyer <code>NULL</code>.</p></blockquote>
+<blockquote><p><strong>Bonne pratique</strong> — tester <code>BUFFER_SIZE = 1</code> et une ligne plus longue que le buffer : c'est là que les erreurs de stash et de concaténation apparaissent.</p></blockquote>
+</article>
+<div class="page-next"><span>Revenir au cours</span><a href="index.html">Accueil de la documentation <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></a></div>
+<footer class="site-footer"><p>get_next_line — documentation du projet, compilée depuis le code source.</p><p><a href="index.html">Accueil</a> · <a href="notions.html">Notions</a> · <a href="fonctions.html">Fonctions</a> · <a href="ft_printf.html">ft_printf</a> · <a href="get_next_line.html">get_next_line</a></p></footer>
+</main>
+</div>
+</div>
+<script src="assets/app.js" defer></script>
+</body>
+</html>
