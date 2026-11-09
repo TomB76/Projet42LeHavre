@@ -6,7 +6,7 @@
 /*   By: tobillet <tobillet@student.42lehavre.fr>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/02 14:11:31 by tobillet         #+#    #+#              */
-/*   Updated: 2026/11/03 12:56:46 by tobillet        ###   ########.fr        */
+/*   Updated: 2026/11/03 15:19:06 by tobillet        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,8 @@
 
 # include <unistd.h>
 # include <stdlib.h>
+# include <fcntl.h>
+# include <stdio.h>
 
 char	*get_next_line(int fd);
 

@@ -6,7 +6,7 @@
 /*   By: tobillet <tobillet@student.42lehavre.fr>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/02 14:20:57 by tobillet         #+#    #+#              */
-/*   Updated: 2026/11/03 13:14:37 by tobillet        ###   ########.fr        */
+/*   Updated: 2026/11/09 13:33:36 by tobillet        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,13 +21,24 @@ static char	*ft_clear(char **stash, char *line, char *rest)
 	return (NULL);
 }
 
+static char	*ft_strchr_delim(const char *s)
+{
+	while (*s)
+	{
+		if (*s == '\n')
+			return ((char *) s);
+		s++;
+	}
+	return (NULL);
+}
+
 static char	*ft_read_stash(int fd, char *stash, char *buf)
 {
 	char	*tmp;
 	int		ret;
 
 	ret = 1;
-	while (ret > 0 && (!stash || !ft_strchr(stash, '\n')))
+	while (ret > 0 && (!stash || !ft_strchr_delim(stash)))
 	{
 		ret = read(fd, buf, BUFFER_SIZE);
 		if (ret <= 0)
@@ -60,7 +71,7 @@ static char	*ft_extract(char **stash)
 
 	if (!**stash)
 		return (ft_clear(stash, NULL, NULL));
-	rest = ft_strchr(*stash, '\n');
+	rest = ft_strchr_delim(*stash);
 	if (!rest)
 	{
 		line = *stash;
@@ -108,12 +119,16 @@ char	*get_next_line(int fd)
 		return (NULL);
 	return (ft_extract(&stash));
 }
-
 /**
 int	main(int argc, char **argv)
 {
 int		fd;
 char	*line;
+char	**lines;
+char	**tmp;
+size_t	count;
+size_t	i;
+size_t	j;
 
 if (argc > 2)
 {
@@ -130,13 +145,49 @@ perror(argv[1]);
 return (1);
 }
 }
+lines = NULL;
+count = 0;
 line = get_next_line(fd);
 while (line)
 {
 printf("%s", line);
+tmp = realloc(lines, sizeof(char *) * (count + 1));
+if (!tmp)
+{
 free(line);
+while (count > 0)
+free(lines[--count]);
+free(lines);
+if (fd != 0)
+close(fd);
+return (1);
+}
+lines = tmp;
+lines[count++] = line;
 line = get_next_line(fd);
 }
+if (count > 0
+&& lines[count - 1][ft_strlen(lines[count - 1]) - 1] != '\n')
+printf("\n");
+printf("\n");
+i = 0;
+while (i < count)
+{
+j = 0;
+printf("[");
+while (lines[i][j])
+{
+if (lines[i][j] == '\n')
+printf("\\n");
+else
+printf("%c", lines[i][j]);
+j++;
+}
+printf("]\n");
+free(lines[i]);
+i++;
+}
+free(lines);
 if (fd != 0)
 close(fd);
 return (0);
