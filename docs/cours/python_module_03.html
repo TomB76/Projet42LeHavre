@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Python Module 03 — Data Quest : arguments sys.argv, tuples, ensembles, dictionnaires, générateurs, compréhensions, random, math et typage avec les 7 exercices du module.">
+<meta name="theme-color" content="#2563eb">
+<title>Python Module 03 · Data Quest — Tronc commun 42</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3E42%3C/text%3E%3C/svg%3E">
+<script>(function(){try{var t=localStorage.getItem("libft-theme");if(!t){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="python03">
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+<a class="brand" href="index.html"><span class="brand-mark">42</span><span class="brand-text"><strong>tronc commun</strong><small>cours &amp; référence</small></span></a>
+<button class="icon-btn sidebar-close" id="sidebar-close" type="button" aria-label="Fermer le menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+<nav class="nav-primary" aria-label="Navigation principale" data-auto-nav>
+<noscript>
+<a class="nav-link" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V21h14V9.5"></path><path d="M9 21v-6h6v6"></path></svg>Accueil</a>
+<p class="nav-label">Libft</p>
+<a class="nav-link" href="notions.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>Notions de C</a>
+<a class="nav-link" href="fonctions.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Les 43 fonctions</a>
+<p class="nav-label">ft_printf</p>
+<a class="nav-link" href="ft_printf.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>Le projet ft_printf</a>
+<p class="nav-label">get_next_line</p>
+<a class="nav-link" href="get_next_line.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>Le projet get_next_line</a>
+<p class="nav-label">push_swap</p>
+<a class="nav-link" href="push_swap.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16V4"></path><path d="M7 4 3 8"></path><path d="M7 4l4 4"></path><path d="M17 8v12"></path><path d="M17 20l4-4"></path><path d="M17 20l-4-4"></path></svg>Le projet push_swap</a>
+<p class="nav-label">Python</p>
+<a class="nav-link" href="python.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V7a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4h-4a4 4 0 0 0-4 4v2a4 4 0 0 0 4 4h4"></path><circle cx="9" cy="6" r=".8"></circle><circle cx="15" cy="18" r=".8"></circle></svg>Notions de Python</a>
+<a class="nav-link" href="python_module_00.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V11"></path><path d="M12 11C12 7 9 4 5 4c0 4 3 7 7 7z"></path><path d="M12 11c0-4 3-7 7-7 0 4-3 7-7 7z"></path></svg>Module 00 · Growing Code</a>
+<a class="nav-link" href="python_module_01.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V8"></path><path d="M12 8 6 15h12z"></path><path d="M12 3 4 12h16z"></path></svg>Module 01 · Garden Classes</a>
+<a class="nav-link" href="python_module_02.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.2 7.5 8 9 4.8-1.5 8-4.5 8-9V6z"></path><path d="m9 12 2 2 4-4"></path></svg>Module 02 · Garden Guardian</a>
+<a class="nav-link active" href="python_module_03.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5"></polygon></svg>Module 03 · Data Quest</a>
+<a class="nav-link" href="python_module_04.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"></rect><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9"></path><path d="M10 13h4"></path></svg>Module 04 · Data Archivist</a>
+<a class="nav-link" href="python_module_05_bis.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"></path><path d="M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"></path><path d="M7.5 15h9"></path></svg>Module 05 bis · The Codex</a>
+<p class="nav-label">Quiz</p>
+<a class="nav-link" href="quiz.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path></svg>Quiz</a>
+</noscript>
+<!-- Rempli par assets/app.js (SITE_PAGES). Ajouter une page = 1 ligne dans le JS. -->
+</nav>
+<div class="side-nav">
+<p class="side-label">Module 03</p>
+<div class="side-nav-scroll">
+<ul class="side-list side-functions">
+<li class="side-group"><span class="side-group-title">Chapitres</span><ul>
+<li><a href="#1-le-projet">1. Le projet</a></li>
+<li><a href="#2-lancer-un-script-avec-arguments">2. Arguments en ligne de commande</a></li>
+<li><a href="#3-les-exercices">3. Les exercices</a></li>
+<li><a href="#4-structures-de-donnees">4. Structures de données</a></li>
+<li><a href="#5-generateurs-et-comprehensions">5. Générateurs et compréhensions</a></li>
+<li><a href="#6-lancer-et-tester">6. Lancer et tester</a></li>
+<li><a href="#7-pieges-et-limites">7. Pièges et limites</a></li>
+</ul></li>
+<li class="side-group"><span class="side-group-title">Exercices</span><ul>
+<li><a href="#ft_command_quest"><code>ft_command_quest</code></a></li>
+<li><a href="#ft_score_analytics"><code>ft_score_analytics</code></a></li>
+<li><a href="#ft_coordinate_system"><code>ft_coordinate_system</code></a></li>
+<li><a href="#ft_achievement_tracker"><code>ft_achievement_tracker</code></a></li>
+<li><a href="#ft_inventory_system"><code>ft_inventory_system</code></a></li>
+<li><a href="#ft_data_stream"><code>ft_data_stream</code></a></li>
+<li><a href="#ft_data_alchemist"><code>ft_data_alchemist</code></a></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<div class="sidebar-footer"><span class="badge-42">42</span><span>Le Havre · Tronc commun</span></div></aside>
+<div class="sidebar-backdrop"></div>
+<div class="main">
+<header class="topbar"><div class="topbar-inner"><button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Ouvrir le menu" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"></path><path d="M4 12h16"></path><path d="M4 18h16"></path></svg></button><nav class="crumbs" aria-label="Fil d'Ariane"><a class="crumb-home" href="index.html" aria-label="Accueil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V21h14V9.5"></path><path d="M9 21v-6h6v6"></path></svg></a><span class="crumb-sep">/</span><span class="crumb-current">Python Module 03</span></nav><div class="topbar-actions"><button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Changer de thème" title="Changer de thème"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="M4.9 4.9l1.4 1.4"></path><path d="M17.7 17.7l1.4 1.4"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="M4.9 19.1l1.4-1.4"></path><path d="M17.7 6.3l1.4-1.4"></path></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"></path></svg></button></div></div><div class="progress" aria-hidden="true"><span id="progress-bar"></span></div></header>
+<main class="content" id="contenu">
+<section class="page-hero">
+<p class="eyebrow">Python · Module 03 · Projet</p>
+<h1>Data Quest</h1>
+<p class="lead">Sept programmes pour manipuler les arguments, les collections et les flux de données : <code>sys.argv</code>, tuples, ensembles, dictionnaires, générateurs et compréhensions.</p>
+<div class="meta-row"><span class="chip">7 exercices</span><span class="chip">Python 3.10+</span><span class="chip">Collections</span><span class="chip">Générateurs</span></div>
+</section>
+<article class="doc-body">
+<aside class="essentials">
+<p class="essentials-title">En 30 secondes</p>
+<ul>
+<li>Les exercices sont des scripts lancés directement avec des arguments : <code>python3 script.py arg1 arg2</code>.</li>
+<li><code>sys.argv[0]</code> contient le nom du script ; <code>sys.argv[1:]</code> contient les arguments utiles.</li>
+<li><code>list</code> garde l'ordre, <code>tuple</code> est immuable, <code>set</code> élimine les doublons, <code>dict</code> associe clé et valeur.</li>
+<li><code>yield</code> transforme une fonction en générateur paresseux ; <code>for event in consume_event(events)</code> consomme les éléments un par un.</li>
+<li>Les exercices aléatoires utilisent <code>random</code> : la sortie varie à chaque exécution, seules les invariantes comptent.</li>
+</ul>
+</aside>
+<p>Le projet <strong>Data Quest</strong> est le quatrième module Python du tronc commun. Il quitte le jardin pour un univers de jeu : analyse de scores, coordonnées 3D, succès de joueurs, inventaire, flux d'événements et alchimie de données. Chaque exercice met en avant une structure ou un outil de la bibliothèque standard.</p>
+
+<h2 id="1-le-projet">1. Le projet</h2>
+<pre><code class="language-text">Python Module 03/
+├── ex0/ft_command_quest.py
+├── ex1/ft_score_analytics.py
+├── ex2/ft_coordinate_system.py
+├── ex3/ft_achievement_tracker.py
+├── ex4/ft_inventory_system.py
+├── ex5/ft_data_stream.py
+├── ex6/ft_data_alchemist.py
+└── test_python_03.sh</code></pre>
+<table>
+<thead><tr><th>Exercice</th><th>Notion</th><th>Livrable</th></tr></thead>
+<tbody>
+<tr><td><code>ex0</code></td><td><code>sys.argv</code></td><td>Afficher le nom du programme, les arguments et le total.</td></tr>
+<tr><td><code>ex1</code></td><td>Liste et statistiques</td><td>Analyser des scores passés en arguments, ignorer les invalides.</td></tr>
+<tr><td><code>ex2</code></td><td>Tuple, boucle, <code>math</code></td><td>Lire des coordonnées <code>x,y,z</code> et calculer des distances.</td></tr>
+<tr><td><code>ex3</code></td><td>Ensembles et <code>random</code></td><td>Succès de joueurs : union, intersection, différence.</td></tr>
+<tr><td><code>ex4</code></td><td>Dictionnaire</td><td>Inventaire, pourcentages, objet le plus et le moins abondant.</td></tr>
+<tr><td><code>ex5</code></td><td>Générateurs</td><td>Flux infini d'événements et consommation aléatoire d'une liste.</td></tr>
+<tr><td><code>ex6</code></td><td>Compréhensions</td><td>Capitaliser des noms, calculer une moyenne et filtrer un dictionnaire.</td></tr>
+</tbody></table>
+<blockquote><p><strong>À retenir</strong> — Le module 03 n'utilise que des structures très simples : aucune classe, mais beaucoup de fonctions, de collections et de types annotés.</p></blockquote>
+
+<h2 id="2-lancer-un-script-avec-arguments">2. Arguments en ligne de commande</h2>
+<aside class="essentials">
+<p class="essentials-title">L'essentiel</p>
+<ul>
+<li><code>import sys</code> donne accès à <code>sys.argv</code>, une liste de chaînes.</li>
+<li><code>sys.argv[0]</code> est le chemin ou nom du script ; <code>len(sys.argv)</code> compte le script plus les arguments.</li>
+<li><code>sys.argv[1:]</code> est la liste des arguments réellement passés par l'utilisateur.</li>
+<li>Tous les arguments sont des <code>str</code> : convertir avec <code>int()</code> ou <code>float()</code> avant de calculer.</li>
+</ul>
+</aside>
+<pre><code class="language-python">import sys
+
+print("Program name:", sys.argv[0])
+if len(sys.argv) == 1:
+    print("No arguments provided!")
+else:
+    print("Arguments received:", len(sys.argv) - 1)
+    i = 1
+    while i &lt; len(sys.argv):
+        print(f"Argument {i}: {sys.argv[i]}")
+        i += 1
+print("Total arguments:", len(sys.argv))</code></pre>
+<pre><code class="language-sh">python3 ft_command_quest.py hello world 42</code></pre>
+<pre><code class="language-text">=== Command Quest ===
+Program name: ft_command_quest.py
+Arguments received: 3
+Argument 1: hello
+Argument 2: world
+Argument 3: 42
+Total arguments: 4</code></pre>
+<blockquote><p><strong>Piège</strong> — <code>Total arguments</code> vaut 4 avec trois arguments : <code>sys.argv[0]</code> est compté dans la liste. Pour compter les arguments utilisateur, utiliser <code>len(sys.argv) - 1</code>.</p></blockquote>
+
+<h2 id="3-les-exercices">3. Les exercices</h2>
+<p>Les extraits ci-dessous sont le code réel du dépôt. Les exercices 3, 5 et 6 utilisent <code>random</code> : les valeurs affichées changent à chaque lancement.</p>
+
+<h3 id="ft_command_quest"><code>ex0 · ft_command_quest</code></h3>
+<p><strong>Rôle</strong> — Afficher chaque argument reçu et le nombre total d'arguments.<span class="fn-cost">O(n)</span></p>
+<pre><code class="language-python">import sys
+
+print("=== Command Quest ===")
+print("Program name:", sys.argv[0])
+if len(sys.argv) == 1:
+    print("No arguments provided!")
+else:
+    print("Arguments received:", len(sys.argv) - 1)
+    i = 1
+    while i &lt; len(sys.argv):
+        print(f"Argument {i}: {sys.argv[i]}")
+        i += 1
+print("Total arguments:", len(sys.argv))</code></pre>
+<ul>
+<li>Aucun argument : seul le message <code>No arguments provided!</code> s'affiche, puis le total vaut 1.</li>
+<li>La boucle commence à l'indice 1 pour ne pas réafficher le nom du programme comme argument 0.</li>
+<li>Le code est au niveau du module, comme le sujet le demande pour ce premier exercice.</li>
+</ul>
+
+<h3 id="ft_score_analytics"><code>ex1 · ft_score_analytics</code></h3>
+<p><strong>Rôle</strong> — Analyser des scores entiers passés en arguments et ignorer les valeurs invalides.<span class="fn-cost">O(n)</span></p>
+<pre><code class="language-python">import sys
+
+print("=== Player Score Analytics ===")
+
+scores = []
+for arg in sys.argv[1:]:
+    try:
+        scores.append(int(arg))
+    except ValueError:
+        print(f"Invalid parameter: '{arg}'")
+
+if len(scores) == 0:
+    print("No scores provided. Usage: python3 ft_score_analytics.py "
+          "&lt;score1&gt; &lt;score2&gt; ...")
+else:
+    total = sum(scores)
+    print("Scores processed:", scores)
+    print("Total players:", len(scores))
+    print("Total score:", total)
+    print("Average score:", total / len(scores))
+    print("High score:", max(scores))
+    print("Low score:", min(scores))
+    print("Score range:", max(scores) - min(scores))</code></pre>
+<pre><code class="language-sh">python3 ft_score_analytics.py 10 20 30</code></pre>
+<pre><code class="language-text">=== Player Score Analytics ===
+Scores processed: [10, 20, 30]
+Total players: 3
+Total score: 60
+Average score: 20.0
+High score: 30
+Low score: 10
+Score range: 20</code></pre>
+<ul>
+<li>Chaque argument est converti indépendamment : un <code>"abc"</code> est signalé mais n'empêche pas d'analyser les scores valides suivants.</li>
+<li>Si aucun score valide n'est fourni, le programme affiche l'usage au lieu de diviser par zéro.</li>
+<li><code>total / len(scores)</code> renvoie toujours un <code>float</code> en Python 3.</li>
+</ul>
+
+<h3 id="ft_coordinate_system"><code>ex2 · ft_coordinate_system</code></h3>
+<p><strong>Rôle</strong> — Lire des coordonnées 3D avec validation, puis calculer la distance au centre et entre deux points.<span class="fn-cost">O(1)</span></p>
+<pre><code class="language-python">import math
+
+PROMPT = "Enter new coordinates as floats in format 'x,y,z': "
+
+
+def get_player_pos() -&gt; tuple[float, float, float]:
+    while True:
+        parts = input(PROMPT).split(",")
+        try:
+            x_raw, y_raw, z_raw = parts
+        except ValueError:
+            print("Invalid syntax")
+            continue
+        try:
+            x = float(x_raw)
+        except ValueError as e:
+            print(f"Error on parameter '{x_raw}': {e}")
+            continue
+        try:
+            y = float(y_raw)
+        except ValueError as e:
+            print(f"Error on parameter '{y_raw}': {e}")
+            continue
+        try:
+            z = float(z_raw)
+        except ValueError as e:
+            print(f"Error on parameter '{z_raw}': {e}")
+            continue
+        return (x, y, z)</code></pre>
+<pre><code class="language-python">distance_center = math.sqrt(
+    first[0] ** 2 + first[1] ** 2 + first[2] ** 2
+)
+print(f"Distance to center: {round(distance_center, 4)}")</code></pre>
+<pre><code class="language-text">=== Game Coordinate System ===
+
+Get a first set of coordinates
+Enter new coordinates as floats in format 'x,y,z': 1,2,2
+Got a first tuple: (1.0, 2.0, 2.0)
+It includes: X=1.0, Y=2.0, Z=2.0
+Distance to center: 3.0</code></pre>
+<ul>
+<li>L'unpacking <code>x_raw, y_raw, z_raw = parts</code> exige exactement trois morceaux ; sinon Python lève <code>ValueError</code>, capturé pour redemander la saisie.</li>
+<li>Chaque coordonnée est convertie séparément : le message d'erreur indique précisément la valeur fautive.</li>
+<li>La fonction boucle tant que les trois <code>float</code> ne sont pas valides ; elle renvoie finalement un tuple de trois flottants.</li>
+<li>La distance entre les deux points se calcule avec la racine carrée de la somme des carrés des différences, arrondie à 4 décimales.</li>
+</ul>
+
+<h3 id="ft_achievement_tracker"><code>ex3 · ft_achievement_tracker</code></h3>
+<p><strong>Rôle</strong> — Générer des ensembles de succès pour quatre joueurs et calculer union, intersection et différences.<span class="fn-cost">O(n²)</span></p>
+<pre><code class="language-python">import random
+
+ACHIEVEMENTS = [
+    "Crafting Genius",
+    "World Savior",
+    "Master Explorer",
+    "Collector Supreme",
+    "Untouchable",
+    "Boss Slayer",
+    "Strategist",
+    "Unstoppable",
+    "Speed Runner",
+    "Survivor",
+    "Treasure Hunter",
+    "First Steps",
+    "Sharp Mind",
+    "Hidden Path Finder",
+]
+
+
+def gen_player_achievements() -&gt; set[str]:
+    count = random.randint(5, 9)
+    return set(random.sample(ACHIEVEMENTS, count))</code></pre>
+<pre><code class="language-python">all_distinct: set[str] = set()
+for achievements in player_sets:
+    all_distinct = all_distinct.union(achievements)
+
+common: set[str] = set(player_sets[0])
+for achievements in player_sets[1:]:
+    common = common.intersection(achievements)</code></pre>
+<pre><code class="language-text">=== Achievement Tracker System ===
+
+Player Alice: {'First Steps', 'Boss Slayer', 'Treasure Hunter'}
+Player Bob: {'Master Explorer', 'World Savior', 'First Steps'}
+...
+
+All distinct achievements: {'First Steps', 'Boss Slayer', 'Master Explorer', ...}
+
+Common achievements: {'First Steps'}
+
+Only Alice has: {'Strategist'}
+...
+Alice is missing: {'Crafting Genius', 'Collector Supreme', ...}
+...</code></pre>
+<ul>
+<li><code>random.sample</code> choisit entre 5 et 9 succès distincts ; <code>set(...)</code> garantit l'absence de doublon.</li>
+<li><code>union</code> donne tous les succès obtenus par au moins un joueur ; <code>intersection</code> ceux possédés par tous.</li>
+<li><code>difference</code> calcule ce que seul un joueur possède, et ce qui manque à chaque joueur par rapport à la liste complète <code>set(ACHIEVEMENTS)</code>.</li>
+<li>L'ordre d'affichage d'un ensemble n'est pas stable : les tests vérifient les ensembles, pas l'ordre des éléments.</li>
+</ul>
+
+<h3 id="ft_inventory_system"><code>ex4 · ft_inventory_system</code></h3>
+<p><strong>Rôle</strong> — Construire un inventaire à partir d'arguments <code>nom:quantité</code> et afficher des statistiques.<span class="fn-cost">O(n)</span></p>
+<pre><code class="language-python">import sys
+
+print("=== Inventory System Analysis ===")
+
+inventory: dict[str, int] = {}
+
+for parameter in sys.argv[1:]:
+    parts = parameter.split(":")
+    if len(parts) != 2:
+        print(f"Error - invalid parameter '{parameter}'")
+        continue
+    name = parts[0]
+    quantity_text = parts[1]
+    if name in inventory:
+        print(f"Redundant item '{name}' - discarding")
+        continue
+    try:
+        quantity = int(quantity_text)
+    except ValueError as e:
+        print(f"Quantity error for '{name}': {e}")
+        continue
+    inventory[name] = quantity</code></pre>
+<pre><code class="language-python">total = sum(inventory.values())
+print(f"Total quantity of the {len(inventory)} items: {total}")
+
+if total &gt; 0:
+    for item in inventory.keys():
+        percent = round(inventory[item] / total * 100, 1)
+        print(f"Item {item} represents {percent}%")</code></pre>
+<pre><code class="language-sh">python3 ft_inventory_system.py apple:5 banana:3 apple:2 bad pear:x</code></pre>
+<pre><code class="language-text">=== Inventory System Analysis ===
+Redundant item 'apple' - discarding
+Error - invalid parameter 'bad'
+Quantity error for 'pear': invalid literal for int() with base 10: 'x'
+Got inventory: {'apple': 5, 'banana': 3}
+Item list: ['apple', 'banana']
+Total quantity of the 2 items: 8
+Item apple represents 62.5%
+Item banana represents 37.5%
+Item most abundant: apple with quantity 5
+Item least abundant: banana with quantity 3
+Updated inventory: {'apple': 5, 'banana': 3, 'magic_item': 1}</code></pre>
+<ul>
+<li>Un argument sans <code>:</code> ou avec plusieurs <code>:</code> est rejeté : <code>len(parts) != 2</code>.</li>
+<li>Un nom déjà présent est ignoré : la première quantité rencontrée est conservée.</li>
+<li>Le pourcentage est arrondi à une décimale ; le plus et le moins abondant sont cherchés dans une boucle en gardant la première valeur vue.</li>
+<li><code>inventory.update({"magic_item": 1})</code> ajoute une entrée après l'analyse ; le total affiché reste celui d'avant l'ajout.</li>
+</ul>
+
+<h3 id="ft_data_stream"><code>ex5 · ft_data_stream</code></h3>
+<p><strong>Rôle</strong> — Générer un flux infini d'événements et consommer une liste d'événements dans un ordre aléatoire.<span class="fn-cost">O(n)</span></p>
+<pre><code class="language-python">import random
+import typing
+
+PLAYERS = ["alice", "bob", "charlie", "dylan"]
+ACTIONS = [
+    "run",
+    "eat",
+    "sleep",
+    "grab",
+    "move",
+    "climb",
+    "swim",
+    "release",
+    "use",
+]
+
+
+def gen_event() -&gt; typing.Generator[tuple[str, str], None, None]:
+    while True:
+        yield (random.choice(PLAYERS), random.choice(ACTIONS))
+
+
+def consume_event(
+    events: list[tuple[str, str]],
+) -&gt; typing.Generator[tuple[str, str], None, None]:
+    while len(events) &gt; 0:
+        index = random.randint(0, len(events) - 1)
+        yield events.pop(index)</code></pre>
+<pre><code class="language-python">stream = gen_event()
+for i in range(1000):
+    player, action = next(stream)
+    print(f"Event {i}: Player {player} did action {action}")
+
+events = [next(stream) for _ in range(10)]
+print(f"Built list of 10 events: {events}")
+
+for event in consume_event(events):
+    print(f"Got event from list: {event}")
+    print(f"Remains in list: {events}")</code></pre>
+<ul>
+<li><code>yield</code> crée un générateur : le corps de <code>gen_event()</code> ne s'exécute qu'à chaque appel à <code>next()</code>, et la boucle infinie ne bloque pas le programme.</li>
+<li><code>consume_event(events)</code> retire un élément aléatoire de la liste à chaque itération : la liste passée en argument est modifiée et se vide au fur et à mesure.</li>
+<li>La compréhension <code>[next(stream) for _ in range(10)]</code> construit une liste de 10 événements issus du flux.</li>
+<li>Un générateur ne se parcourt qu'une fois : il faut le recréer pour recommencer.</li>
+</ul>
+
+<h3 id="ft_data_alchemist"><code>ex6 · ft_data_alchemist</code></h3>
+<p><strong>Rôle</strong> — Transformer une liste de noms et un dictionnaire de scores avec des compréhensions.<span class="fn-cost">O(n)</span></p>
+<pre><code class="language-python">import random
+
+players = [
+    "Alice", "bob", "Charlie", "dylan", "Emma",
+    "Gregory", "john", "kevin", "Liam"
+]
+capitalized_names = [name.capitalize() for name in players]
+capitalized_only = [name for name in players if name == name.capitalize()]
+
+scores = {name: random.randint(0, 1000) for name in capitalized_names}
+average = sum(scores.values()) / len(scores)
+
+high_scores = {n: s for n, s in scores.items() if s &gt; average}</code></pre>
+<pre><code class="language-text">=== Game Data Alchemist ===
+
+Initial list of players: ['Alice', 'bob', 'Charlie', 'dylan', 'Emma', 'Gregory', 'john', 'kevin', 'Liam']
+New list with all names capitalized: ['Alice', 'Bob', 'Charlie', 'Dylan', 'Emma', 'Gregory', 'John', 'Kevin', 'Liam']
+New list of capitalized names only: ['Alice', 'Charlie', 'Emma', 'Gregory', 'Liam']
+
+Score dict: {'Alice': 791, 'Bob': 842, ...}
+Score average is 524.78
+High scores: {'Alice': 791, 'Bob': 842, ...}</code></pre>
+<ul>
+<li>La compréhension de liste applique <code>capitalize()</code> à chaque nom sans modifier la liste d'origine.</li>
+<li><code>name == name.capitalize()</code> filtre les noms déjà correctement capitalisés.</li>
+<li>La compréhension de dictionnaire associe chaque joueur à un score aléatoire entre 0 et 1000.</li>
+<li><code>high_scores</code> ne garde que les entrées dont le score dépasse la moyenne.</li>
+</ul>
+
+<h2 id="4-structures-de-donnees">4. Structures de données</h2>
+<aside class="essentials">
+<p class="essentials-title">L'essentiel</p>
+<ul>
+<li><code>list</code> : ordonnée, modifiable, accepte les doublons.</li>
+<li><code>tuple</code> : ordonné, immuable, pratique pour retourner plusieurs valeurs.</li>
+<li><code>set</code> : non ordonné, sans doublon, opérations d'union et d'intersection.</li>
+<li><code>dict</code> : paires clé/valeur, accès rapide par clé.</li>
+</ul>
+</aside>
+<table>
+<thead><tr><th>Structure</th><th>Syntaxe</th><th>Usage dans le module</th></tr></thead>
+<tbody>
+<tr><td><code>list</code></td><td><code>["a", "b"]</code></td><td><code>sys.argv[1:]</code>, scores, événements.</td></tr>
+<tr><td><code>tuple</code></td><td><code>(1.0, 2.0, 2.0)</code></td><td>Retour de <code>get_player_pos()</code>, événements <code>(player, action)</code>.</td></tr>
+<tr><td><code>set</code></td><td><code>{"First Steps"}</code></td><td>Succès de joueurs, union/intersection/différence.</td></tr>
+<tr><td><code>dict</code></td><td><code>{"apple": 5}</code></td><td>Inventaire, dictionnaire de scores.</td></tr>
+</tbody></table>
+<pre><code class="language-python"># list : ajout et parcours
+scores = []
+scores.append(int(arg))
+for score in scores:
+    print(score)
+
+# tuple : déballage
+x, y, z = (1.0, 2.0, 2.0)
+
+# set : opérations ensemblistes
+commun = joueur_a.intersection(joueur_b)
+uniques = joueur_a.difference(joueur_b)
+
+# dict : parcours clé/valeur
+for nom, score in scores.items():
+    print(nom, score)</code></pre>
+<blockquote><p><strong>Piège</strong> — Un <code>set</code> n'a pas d'ordre garanti et ne se parcourt pas par indice ; un <code>tuple</code> ne peut pas être modifié. Choisir la structure selon l'opération principale : ordre, unicité ou association clé/valeur.</p></blockquote>
+
+<h2 id="5-generateurs-et-comprehensions">5. Générateurs et compréhensions</h2>
+<aside class="essentials">
+<p class="essentials-title">L'essentiel</p>
+<ul>
+<li>Une compréhension construit une liste, un ensemble ou un dictionnaire en une expression.</li>
+<li><code>yield</code> produit les valeurs une par une : la fonction devient un générateur paresseux.</li>
+<li><code>next(generator)</code> récupère la valeur suivante ; un <code>for</code> consomme le générateur jusqu'à épuisement.</li>
+<li>Le type d'un générateur s'annote <code>typing.Generator[YieldType, SendType, ReturnType]</code>.</li>
+</ul>
+</aside>
+<pre><code class="language-python">capitalized_names = [name.capitalize() for name in players]
+capitalized_only = [name for name in players if name == name.capitalize()]
+scores = {name: random.randint(0, 1000) for name in capitalized_names}
+high_scores = {n: s for n, s in scores.items() if s &gt; average}</code></pre>
+<pre><code class="language-python">def gen_event() -&gt; typing.Generator[tuple[str, str], None, None]:
+    while True:
+        yield (random.choice(PLAYERS), random.choice(ACTIONS))</code></pre>
+<table>
+<thead><tr><th>Forme</th><th>Résultat</th></tr></thead>
+<tbody>
+<tr><td><code>[x for x in iterable]</code></td><td>Liste.</td></tr>
+<tr><td><code>[x for x in iterable if condition]</code></td><td>Liste filtrée.</td></tr>
+<tr><td><code>{k: v for k, v in items}</code></td><td>Dictionnaire.</td></tr>
+<tr><td><code>{x for x in iterable}</code></td><td>Ensemble.</td></tr>
+<tr><td><code>def g(): yield x</code></td><td>Générateur paresseux.</td></tr>
+</tbody></table>
+<blockquote><p><strong>Piège</strong> — Un générateur ne stocke pas ses valeurs en mémoire et ne se rejoue pas : après un premier parcours, il est épuisé. Pour l'utiliser deux fois, le recréer ou convertir le résultat en <code>list</code>.</p></blockquote>
+
+<h2 id="6-lancer-et-tester">6. Lancer et tester</h2>
+<p>Chaque exercice se lance depuis son dossier avec ses arguments :</p>
+<pre><code class="language-sh">cd "TroncCommun/Python Module 03"
+python3 ex0/ft_command_quest.py hello world 42
+python3 ex1/ft_score_analytics.py 10 20 30
+python3 ex4/ft_inventory_system.py apple:5 banana:3</code></pre>
+<p>Les exercices 2, 3, 5 et 6 demandent une saisie ou utilisent l'aléatoire :</p>
+<pre><code class="language-sh">python3 ex2/ft_coordinate_system.py
+python3 ex3/ft_achievement_tracker.py
+python3 ex5/ft_data_stream.py
+python3 ex6/ft_data_alchemist.py</code></pre>
+<p>Le tester du module vérifie les sorties, les invariantes des ensembles, le typage, les compréhensions et les générateurs :</p>
+<pre><code class="language-sh">cd "TroncCommun/Python Module 03"
+bash test_python_03.sh
+
+# seulement certains exercices
+bash test_python_03.sh 2 ex5</code></pre>
+<pre><code class="language-sh">python3 -m py_compile ex*/*.py
+python3 -m mypy ex*/*.py
+python3 -m flake8 ex*/*.py</code></pre>
+<ul>
+<li>Le script exige Python 3.10 ou plus récent et doit être lancé depuis le dossier qui contient <code>ex0/</code>, <code>ex1/</code>, etc.</li>
+<li>Les tests aléatoires vérifient des propriétés (taille des ensembles, union, intersection) plutôt qu'une sortie exacte.</li>
+<li><code>mypy</code> et <code>flake8</code> sont optionnels ; le script les ignore s'ils ne sont pas installés.</li>
+</ul>
+
+<h2 id="7-pieges-et-limites">7. Pièges et limites</h2>
+<table>
+<thead><tr><th>Piège</th><th>Conséquence</th><th>Solution</th></tr></thead>
+<tbody>
+<tr><td>Oublier <code>int()</code> sur <code>sys.argv</code></td><td>Concaténation de chaînes ou comparaison lexicale</td><td>Convertir et capturer <code>ValueError</code>.</td></tr>
+<tr><td>Compter <code>sys.argv[0]</code> comme un argument</td><td>Total décalé de 1</td><td>Utiliser <code>sys.argv[1:]</code>.</td></tr>
+<tr><td>Modifier un <code>tuple</code></td><td><code>TypeError</code></td><td>Construire un nouveau tuple.</td></tr>
+<tr><td>Parcourir un <code>set</code> en supposant un ordre</td><td>Sortie imprévisible</td><td>Trier ou comparer les ensembles.</td></tr>
+<tr><td>Réutiliser un générateur épuisé</td><td>Plus aucune valeur produite</td><td>Recréer le générateur ou le convertir en liste.</td></tr>
+<tr><td>Modifier une liste pendant un parcours simple</td><td>Éléments sautés</td><td>Utiliser <code>pop()</code> dans le générateur prévu ou parcourir une copie.</td></tr>
+<tr><td>Diviser par zéro sur un inventaire vide</td><td><code>ZeroDivisionError</code></td><td>Tester <code>if total &gt; 0:</code> avant les pourcentages.</td></tr>
+</tbody></table>
+<blockquote><p><strong>Piège</strong> — Dans les exercices aléatoires, ne pas comparer la sortie à un exemple figé : <code>random.sample</code> et <code>random.randint</code> produisent des valeurs différentes à chaque exécution.</p></blockquote>
+</article>
+<div class="page-next"><span>Projet suivant</span><a href="python_module_04.html">Module 04 · Data Archivist <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></a></div>
+<footer class="site-footer"><p>Tronc commun — documentation des projets, compilée depuis le code source.</p><p><noscript><a href="index.html">Accueil</a> · <a href="notions.html">Notions C</a> · <a href="fonctions.html">Fonctions</a> · <a href="ft_printf.html">ft_printf</a> · <a href="get_next_line.html">get_next_line</a> · <a href="push_swap.html">push_swap</a> · <a href="python.html">Python</a> · <a href="python_module_00.html">Module 00</a> · <a href="python_module_01.html">Module 01</a> · <a href="python_module_02.html">Module 02</a> · <a href="python_module_03.html">Module 03</a> · <a href="python_module_04.html">Module 04</a> · <a href="python_module_05_bis.html">Module 05 bis</a> · <a href="quiz.html">Quiz</a></noscript><span data-auto-footer-links><!-- Rempli par assets/app.js --></span></p></footer>
+</main>
+</div>
+</div>
+<a class="back-to-top" href="#contenu" data-back-to-top hidden aria-label="Retour en haut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"></path><path d="m5 12 7-7 7 7"></path></svg></a>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

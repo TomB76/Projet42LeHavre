@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Python Module 01 — Garden Classes : classe Plant, encapsulation, héritage Flower Tree Vegetable Seed, méthodes de classe, statistiques et tests mypy/flake8.">
+<meta name="theme-color" content="#2563eb">
+<title>Python Module 01 · Garden Classes — Tronc commun 42</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3E42%3C/text%3E%3C/svg%3E">
+<script>(function(){try{var t=localStorage.getItem("libft-theme");if(!t){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="python01">
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+<a class="brand" href="index.html"><span class="brand-mark">42</span><span class="brand-text"><strong>tronc commun</strong><small>cours &amp; référence</small></span></a>
+<button class="icon-btn sidebar-close" id="sidebar-close" type="button" aria-label="Fermer le menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+<nav class="nav-primary" aria-label="Navigation principale" data-auto-nav>
+<noscript>
+<a class="nav-link" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V21h14V9.5"></path><path d="M9 21v-6h6v6"></path></svg>Accueil</a>
+<p class="nav-label">Libft</p>
+<a class="nav-link" href="notions.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>Notions de C</a>
+<a class="nav-link" href="fonctions.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Les 43 fonctions</a>
+<p class="nav-label">ft_printf</p>
+<a class="nav-link" href="ft_printf.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>Le projet ft_printf</a>
+<p class="nav-label">get_next_line</p>
+<a class="nav-link" href="get_next_line.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>Le projet get_next_line</a>
+<p class="nav-label">push_swap</p>
+<a class="nav-link" href="push_swap.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16V4"></path><path d="M7 4 3 8"></path><path d="M7 4l4 4"></path><path d="M17 8v12"></path><path d="M17 20l4-4"></path><path d="M17 20l-4-4"></path></svg>Le projet push_swap</a>
+<p class="nav-label">Python</p>
+<a class="nav-link" href="python.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V7a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4h-4a4 4 0 0 0-4 4v2a4 4 0 0 0 4 4h4"></path><circle cx="9" cy="6" r=".8"></circle><circle cx="15" cy="18" r=".8"></circle></svg>Notions de Python</a>
+<a class="nav-link" href="python_module_00.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V11"></path><path d="M12 11C12 7 9 4 5 4c0 4 3 7 7 7z"></path><path d="M12 11c0-4 3-7 7-7 0 4-3 7-7 7z"></path></svg>Module 00 · Growing Code</a>
+<a class="nav-link active" href="python_module_01.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V8"></path><path d="M12 8 6 15h12z"></path><path d="M12 3 4 12h16z"></path></svg>Module 01 · Garden Classes</a>
+<a class="nav-link" href="python_module_02.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.2 7.5 8 9 4.8-1.5 8-4.5 8-9V6z"></path><path d="m9 12 2 2 4-4"></path></svg>Module 02 · Garden Guardian</a>
+<a class="nav-link" href="python_module_03.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5"></polygon></svg>Module 03 · Data Quest</a>
+<a class="nav-link" href="python_module_04.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"></rect><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9"></path><path d="M10 13h4"></path></svg>Module 04 · Data Archivist</a>
+<a class="nav-link" href="python_module_05_bis.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"></path><path d="M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"></path><path d="M7.5 15h9"></path></svg>Module 05 bis · The Codex</a>
+<p class="nav-label">Quiz</p>
+<a class="nav-link" href="quiz.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path></svg>Quiz</a>
+</noscript>
+<!-- Rempli par assets/app.js (SITE_PAGES). Ajouter une page = 1 ligne dans le JS. -->
+</nav>
+<div class="side-nav">
+<p class="side-label">Module 01</p>
+<div class="side-nav-scroll">
+<ul class="side-list side-functions">
+<li class="side-group"><span class="side-group-title">Chapitres</span><ul>
+<li><a href="#1-le-projet">1. Le projet</a></li>
+<li><a href="#2-la-progression">2. La progression</a></li>
+<li><a href="#3-la-classe-plant">3. La classe Plant</a></li>
+<li><a href="#4-encapsulation-et-validation">4. Encapsulation</a></li>
+<li><a href="#5-heritage-et-polymorphisme">5. Héritage</a></li>
+<li><a href="#6-statistiques-et-methodes">6. Statistiques et méthodes</a></li>
+<li><a href="#7-lancer-et-tester">7. Lancer et tester</a></li>
+<li><a href="#8-pieges-et-limites">8. Pièges et limites</a></li>
+</ul></li>
+<li class="side-group"><span class="side-group-title">Classes et méthodes</span><ul>
+<li><a href="#plant"><code>Plant</code></a></li>
+<li><a href="#flower"><code>Flower</code></a></li>
+<li><a href="#tree"><code>Tree</code></a></li>
+<li><a href="#vegetable"><code>Vegetable</code></a></li>
+<li><a href="#seed"><code>Seed</code></a></li>
+<li><a href="#statistics"><code>_Statistics</code></a></li>
+<li><a href="#is_older_than_a_year"><code>is_older_than_a_year</code></a></li>
+<li><a href="#anonymous"><code>anonymous</code></a></li>
+<li><a href="#show_stats"><code>show_stats</code></a></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<div class="sidebar-footer"><span class="badge-42">42</span><span>Le Havre · Tronc commun</span></div></aside>
+<div class="sidebar-backdrop"></div>
+<div class="main">
+<header class="topbar"><div class="topbar-inner"><button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Ouvrir le menu" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"></path><path d="M4 12h16"></path><path d="M4 18h16"></path></svg></button><nav class="crumbs" aria-label="Fil d'Ariane"><a class="crumb-home" href="index.html" aria-label="Accueil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V21h14V9.5"></path><path d="M9 21v-6h6v6"></path></svg></a><span class="crumb-sep">/</span><span class="crumb-current">Python Module 01</span></nav><div class="topbar-actions"><button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Changer de thème" title="Changer de thème"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="M4.9 4.9l1.4 1.4"></path><path d="M17.7 17.7l1.4 1.4"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="M4.9 19.1l1.4-1.4"></path><path d="M17.7 6.3l1.4-1.4"></path></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"></path></svg></button></div></div><div class="progress" aria-hidden="true"><span id="progress-bar"></span></div></header>
+<main class="content" id="contenu">
+<section class="page-hero">
+<p class="eyebrow">Python · Module 01 · Projet</p>
+<h1>Garden Classes</h1>
+<p class="lead">Passer des variables aux objets : classe <code>Plant</code>, encapsulation, héritage, polymorphisme et statistiques d'utilisation.</p>
+<div class="meta-row"><span class="chip">7 exercices</span><span class="chip">POO</span><span class="chip">Héritage</span><span class="chip">mypy · flake8</span></div>
+</section>
+<article class="doc-body">
+<aside class="essentials">
+<p class="essentials-title">En 30 secondes</p>
+<ul>
+<li>Le module 01 reprend le jardin du module 00 et le transforme en hiérarchie de classes.</li>
+<li><code>Plant</code> porte le code commun ; <code>Flower</code>, <code>Tree</code>, <code>Vegetable</code> et <code>Seed</code> le spécialisent.</li>
+<li>La validation vit dans les setters, pas dans l'affichage.</li>
+<li>Le tester <code>test_python_01.sh</code> vérifie constructeurs, méthodes, héritage et annotations.</li>
+</ul>
+</aside>
+<p>Le projet <strong>Garden Classes</strong> — aussi appelé <em>Code Cultivation</em> dans le sujet — est le deuxième module Python. Chaque exercice enrichit le précédent : d'abord des variables, puis une classe, puis des méthodes, des objets en liste, de l'encapsulation, de l'héritage et enfin des statistiques.</p>
+
+<h2 id="1-le-projet">1. Le projet</h2>
+<pre><code class="language-text">Python Module 01/
+├── ex0/ft_garden_intro.py
+├── ex1/ft_garden_data.py
+├── ex2/ft_plant_growth.py
+├── ex3/ft_plant_factory.py
+├── ex4/ft_garden_security.py
+├── ex5/ft_plant_types.py
+├── ex6/ft_garden_analytics.py
+└── test_python_01.sh</code></pre>
+<table>
+<thead><tr><th>Exercice</th><th>Notion</th><th>Livrable</th></tr></thead>
+<tbody>
+<tr><td><code>ex0</code></td><td>Variables et f-strings</td><td>Affichage d'une plante, sans classe.</td></tr>
+<tr><td><code>ex1</code></td><td>Classe et constructeur</td><td><code>Plant(name, height, age)</code> + <code>show()</code>.</td></tr>
+<tr><td><code>ex2</code></td><td>Méthodes et valeur par défaut</td><td><code>grow()</code>, <code>age()</code>, croissance sur 7 jours.</td></tr>
+<tr><td><code>ex3</code></td><td>Objets en liste</td><td>Fabrique de cinq plantes.</td></tr>
+<tr><td><code>ex4</code></td><td>Encapsulation et validation</td><td>Setters/getters, refus des valeurs négatives.</td></tr>
+<tr><td><code>ex5</code></td><td>Héritage et polymorphisme</td><td><code>Flower</code>, <code>Tree</code>, <code>Vegetable</code>.</td></tr>
+<tr><td><code>ex6</code></td><td>Méthodes de classe et statistiques</td><td>Compteurs imbriqués, <code>Seed</code>, <code>anonymous</code>.</td></tr>
+</tbody></table>
+<blockquote><p><strong>À retenir</strong> — Chaque fichier garde le header 42 et se termine par <code>if __name__ == "__main__": main()</code> : il peut donc être exécuté directement, contrairement aux exercices du module 00.</p></blockquote>
+
+<h2 id="2-la-progression">2. La progression</h2>
+<table>
+<thead><tr><th>Étape</th><th>Ce qui change</th><th>Idée clé</th></tr></thead>
+<tbody>
+<tr><td>Variables</td><td><code>name</code>, <code>height</code>, <code>age</code> séparés</td><td>Les données sont indépendantes.</td></tr>
+<tr><td>Objet</td><td><code>Plant("Rose", 25, 30)</code></td><td>Les données et les méthodes voyagent ensemble.</td></tr>
+<tr><td>Encapsulation</td><td><code>_height</code>, <code>set_height</code>, <code>get_height</code></td><td>Les valeurs invalides sont refusées à l'entrée.</td></tr>
+<tr><td>Héritage</td><td><code>class Flower(Plant)</code></td><td>Le code commun reste dans <code>Plant</code>.</td></tr>
+<tr><td>Statistiques</td><td><code>_Statistics</code>, <code>_TreeStatistics</code></td><td>Un objet peut posséder ses propres compteurs.</td></tr>
+</tbody></table>
+<p>Le point de bascule est l'exercice 1 : à partir de là, tout le reste réutilise ou étend la classe <code>Plant</code>. Si un exercice suivant duplique du code, c'est généralement que la classe de base n'a pas été utilisée.</p>
+
+<h2 id="3-la-classe-plant">3. La classe <code>Plant</code></h2>
+<pre><code class="language-python">class Plant:
+    def __init__(
+        self, name: str, height: float, age: int, growth_rate: float = 0.8
+    ) -&gt; None:
+        self.name = name
+        self.height = height
+        self.age_days = age
+        self.growth_rate = growth_rate
+
+    def show(self) -&gt; None:
+        height = round(self.height, 1)
+        print(f"{self.name}: {height}cm, {self.age_days} days old")
+
+    def grow(self) -&gt; None:
+        self.height += self.growth_rate
+
+    def age(self) -&gt; None:
+        self.age_days += 1</code></pre>
+<pre><code class="language-python">plant = Plant("Rose", 25.0, 30)
+plant.show()
+for day in range(1, 8):
+    plant.grow()
+    plant.age()
+    print(f"=== Day {day} ===")
+    plant.show()</code></pre>
+<pre><code class="language-text">Rose: 25.0cm, 30 days old
+=== Day 1 ===
+Rose: 25.8cm, 31 days old
+...
+=== Day 7 ===
+Rose: 30.6cm, 37 days old
+Growth this week: 5.6cm</code></pre>
+<table>
+<thead><tr><th>Élément</th><th>Rôle</th></tr></thead>
+<tbody>
+<tr><td><code>name</code></td><td>Nom de la plante, chaîne.</td></tr>
+<tr><td><code>height</code></td><td>Hauteur en centimètres, flottant.</td></tr>
+<tr><td><code>age_days</code></td><td>Âge en jours, pour éviter la collision avec la méthode <code>age()</code>.</td></tr>
+<tr><td><code>growth_rate</code></td><td>Croissance quotidienne, <code>0.8</code> par défaut.</td></tr>
+<tr><td><code>show()</code></td><td>Affiche l'état arrondi à une décimale.</td></tr>
+<tr><td><code>grow()</code> / <code>age()</code></td><td>Font évoluer l'objet d'un jour.</td></tr>
+</tbody></table>
+<blockquote><p><strong>Piège</strong> — L'attribut s'appelle <code>age_days</code> et la méthode <code>age</code>. Si l'attribut s'appelait aussi <code>age</code>, la méthode serait masquée sur l'instance et <code>plant.age()</code> échouerait.</p></blockquote>
+
+<h2 id="4-encapsulation-et-validation">4. Encapsulation et validation</h2>
+<p>L'exercice 4 introduit les attributs internes <code>_name</code>, <code>_height</code>, <code>_age</code> et <code>_growth_rate</code>, puis les setters et getters. Le constructeur initialise les valeurs à zéro avant de passer par les setters : aucune valeur négative ne peut entrer.</p>
+<pre><code class="language-python">class Plant:
+    def __init__(
+        self, name: str, height: float, age: int, growth_rate: float = 0.8
+    ) -&gt; None:
+        self._name = name
+        self._height = 0.0
+        self._age = 0
+        self._growth_rate = growth_rate
+        self.set_height(height)
+        self.set_age(age)
+
+    def set_height(self, height: float) -&gt; bool:
+        if height &lt; 0:
+            print(f"{self._name}: Error, height can't be negative")
+            return False
+        self._height = height
+        return True
+
+    def set_age(self, age: int) -&gt; bool:
+        if age &lt; 0:
+            print(f"{self._name}: Error, age can't be negative")
+            return False
+        self._age = age
+        return True
+
+    def get_height(self) -&gt; float:
+        return self._height</code></pre>
+<pre><code class="language-text">=== Garden Security System ===
+Plant created: Rose: 15.0cm, 10 days old
+
+Height updated: 25cm
+Age updated: 30 days
+
+Rose: Error, height can't be negative
+Height update rejected
+Rose: Error, age can't be negative
+Age update rejected
+
+Current state: Rose: 25.0cm, 30 days old</code></pre>
+<ul>
+<li>Le setter renvoie <code>bool</code> : l'appelant peut décider quoi afficher.</li>
+<li>Une valeur refusée ne modifie pas l'objet : l'ancienne valeur est conservée.</li>
+<li><code>_height</code> est une convention : Python ne bloque pas l'accès direct.</li>
+</ul>
+<blockquote><p><strong>Piège</strong> — Appeler <code>plant.set_height(-5)</code> sans regarder le retour ne provoque aucune exception : la valeur est simplement ignorée. Il faut tester le booléen si la suite en dépend.</p></blockquote>
+
+<h2 id="5-heritage-et-polymorphisme">5. Héritage et polymorphisme</h2>
+<p>L'exercice 5 spécialise <code>Plant</code> en trois classes. Chacune appelle <code>super().__init__(...)</code> pour réutiliser le constructeur du parent, puis ajoute ses attributs et redéfinit <code>show()</code> pour l'affichage spécifique.</p>
+
+<h3 id="plant"><code>Plant</code></h3>
+<p>Classe de base : nom, hauteur, âge et croissance. Toutes les autres classes en héritent directement ou indirectement.<span class="fn-cost">O(1)</span></p>
+
+<h3 id="flower"><code>Flower</code></h3>
+<pre><code class="language-python">class Flower(Plant):
+    def __init__(
+        self,
+        name: str,
+        height: float,
+        age: int,
+        color: str,
+        growth_rate: float = 0.8,
+    ) -&gt; None:
+        super().__init__(name, height, age, growth_rate)
+        self._color = color
+        self._bloomed = False
+
+    def bloom(self) -&gt; None:
+        self._bloomed = True
+
+    def show(self) -&gt; None:
+        super().show()
+        print(f" Color: {self._color}")
+        if self._bloomed:
+            print(f" {self._name} is blooming beautifully!")
+        else:
+            print(f" {self._name} has not bloomed yet")</code></pre>
+<ul>
+<li><code>_bloomed</code> commence à <code>False</code> ; <code>bloom()</code> le passe à <code>True</code>.</li>
+<li><code>show()</code> appelle d'abord la version du parent, puis ajoute les lignes propres à la fleur.</li>
+<li><code>_name</code> est accessible dans la sous-classe car il appartient à l'instance.</li>
+</ul>
+
+<h3 id="tree"><code>Tree</code></h3>
+<pre><code class="language-python">class Tree(Plant):
+    def __init__(
+        self,
+        name: str,
+        height: float,
+        age: int,
+        trunk_diameter: float,
+        growth_rate: float = 0.8,
+    ) -&gt; None:
+        super().__init__(name, height, age, growth_rate)
+        self._trunk_diameter = trunk_diameter
+
+    def produce_shade(self) -&gt; None:
+        print(
+            f"Tree {self._name} now produces a shade of "
+            f"{self._height:.1f}cm long and "
+            f"{self._trunk_diameter:.1f}cm wide."
+        )
+
+    def show(self) -&gt; None:
+        super().show()
+        print(f" Trunk diameter: {self._trunk_diameter:.1f}cm")</code></pre>
+<ul>
+<li><code>produce_shade()</code> n'existe que sur l'arbre : ce n'est pas une méthode de <code>Plant</code>.</li>
+<li>Le diamètre du tronc est un attribut supplémentaire, initialisé après le parent.</li>
+</ul>
+
+<h3 id="vegetable"><code>Vegetable</code></h3>
+<pre><code class="language-python">class Vegetable(Plant):
+    def __init__(
+        self,
+        name: str,
+        height: float,
+        age: int,
+        harvest_season: str,
+        nutritional_value: int = 0,
+        growth_rate: float = 2.1,
+    ) -&gt; None:
+        super().__init__(name, height, age, growth_rate)
+        self._harvest_season = harvest_season
+        self._nutritional_value = nutritional_value
+
+    def age(self) -&gt; None:
+        super().age()
+        self._nutritional_value += 1
+
+    def show(self) -&gt; None:
+        super().show()
+        print(f" Harvest season: {self._harvest_season}")
+        print(f" Nutritional value: {self._nutritional_value}")</code></pre>
+<ul>
+<li><code>age()</code> est redéfini pour vieillir la plante <em>et</em> augmenter la valeur nutritive.</li>
+<li>Deux appels à <code>age()</code> sur 20 jours donnent une valeur nutritive de 20.</li>
+<li>La croissance par défaut d'un légume est <code>2.1</code> cm, plus rapide qu'une fleur.</li>
+</ul>
+
+<h3 id="seed"><code>Seed</code></h3>
+<pre><code class="language-python">class Seed(Flower):
+    def __init__(
+        self,
+        name: str,
+        height: float,
+        age: int,
+        color: str,
+        seeds: int,
+        growth_rate: float = 0.8,
+    ) -&gt; None:
+        super().__init__(name, height, age, color, growth_rate)
+        self._seeds = seeds
+
+    def show(self) -&gt; None:
+        super().show()
+        if self._bloomed:
+            print(f" Seeds: {self._seeds}")
+        else:
+            print(" Seeds: 0")</code></pre>
+<ul>
+<li><code>Seed</code> hérite de <code>Flower</code>, qui hérite de <code>Plant</code> : les graines n'apparaissent qu'après floraison.</li>
+<li>La sortie montre <code>Seeds: 0</code> avant <code>bloom()</code>, puis <code>Seeds: 42</code>.</li>
+</ul>
+
+<h2 id="6-statistiques-et-methodes">6. Statistiques et méthodes de classe</h2>
+<p>L'exercice 6 ajoute un objet de statistiques à chaque plante. La classe <code>_Statistics</code> est imbriquée dans <code>Plant</code>, et <code>Tree._TreeStatistics</code> l'étend pour compter les ombres.</p>
+
+<h3 id="statistics"><code>_Statistics</code></h3>
+<pre><code class="language-python">class Plant:
+    class _Statistics:
+        def __init__(self) -&gt; None:
+            self._grow_count = 0
+            self._age_count = 0
+            self._show_count = 0
+
+        def count_grow(self) -&gt; None:
+            self._grow_count += 1
+
+        def count_age(self) -&gt; None:
+            self._age_count += 1
+
+        def count_show(self) -&gt; None:
+            self._show_count += 1
+
+        def display(self) -&gt; None:
+            print(
+                f"Stats: {self._grow_count} grow, "
+                f"{self._age_count} age, {self._show_count} show"
+            )
+
+    def __init__(
+        self, name: str, height: float, age: int, growth_rate: float = 0.8
+    ) -&gt; None:
+        self._name = name
+        self._height = 0.0
+        self._age = 0
+        self._growth_rate = growth_rate
+        self._stats = self._Statistics()
+        self.set_height(height)
+        self.set_age(age)</code></pre>
+<ul>
+<li>Chaque appel à <code>grow()</code>, <code>age()</code> ou <code>show()</code> incrémente le compteur correspondant.</li>
+<li><code>self._stats = self._Statistics()</code> crée un compteur distinct par instance.</li>
+<li><code>Tree._TreeStatistics(Plant._Statistics)</code> ajoute <code>_shade_count</code> et étend <code>display()</code>.</li>
+</ul>
+
+<h3 id="is_older_than_a_year"><code>is_older_than_a_year</code></h3>
+<pre><code class="language-python">@staticmethod
+def is_older_than_a_year(days: int) -&gt; bool:
+    return days &gt; 365</code></pre>
+<ul>
+<li><code>@staticmethod</code> : aucune instance ni classe n'est nécessaire.</li>
+<li>Appel direct <code>Plant.is_older_than_a_year(400)</code>, sans créer d'objet.</li>
+</ul>
+
+<h3 id="anonymous"><code>anonymous</code></h3>
+<pre><code class="language-python">@classmethod
+def anonymous(cls) -&gt; "Plant":
+    return cls("Unknown plant", 0.0, 0)</code></pre>
+<ul>
+<li><code>@classmethod</code> reçoit <code>cls</code>, la classe qui appelle la méthode.</li>
+<li>Sur <code>Seed.anonymous()</code>, <code>cls</code> vaudrait <code>Seed</code>, mais son constructeur attend d'autres paramètres : la méthode n'est réutilisable que par les classes qui partagent la signature de <code>Plant</code>.</li>
+<li>Le type de retour <code>"Plant"</code> est entre guillemets pour référencer une classe en cours de définition.</li>
+</ul>
+
+<h3 id="show_stats"><code>show_stats</code></h3>
+<pre><code class="language-python">def show_stats(plant: Plant) -&gt; None:
+    print(f"[statistics for {plant.get_name()}]")
+    plant.get_statistics().display()</code></pre>
+<pre><code class="language-text">[statistics for Rose]
+Stats: 0 grow, 0 age, 1 show
+...
+[statistics for Oak]
+Stats: 0 grow, 0 age, 1 show
+ 0 shade</code></pre>
+<blockquote><p><strong>Piège</strong> — Les compteurs ne sont pas des attributs de classe : si <code>_stats</code> était créé au niveau de la classe, toutes les plantes partageraient les mêmes compteurs.</p></blockquote>
+
+<h2 id="7-lancer-et-tester">7. Lancer et tester</h2>
+<p>Chaque exercice est exécutable directement :</p>
+<pre><code class="language-sh">cd "TroncCommun/Python Module 01/ex6"
+python3 ft_garden_analytics.py</code></pre>
+<p>Le tester du module vérifie les constructeurs, les méthodes, l'héritage, la validation et, s'ils sont installés, <code>mypy</code> et <code>flake8</code>. Il doit être lancé depuis le dossier qui contient <code>ex0/</code>, <code>ex1/</code>, etc. :</p>
+<pre><code class="language-sh">cd "TroncCommun/Python Module 01"
+bash test_python_01.sh
+
+# seulement certains exercices
+bash test_python_01.sh 2 ex6</code></pre>
+<pre><code class="language-sh">python3 -m mypy .
+python3 -m flake8 .
+python3 -m py_compile ex*/*.py</code></pre>
+<ul>
+<li>Le testeur exige Python 3.10 ou plus récent.</li>
+<li>Chaque test tourne dans un processus séparé avec un délai de 10 secondes : une boucle infinie ne bloque pas la suite.</li>
+<li><code>mypy</code> et <code>flake8</code> sont optionnels ; le script les ignore s'ils sont absents.</li>
+</ul>
+
+<h2 id="8-pieges-et-limites">8. Pièges et limites</h2>
+<table>
+<thead><tr><th>Piège</th><th>Conséquence</th><th>Solution</th></tr></thead>
+<tbody>
+<tr><td>Oublier <code>super().__init__(...)</code></td><td>Attributs du parent absents</td><td>Appeler le parent en premier.</td></tr>
+<tr><td>Attribut de classe modifiable</td><td>Valeur partagée entre instances</td><td>Créer l'attribut dans <code>__init__</code>.</td></tr>
+<tr><td><code>_height</code> considéré comme privé</td><td>Accès direct possible</td><td>Utiliser les setters et assumer la convention.</td></tr>
+<tr><td>Nom d'attribut identique à une méthode</td><td>Méthode masquée</td><td>Renommer l'attribut (<code>age_days</code>).</td></tr>
+<tr><td>Argument par défaut mutable</td><td>Partagé entre appels</td><td>Utiliser <code>None</code> puis créer l'objet.</td></tr>
+<tr><td><code>@classmethod</code> sans <code>cls</code></td><td><code>TypeError</code> à l'appel</td><td>Premier paramètre nommé <code>cls</code>.</td></tr>
+<tr><td>Annotations absentes</td><td><code>mypy</code> ne vérifie rien</td><td>Annoter paramètres et retours.</td></tr>
+</tbody></table>
+<blockquote><p><strong>Piège</strong> — Modifier la signature d'une méthode dans une sous-classe casse le polymorphisme : un appel générique <code>plant.age()</code> doit rester valide pour toutes les classes de la hiérarchie.</p></blockquote>
+</article>
+<div class="page-next"><span>Projet suivant</span><a href="python_module_02.html">Module 02 · Garden Guardian <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></a></div>
+<footer class="site-footer"><p>Tronc commun — documentation des projets, compilée depuis le code source.</p><p><noscript><a href="index.html">Accueil</a> · <a href="notions.html">Notions C</a> · <a href="fonctions.html">Fonctions</a> · <a href="ft_printf.html">ft_printf</a> · <a href="get_next_line.html">get_next_line</a> · <a href="push_swap.html">push_swap</a> · <a href="python.html">Python</a> · <a href="python_module_00.html">Module 00</a> · <a href="python_module_01.html">Module 01</a> · <a href="python_module_02.html">Module 02</a> · <a href="python_module_03.html">Module 03</a> · <a href="python_module_04.html">Module 04</a> · <a href="python_module_05_bis.html">Module 05 bis</a> · <a href="quiz.html">Quiz</a></noscript><span data-auto-footer-links><!-- Rempli par assets/app.js --></span></p></footer>
+</main>
+</div>
+</div>
+<a class="back-to-top" href="#contenu" data-back-to-top hidden aria-label="Retour en haut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"></path><path d="m5 12 7-7 7 7"></path></svg></a>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

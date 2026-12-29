@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Python Module 05 bis — The Codex : environnements virtuels, pip et Poetry, python-dotenv, packages, __init__.py, imports absolus et relatifs, imports circulaires et alchemy, avec les exercices réels et le tester.">
+<meta name="theme-color" content="#2563eb">
+<title>Python Module 05 bis · The Codex — Tronc commun 42</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3E42%3C/text%3E%3C/svg%3E">
+<script>(function(){try{var t=localStorage.getItem("libft-theme");if(!t){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="python05bis">
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+<a class="brand" href="index.html"><span class="brand-mark">42</span><span class="brand-text"><strong>tronc commun</strong><small>cours &amp; référence</small></span></a>
+<button class="icon-btn sidebar-close" id="sidebar-close" type="button" aria-label="Fermer le menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+<nav class="nav-primary" aria-label="Navigation principale" data-auto-nav>
+<noscript>
+<a class="nav-link" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V21h14V9.5"></path><path d="M9 21v-6h6v6"></path></svg>Accueil</a>
+<p class="nav-label">Libft</p>
+<a class="nav-link" href="notions.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>Notions de C</a>
+<a class="nav-link" href="fonctions.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Les 43 fonctions</a>
+<p class="nav-label">ft_printf</p>
+<a class="nav-link" href="ft_printf.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>Le projet ft_printf</a>
+<p class="nav-label">get_next_line</p>
+<a class="nav-link" href="get_next_line.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>Le projet get_next_line</a>
+<p class="nav-label">push_swap</p>
+<a class="nav-link" href="push_swap.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16V4"></path><path d="M7 4 3 8"></path><path d="M7 4l4 4"></path><path d="M17 8v12"></path><path d="M17 20l4-4"></path><path d="M17 20l-4-4"></path></svg>Le projet push_swap</a>
+<p class="nav-label">Python</p>
+<a class="nav-link" href="python.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V7a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4h-4a4 4 0 0 0-4 4v2a4 4 0 0 0 4 4h4"></path><circle cx="9" cy="6" r=".8"></circle><circle cx="15" cy="18" r=".8"></circle></svg>Notions de Python</a>
+<a class="nav-link" href="python_module_00.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V11"></path><path d="M12 11C12 7 9 4 5 4c0 4 3 7 7 7z"></path><path d="M12 11c0-4 3-7 7-7 0 4-3 7-7 7z"></path></svg>Module 00 · Growing Code</a>
+<a class="nav-link" href="python_module_01.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V8"></path><path d="M12 8 6 15h12z"></path><path d="M12 3 4 12h16z"></path></svg>Module 01 · Garden Classes</a>
+<a class="nav-link" href="python_module_02.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.2 7.5 8 9 4.8-1.5 8-4.5 8-9V6z"></path><path d="m9 12 2 2 4-4"></path></svg>Module 02 · Garden Guardian</a>
+<a class="nav-link" href="python_module_03.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5"></polygon></svg>Module 03 · Data Quest</a>
+<a class="nav-link" href="python_module_04.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"></rect><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9"></path><path d="M10 13h4"></path></svg>Module 04 · Data Archivist</a>
+<a class="nav-link active" href="python_module_05_bis.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"></path><path d="M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"></path><path d="M7.5 15h9"></path></svg>Module 05 bis · The Codex</a>
+<p class="nav-label">Quiz</p>
+<a class="nav-link" href="quiz.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path></svg>Quiz</a>
+</noscript>
+<!-- Rempli par assets/app.js (SITE_PAGES). Ajouter une page = 1 ligne dans le JS. -->
+</nav>
+<div class="side-nav">
+<p class="side-label">Module 05 bis</p>
+<div class="side-nav-scroll">
+<ul class="side-list side-functions">
+<li class="side-group"><span class="side-group-title">Chapitres</span><ul>
+<li><a href="#1-le-projet">1. Le projet</a></li>
+<li><a href="#2-environnements-virtuels-et-dependances">2. Environnements et dépendances</a></li>
+<li><a href="#3-configuration-et-secrets-avec-env">3. Configuration et <code>.env</code></a></li>
+<li><a href="#4-packages-et-imports">4. Packages et imports</a></li>
+<li><a href="#5-imports-absolus-et-relatifs">5. Imports absolus et relatifs</a></li>
+<li><a href="#6-eviter-l-explosion-imports-circulaires">6. Imports circulaires</a></li>
+<li><a href="#7-lancer-et-tester">7. Lancer et tester</a></li>
+<li><a href="#8-pieges-et-limites">8. Pièges et limites</a></li>
+</ul></li>
+<li class="side-group"><span class="side-group-title">Exercices</span><ul>
+<li><a href="#construct"><code>construct</code></a></li>
+<li><a href="#loading"><code>loading</code></a></li>
+<li><a href="#oracle"><code>oracle</code></a></li>
+<li><a href="#ft_alembic_0"><code>ft_alembic_0</code></a></li>
+<li><a href="#ft_alembic_1"><code>ft_alembic_1</code></a></li>
+<li><a href="#ft_distillation_0"><code>ft_distillation_0</code></a></li>
+<li><a href="#ft_transmutation_0"><code>ft_transmutation_0</code></a></li>
+<li><a href="#ft_kaboom_0"><code>ft_kaboom_0</code></a></li>
+<li><a href="#ft_kaboom_1"><code>ft_kaboom_1</code></a></li>
+</ul></li>
+<li class="side-group"><span class="side-group-title">Fonctions clés</span><ul>
+<li><a href="#lead_to_gold"><code>lead_to_gold</code></a></li>
+<li><a href="#light_spell_record"><code>light_spell_record</code></a></li>
+<li><a href="#dark_spell_record"><code>dark_spell_record</code></a></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<div class="sidebar-footer"><span class="badge-42">42</span><span>Le Havre · Tronc commun</span></div></aside>
+<div class="sidebar-backdrop"></div>
+<div class="main">
+<header class="topbar"><div class="topbar-inner"><button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Ouvrir le menu" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"></path><path d="M4 12h16"></path><path d="M4 18h16"></path></svg></button><nav class="crumbs" aria-label="Fil d'Ariane"><a class="crumb-home" href="index.html" aria-label="Accueil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V21h14V9.5"></path><path d="M9 21v-6h6v6"></path></svg></a><span class="crumb-sep">/</span><span class="crumb-current">Python Module 05 bis</span></nav><div class="topbar-actions"><button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Changer de thème" title="Changer de thème"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="M4.9 4.9l1.4 1.4"></path><path d="M17.7 17.7l1.4 1.4"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="M4.9 19.1l1.4-1.4"></path><path d="M17.7 6.3l1.4-1.4"></path></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"></path></svg></button></div></div><div class="progress" aria-hidden="true"><span id="progress-bar"></span></div></header>
+<main class="content" id="contenu">
+<section class="page-hero">
+<p class="eyebrow">Python · Module 05 bis · Projet</p>
+<h1>The Codex</h1>
+<p class="lead">Environnements virtuels, dépendances, configuration par <code>.env</code> et mécanique des packages : imports absolus, relatifs et cycles, autour du laboratoire d'alchimie.</p>
+<div class="meta-row"><span class="chip">5 exercices</span><span class="chip">Python 3.10+</span><span class="chip">venv</span><span class="chip">pip · Poetry</span><span class="chip">Packages &amp; imports</span></div>
+</section>
+<article class="doc-body">
+<aside class="essentials">
+<p class="essentials-title">En 30 secondes</p>
+<ul>
+<li><code>ex0</code> : <code>construct.py</code> détecte le venv avec <code>sys.prefix != sys.base_prefix</code> ; <code>loading.py</code> vérifie <code>pandas</code> et <code>numpy</code> via <code>importlib</code> ; <code>requirements.txt</code> et <code>pyproject.toml</code> déclarent les mêmes contraintes.</li>
+<li><code>ex1</code> : <code>oracle.py</code> charge <code>ex1/.env</code> avec <code>load_dotenv(..., override=False)</code> ; l'environnement gagne sur le fichier <code>.env</code>.</li>
+<li><code>ex2</code> : un package est un dossier avec <code>__init__.py</code> ; <code>alchemy/__init__.py</code> n'expose que <code>create_air</code>, donc <code>alchemy.create_earth()</code> lève <code>AttributeError</code>.</li>
+<li><code>ex3</code> : <code>alchemy/potions.py</code> et <code>alchemy/transmutation/recipes.py</code> mélangent imports absolus (<code>from elements import ...</code>) et relatifs (<code>from ..elements import ...</code>).</li>
+<li><code>ex4</code> : le couple clair du grimoire casse le cycle par un import tardif dans la fonction ; le couple sombre s'importe mutuellement au niveau module et provoque un <code>ImportError</code> — c'est voulu.</li>
+</ul>
+</aside>
+<p>Le projet <strong>The Codex</strong> est le module 5 bis du tronc commun Python. Son thème est un laboratoire d'alchimie : laboratoire scellé, oracle, alambics de distillation, transmutation du plomb en or et grimoires de sorts. Derrière ce décor, il porte sur l'environnement d'exécution et l'organisation du code en packages : venv, dépendances, secrets, imports et cycles.</p>
+
+<h2 id="1-le-projet">1. Le projet</h2>
+<pre><code class="language-text">Python Module 05 bis/
+├── elements.py
+├── alchemy/
+│   ├── __init__.py
+│   ├── elements.py
+│   ├── potions.py
+│   ├── grimoire/
+│   │   ├── __init__.py
+│   │   ├── light_spellbook.py
+│   │   ├── light_validator.py
+│   │   ├── dark_spellbook.py
+│   │   └── dark_validator.py
+│   └── transmutation/
+│       ├── __init__.py
+│       └── recipes.py
+├── ex0/construct.py
+├── ex0/loading.py
+├── ex0/requirements.txt
+├── ex0/pyproject.toml
+├── ex1/oracle.py
+├── ex1/.env.example
+├── ex1/.gitignore
+├── ex1/requirements.txt
+├── ft_alembic_0.py
+├── ft_alembic_1.py
+├── ft_distillation_0.py
+├── ft_transmutation_0.py
+├── ft_kaboom_0.py
+├── ft_kaboom_1.py
+└── test_python_05bis.sh</code></pre>
+<table>
+<thead><tr><th>Exercice</th><th>Notion</th><th>Livrables</th></tr></thead>
+<tbody>
+<tr><td><code>ex0</code></td><td>venv, dépendances, <code>importlib</code></td><td><code>construct.py</code>, <code>loading.py</code>, <code>requirements.txt</code>, <code>pyproject.toml</code>.</td></tr>
+<tr><td><code>ex1</code></td><td><code>.env</code>, secrets, <code>python-dotenv</code></td><td><code>oracle.py</code>, <code>.env.example</code>, <code>.gitignore</code>, <code>requirements.txt</code>.</td></tr>
+<tr><td><code>ex2</code></td><td>package, <code>__init__.py</code>, <code>__all__</code></td><td><code>elements.py</code>, <code>alchemy/__init__.py</code>, <code>alchemy/elements.py</code>, scripts Alembic.</td></tr>
+<tr><td><code>ex3</code></td><td>imports absolus et relatifs</td><td><code>alchemy/potions.py</code>, <code>alchemy/transmutation/recipes.py</code>, scripts Distillation/Transmutation.</td></tr>
+<tr><td><code>ex4</code></td><td>imports circulaires</td><td><code>alchemy/grimoire/</code> (clair et sombre), scripts Kaboom.</td></tr>
+</tbody></table>
+<blockquote><p><strong>À retenir</strong> — Les scripts <code>ft_*.py</code> se lancent depuis la racine du module (<code>python3 ft_alembic_0.py</code>) pour que <code>elements</code> et <code>alchemy</code> soient importables directement.</p></blockquote>
+
+<h2 id="2-environnements-virtuels-et-dependances">2. Environnements virtuels et dépendances</h2>
+<aside class="essentials">
+<p class="essentials-title">L'essentiel</p>
+<ul>
+<li><code>python3 -m venv lab_env</code> crée un environnement isolé ; <code>source lab_env/bin/activate</code> l'active (sous Windows : <code>lab_env\Scripts\activate</code>).</li>
+<li><code>sys.prefix != sys.base_prefix</code> indique que l'interpréteur tourne dans un venv.</li>
+<li><code>sys.prefix</code> est le chemin du venv actif ; <code>site.getsitepackages()</code> donne le dossier des paquets installés.</li>
+<li><code>requirements.txt</code> sert à <code>pip install -r requirements.txt</code> ; <code>pyproject.toml</code> déclare les mêmes contraintes pour Poetry.</li>
+<li><code>importlib.import_module(nom)</code> importe dynamiquement un module et permet de capturer <code>ImportError</code>.</li>
+</ul>
+</aside>
+<h3 id="construct"><code>ex0 · construct</code></h3>
+<p><strong>Rôle</strong> — Afficher si le programme tourne dans le Python global ou dans un venv, avec les commandes pour créer et activer un environnement.<span class="fn-cost">O(1)</span></p>
+<pre><code class="language-python">import os
+import site
+import sys
+
+
+def is_virtual_environment() -&gt; bool:
+    """Return True when the interpreter runs inside a virtual environment."""
+    return sys.prefix != sys.base_prefix
+
+
+def environment_name() -&gt; str:
+    """Return the name of the active virtual environment."""
+    return os.path.basename(os.path.normpath(sys.prefix))
+
+
+def active_site_packages() -&gt; str:
+    """Return the active interpreter's site-packages directory."""
+    paths: list[str] = site.getsitepackages()
+    if paths:
+        return paths[0]
+    if os.name == "nt":
+        return os.path.join(sys.prefix, "Lib", "site-packages")
+    tag: str = f"python{sys.version_info.major}.{sys.version_info.minor}"
+    return os.path.join(sys.prefix, "lib", tag, "site-packages")</code></pre>
+<pre><code class="language-text">LABORATORY STATUS: You are working in the open
+
+Current Python: /usr/bin/python3
+Virtual Environment: None detected
+
+WARNING: You are in the global environment!
+Every reagent you install here leaks into the whole system.
+
+To seal the laboratory, run:
+python3 -m venv lab_env
+source lab_env/bin/activate # On Unix
+lab_env\Scripts\activate # On Windows
+
+Then run this program again.</code></pre>
+<p>Dans un venv activé, le même script affiche <code>LABORATORY STATUS: The laboratory is sealed</code>, le nom du venv, son chemin et le dossier <code>site-packages</code> à utiliser.</p>
+<h3 id="loading"><code>ex0 · loading</code></h3>
+<p><strong>Rôle</strong> — Vérifier si les réactifs déclarés (<code>pandas</code>, <code>numpy</code>) sont installés et expliquer comment installer ceux qui manquent.<span class="fn-cost">O(n)</span></p>
+<pre><code class="language-python">import importlib
+
+REAGENTS: list[tuple[str, str]] = [
+    ("pandas", "Data manipulation"),
+    ("numpy", "Numerical computation"),
+]
+
+
+def reagent_version(name: str) -&gt; str | None:
+    """Import a reagent and return its version, or None when missing."""
+    try:
+        module = importlib.import_module(name)
+    except ImportError:
+        return None
+    return str(getattr(module, "__version__", "unknown"))</code></pre>
+<pre><code class="language-text">REAGENT STATUS: Loading reagents...
+
+Checking dependencies:
+
+[MISSING] pandas - Data manipulation unavailable
+[OK] numpy (1.21.5) - Numerical computation ready
+
+pip vs Poetry:
+  requirements.txt declares what to install; pip resolves it at install time.
+  pyproject.toml declares the same constraints, and Poetry pins the resolved
+  versions in poetry.lock so every install is identical.
+
+Some reagents are missing from this environment.
+
+Install all declared reagents with pip:
+  pip install -r ex0/requirements.txt
+
+Or install them with Poetry (from the ex0 directory):
+  poetry install
+
+Install only the missing reagents:
+  pip install pandas
+  poetry add pandas
+
+Then run this program again.</code></pre>
+<table>
+<thead><tr><th>Fichier</th><th>Contenu</th><th>Rôle</th></tr></thead>
+<tbody>
+<tr><td><code>ex0/requirements.txt</code></td><td><code>pandas&gt;=2.1.0,&lt;3.0.0</code>, <code>numpy&gt;=1.25.0,&lt;2.0.0</code></td><td>Installation avec <code>pip install -r requirements.txt</code>.</td></tr>
+<tr><td><code>ex0/pyproject.toml</code></td><td><code>[tool.poetry]</code> + <code>[tool.poetry.dependencies]</code></td><td>Équivalent Poetry ; <code>poetry.lock</code> fige les versions résolues.</td></tr>
+</tbody></table>
+<pre><code class="language-text"># ex0/pyproject.toml
+[tool.poetry]
+name = "ex0"
+version = "0.1.0"
+description = "The Sealed Laboratory: environments and dependency management"
+authors = ["Tom Billet &lt;tobillet@student.42lehavre.fr&gt;"]
+package-mode = false
+
+[tool.poetry.dependencies]
+python = "^3.10"
+pandas = "^2.1.0"
+numpy = "^1.25.0"</code></pre>
+<blockquote><p><strong>Piège</strong> — Ne pas installer les paquets dans le Python global : créer et activer un venv d'abord. <code>python3 -S</code> désactive <code>site-packages</code> : <code>loading.py</code> doit alors afficher un message clair avec les commandes <code>pip</code> et <code>poetry</code>, pas un traceback.</p></blockquote>
+
+<h2 id="3-configuration-et-secrets-avec-env">3. Configuration et secrets avec <code>.env</code></h2>
+<aside class="essentials">
+<p class="essentials-title">L'essentiel</p>
+<ul>
+<li><code>load_dotenv(dotenv_path=ENV_PATH, override=False)</code> charge les paires <code>KEY=value</code> sans écraser les variables déjà définies.</li>
+<li><code>os.environ.get("CLE", "")</code> lit une variable d'environnement ; la valeur par défaut dans le code ne doit jamais être un secret.</li>
+<li><code>.env</code> contient les valeurs locales et doit être ignoré par git ; <code>.env.example</code> documente les clés et se commit.</li>
+<li><code>oracle.py</code> calcule le chemin de <code>.env</code> à partir de <code>__file__</code> : le programme fonctionne depuis n'importe quel dossier.</li>
+</ul>
+</aside>
+<h3 id="oracle"><code>ex1 · oracle</code></h3>
+<p><strong>Rôle</strong> — Charger la configuration depuis <code>ex1/.env</code> et l'environnement, afficher l'état des services et vérifier l'absence de secrets en dur.<span class="fn-cost">O(1)</span></p>
+<pre><code class="language-python">BASE_DIR: str = os.path.dirname(os.path.abspath(__file__))
+ENV_PATH: str = os.path.join(BASE_DIR, ".env")
+GITIGNORE_PATH: str = os.path.join(BASE_DIR, ".gitignore")
+CONFIG_VARS: list[str] = [
+    "MATRIX_MODE",
+    "DATABASE_URL",
+    "API_KEY",
+    "LOG_LEVEL",
+    "ZION_ENDPOINT",
+]
+
+
+def load_configuration() -&gt; bool:
+    """Load ex1/.env without overriding variables already set."""
+    if not os.path.isfile(ENV_PATH):
+        return False
+    try:
+        from dotenv import load_dotenv
+    except ImportError:
+        print("WARNING: python-dotenv is not installed; .env not loaded.")
+        print("Install it with: pip install -r ex1/requirements.txt")
+        return False
+    load_dotenv(dotenv_path=ENV_PATH, override=False)
+    return True</code></pre>
+<pre><code class="language-text">ORACLE STATUS: Consulting the configuration...
+
+WARNING: Missing configuration: MATRIX_MODE, DATABASE_URL, API_KEY, LOG_LEVEL, ZION_ENDPOINT
+Using defaults where possible. See ex1/.env.example.
+No .env file found; copy ex1/.env.example to ex1/.env.
+
+Configuration loaded:
+Mode: development
+Database: Connected to local instance (default)
+API Access: Not configured
+Log Level: DEBUG
+Remote Network: Offline (ZION_ENDPOINT missing)
+Runtime behavior: Development diagnostics enabled; verbose output on
+
+Configuration security check:
+[OK] No hardcoded secrets detected
+[OK] .env file properly ignored by git
+[OK] Production overrides available
+
+The Oracle sees all configurations.</code></pre>
+<table>
+<thead><tr><th>Variable</th><th>Rôle</th><th>Comportement si absente</th></tr></thead>
+<tbody>
+<tr><td><code>MATRIX_MODE</code></td><td><code>development</code> ou <code>production</code>.</td><td><code>development</code> par défaut ; valeur inconnue -> avertissement.</td></tr>
+<tr><td><code>DATABASE_URL</code></td><td>Connexion base de données.</td><td>Instance locale par défaut en dev ; requise en production.</td></tr>
+<tr><td><code>API_KEY</code></td><td>Authentification API.</td><td>Non configurée ; requise en production.</td></tr>
+<tr><td><code>LOG_LEVEL</code></td><td>Niveau de journalisation.</td><td><code>DEBUG</code> en dev, <code>WARNING</code> en production.</td></tr>
+<tr><td><code>ZION_ENDPOINT</code></td><td>Endpoint du réseau distant.</td><td><code>Offline (ZION_ENDPOINT missing)</code>.</td></tr>
+</tbody></table>
+<pre><code class="language-text"># ex1/.env.example (à copier en ex1/.env)
+# Oracle configuration for development (copy to .env and adjust values)
+MATRIX_MODE=development
+DATABASE_URL=postgresql://oracle:change-me@localhost:5432/oracle_dev
+API_KEY=change-me-api-key
+LOG_LEVEL=DEBUG
+ZION_ENDPOINT=https://zion.local/api</code></pre>
+<pre><code class="language-sh">cd "TroncCommun/Python Module 05 bis"
+cp ex1/.env.example ex1/.env
+python3 ex1/oracle.py</code></pre>
+<blockquote><p><strong>Piège</strong> — <code>load_dotenv(override=True)</code> ferait gagner <code>.env</code> sur l'environnement ; l'exercice exige que les variables définies sur la ligne de commande restent prioritaires (<code>override=False</code>). Ne jamais afficher <code>API_KEY</code> en clair, l'écrire en dur dans le code ou committer <code>.env</code> ; <code>ex1/.gitignore</code> liste <code>.env</code>.</p></blockquote>
+
+<h2 id="4-packages-et-imports">4. Packages et imports</h2>
+<aside class="essentials">
+<p class="essentials-title">L'essentiel</p>
+<ul>
+<li>Un package est un dossier contenant <code>__init__.py</code> ; <code>import alchemy</code> exécute ce fichier.</li>
+<li><code>alchemy/__init__.py</code> expose seulement ce qu'il importe : <code>from .elements import create_air</code>.</li>
+<li><code>alchemy.create_earth()</code> n'existe pas à la racine du package (même si <code>alchemy/elements.py</code> la définit) : <code>AttributeError</code>.</li>
+<li><code>import elements</code> atteint le module <code>elements.py</code> situé à la racine du module.</li>
+</ul>
+</aside>
+<h3 id="ft_alembic_0"><code>ex2 · ft_alembic_0</code></h3>
+<p><strong>Rôle</strong> — Atteindre <code>elements.py</code> à la racine avec un import <code>import elements</code> et appeler <code>create_fire()</code>.<span class="fn-cost">O(1)</span></p>
+<pre><code class="language-python">import elements
+
+
+def main() -&gt; None:
+    print("=== Alembic 0 ===")
+    print("Using: 'import ...' structure to access elements.py")
+    print(f"Testing create_fire: {elements.create_fire()}")</code></pre>
+<pre><code class="language-text">=== Alembic 0 ===
+Using: 'import ...' structure to access elements.py
+Testing create_fire: Fire element created</code></pre>
+<h3 id="ft_alembic_1"><code>ex2 · ft_alembic_1</code></h3>
+<p><strong>Rôle</strong> — Importer <code>alchemy</code>, appeler <code>create_air()</code> puis démontrer que <code>create_earth()</code> n'est pas exposée à la racine du package.<span class="fn-cost">O(1)</span></p>
+<pre><code class="language-python"># elements.py (racine)
+def create_fire() -&gt; str:
+    return "Fire element created"
+
+
+def create_water() -&gt; str:
+    return "Water element created"</code></pre>
+<pre><code class="language-python"># alchemy/elements.py
+def create_earth() -&gt; str:
+    return "Earth element created"
+
+
+def create_air() -&gt; str:
+    return "Air element created"</code></pre>
+<pre><code class="language-python"># alchemy/__init__.py
+from .elements import create_air
+
+__all__ = ["create_air"]</code></pre>
+<pre><code class="language-python">import alchemy
+
+
+def main() -&gt; None:
+    print("=== Alembic 1 ===")
+    print("Accessing the alchemy module using 'import alchemy'")
+    print(f"Testing create_air: {alchemy.create_air()}")
+    print("Now show that not all functions can be reached")
+    print("This will raise an exception!")
+    print(f"Testing the hidden create_earth: {alchemy.create_earth()}")</code></pre>
+<pre><code class="language-text">=== Alembic 1 ===
+Accessing the alchemy module using 'import alchemy'
+Testing create_air: Air element created
+Now show that not all functions can be reached
+This will raise an exception!
+Traceback (most recent call last):
+  ...
+AttributeError: module 'alchemy' has no attribute 'create_earth'. Did you mean: 'create_air'?</code></pre>
+<table>
+<thead><tr><th>Syntaxe</th><th>Portée</th></tr></thead>
+<tbody>
+<tr><td><code>import elements</code></td><td>Module racine <code>elements.py</code>.</td></tr>
+<tr><td><code>import alchemy</code></td><td>Package <code>alchemy</code> : attributs définis dans <code>__init__.py</code> uniquement.</td></tr>
+<tr><td><code>from alchemy import create_air</code></td><td>Nom exposé par <code>__init__.py</code>.</td></tr>
+<tr><td><code>from alchemy.elements import create_earth</code></td><td>Module interne, accessible en le nommant explicitement.</td></tr>
+</tbody></table>
+<blockquote><p><strong>Piège</strong> — <code>__all__</code> ne masque pas un attribut : il cadre seulement <code>from alchemy import *</code>. Pour rendre <code>create_earth</code> inaccessible via <code>alchemy.create_earth()</code>, il suffit de ne pas l'importer dans <code>alchemy/__init__.py</code>.</p></blockquote>
+
+<h2 id="5-imports-absolus-et-relatifs">5. Imports absolus et relatifs</h2>
+<aside class="essentials">
+<p class="essentials-title">L'essentiel</p>
+<ul>
+<li>Import absolu : chemin complet depuis la racine du projet, par exemple <code>from alchemy.potions import strength_potion</code> ou <code>from elements import create_fire</code>.</li>
+<li>Import relatif : <code>from ..elements import create_air</code> ; un point désigne le package courant, deux le package parent.</li>
+<li><code>alchemy/potions.py</code> fabrique les potions à partir des éléments : terre + air pour le soin, feu + eau pour la force.</li>
+<li><code>alchemy/transmutation/recipes.py</code> mélange les deux styles pour composer <code>lead_to_gold()</code>.</li>
+</ul>
+</aside>
+<pre><code class="language-python"># alchemy/potions.py
+from alchemy.elements import create_air, create_earth
+from elements import create_fire, create_water
+
+
+def healing_potion() -&gt; str:
+    """Return the healing potion recipe using earth and air."""
+    return (
+        f"Healing potion brewed with '{create_earth()}' "
+        f"and '{create_air()}'"
+    )
+
+
+def strength_potion() -&gt; str:
+    """Return the strength potion recipe using fire and water."""
+    return (
+        f"Strength potion brewed with '{create_fire()}' "
+        f"and '{create_water()}'"
+    )</code></pre>
+<pre><code class="language-python"># alchemy/transmutation/recipes.py
+from alchemy.potions import strength_potion
+from elements import create_fire
+
+from ..elements import create_air
+
+
+def lead_to_gold() -&gt; str:
+    """Return the recipe that transmutes lead into gold."""
+    return (
+        "Recipe transmuting Lead to Gold: "
+        f"brew '{create_air()}' and '{strength_potion()}' "
+        f"mixed with '{create_fire()}'"
+    )</code></pre>
+<h3 id="ft_distillation_0"><code>ex3 · ft_distillation_0</code></h3>
+<p><strong>Rôle</strong> — Importer directement les potions depuis <code>alchemy.potions</code> et afficher les deux recettes.<span class="fn-cost">O(1)</span></p>
+<pre><code class="language-python">from alchemy.potions import healing_potion, strength_potion
+
+
+def main() -&gt; None:
+    print("=== Distillation 0 ===")
+    print("Direct access to alchemy/potions.py")
+    print(f"Testing strength_potion: {strength_potion()}")
+    print(f"Testing healing_potion: {healing_potion()}")</code></pre>
+<pre><code class="language-text">=== Distillation 0 ===
+Direct access to alchemy/potions.py
+Testing strength_potion: Strength potion brewed with 'Fire element created' and 'Water element created'
+Testing healing_potion: Healing potion brewed with 'Earth element created' and 'Air element created'</code></pre>
+<h3 id="ft_transmutation_0"><code>ex3 · ft_transmutation_0</code></h3>
+<p><strong>Rôle</strong> — Appeler <code>lead_to_gold()</code> en important le module <code>alchemy.transmutation.recipes</code> directement.<span class="fn-cost">O(1)</span></p>
+<pre><code class="language-python">import alchemy.transmutation.recipes
+
+
+def main() -&gt; None:
+    print("=== Transmutation 0 ===")
+    print("Using file alchemy/transmutation/recipes.py directly")
+    print(
+        "Testing lead to gold: "
+        f"{alchemy.transmutation.recipes.lead_to_gold()}"
+    )</code></pre>
+<pre><code class="language-text">=== Transmutation 0 ===
+Using file alchemy/transmutation/recipes.py directly
+Testing lead to gold: Recipe transmuting Lead to Gold: brew 'Air element created' and 'Strength potion brewed with 'Fire element created' and 'Water element created'' mixed with 'Fire element created'</code></pre>
+<h3 id="lead_to_gold"><code>lead_to_gold</code></h3>
+<p><code>lead_to_gold()</code> appelle <code>create_air()</code>, <code>strength_potion()</code> et <code>create_fire()</code> : les appels réels aux éléments sont visibles dans la sortie (et le tester les remplace par des fonctions factices pour vérifier qu'aucun texte n'est recopié).</p>
+<table>
+<thead><tr><th>Style</th><th>Exemple</th><th>Contexte d'utilisation</th></tr></thead>
+<tbody>
+<tr><td>Absolu</td><td><code>from alchemy.potions import strength_potion</code></td><td>Depuis n'importe quel module, racine du projet dans <code>sys.path</code>.</td></tr>
+<tr><td>Absolu racine</td><td><code>from elements import create_fire</code></td><td>Module <code>elements.py</code> à la racine du projet.</td></tr>
+<tr><td>Relatif</td><td><code>from ..elements import create_air</code></td><td>À l'intérieur du package <code>alchemy.transmutation</code>.</td></tr>
+</tbody></table>
+<blockquote><p><strong>Piège</strong> — Un import relatif n'est valable que dans un package et quand le module est importé, pas exécuté comme script isolé. Les scripts <code>ft_*.py</code> à la racine utilisent donc des imports absolus.</p></blockquote>
+
+<h2 id="6-eviter-l-explosion-imports-circulaires">6. Éviter l'explosion : imports circulaires</h2>
+<aside class="essentials">
+<p class="essentials-title">L'essentiel</p>
+<ul>
+<li>Un import circulaire survient quand deux modules s'importent mutuellement au niveau module.</li>
+<li>Le couple clair (<code>light_spellbook</code> / <code>light_validator</code>) importe au niveau module dans un sens et fait l'autre import dans la fonction : le cycle est évité.</li>
+<li>Le couple sombre (<code>dark_spellbook</code> / <code>dark_validator</code>) s'importe mutuellement au niveau module : l'import échoue avec <code>ImportError</code> (partially initialized module / circular import).</li>
+<li><code>ft_kaboom_0.py</code> passe par l'interface du package <code>alchemy.grimoire</code> ; <code>ft_kaboom_1.py</code> déclenche volontairement l'erreur du couple sombre.</li>
+</ul>
+</aside>
+<h3 id="light_spell_record"><code>light_spell_record</code></h3>
+<pre><code class="language-python"># alchemy/grimoire/light_spellbook.py
+from .light_validator import validate_ingredients
+
+
+def light_spell_allowed_ingredients() -&gt; list[str]:
+    """Return the ingredients allowed for light magic."""
+    return ["earth", "air", "fire", "water"]
+
+
+def light_spell_record(spell_name: str, ingredients: str) -&gt; str:
+    """Return whether the light spell is recorded or rejected."""
+    validation: str = validate_ingredients(ingredients)
+    if validation.endswith(" - VALID"):
+        return f"Spell recorded: {spell_name} ({validation})"
+    return f"Spell rejected: {spell_name} ({validation})"</code></pre>
+<pre><code class="language-python"># alchemy/grimoire/light_validator.py
+def validate_ingredients(ingredients: str) -&gt; str:
+    """Return the ingredients followed by VALID or INVALID."""
+    # Imported here on purpose: a top-level import would create a cycle.
+    from .light_spellbook import light_spell_allowed_ingredients
+
+    allowed: list[str] = light_spell_allowed_ingredients()
+    lowered: str = ingredients.lower()
+    valid: bool = any(item in lowered for item in allowed)
+    status: str = "VALID" if valid else "INVALID"
+    return f"{ingredients} - {status}"</code></pre>
+<h3 id="dark_spell_record"><code>dark_spell_record</code></h3>
+<pre><code class="language-python"># alchemy/grimoire/dark_spellbook.py (import au niveau module)
+from .dark_validator import dark_validate_ingredients
+
+
+def dark_spell_allowed_ingredients() -&gt; list[str]:
+    """Return the ingredients allowed for dark magic."""
+    return ["bats", "frogs", "arsenic", "eyeball"]
+
+
+def dark_spell_record(spell_name: str, ingredients: str) -&gt; str:
+    """Return whether the dark spell is recorded or rejected."""
+    validation: str = dark_validate_ingredients(ingredients)
+    if validation.endswith(" - VALID"):
+        return f"Spell recorded: {spell_name} ({validation})"
+    return f"Spell rejected: {spell_name} ({validation})"</code></pre>
+<pre><code class="language-python"># alchemy/grimoire/dark_validator.py (import au niveau module)
+from .dark_spellbook import dark_spell_allowed_ingredients
+
+
+def dark_validate_ingredients(ingredients: str) -&gt; str:
+    """Return the ingredients followed by VALID or INVALID."""
+    allowed: list[str] = dark_spell_allowed_ingredients()
+    lowered: str = ingredients.lower()
+    valid: bool = any(item in lowered for item in allowed)
+    status: str = "VALID" if valid else "INVALID"
+    return f"{ingredients} - {status}"</code></pre>
+<h3 id="ft_kaboom_0"><code>ex4 · ft_kaboom_0</code></h3>
+<p><strong>Rôle</strong> — Passer par le package <code>alchemy.grimoire</code> pour enregistrer un sort clair, sans provoquer de cycle.<span class="fn-cost">O(1)</span></p>
+<pre><code class="language-python">from alchemy.grimoire import light_spell_record
+
+
+def main() -&gt; None:
+    print("=== Kaboom 0 ===")
+    print("Using grimoire module directly")
+    spell: str = light_spell_record("Fantasy", "Earth, wind and fire")
+    print(f"Testing record light spell: {spell}")</code></pre>
+<pre><code class="language-text">=== Kaboom 0 ===
+Using grimoire module directly
+Testing record light spell: Spell recorded: Fantasy (Earth, wind and fire - VALID)</code></pre>
+<h3 id="ft_kaboom_1"><code>ex4 · ft_kaboom_1</code></h3>
+<p><strong>Rôle</strong> — Importer directement <code>alchemy.grimoire.dark_spellbook</code> et laisser le cycle produire l'<code>ImportError</code> attendue.<span class="fn-cost">O(1)</span></p>
+<pre><code class="language-python">def main() -&gt; None:
+    print("=== Kaboom 1 ===")
+    print("Access to alchemy/grimoire/dark_spellbook.py directly")
+    print("Test import now - THIS WILL RAISE AN UNCAUGHT EXCEPTION")
+
+    from alchemy.grimoire.dark_spellbook import dark_spell_record
+
+    print(f"Testing dark spell: {dark_spell_record('Hex', 'bats')}")</code></pre>
+<pre><code class="language-text">=== Kaboom 1 ===
+Access to alchemy/grimoire/dark_spellbook.py directly
+Test import now - THIS WILL RAISE AN UNCAUGHT EXCEPTION
+Traceback (most recent call last):
+  ...
+ImportError: cannot import name 'dark_spell_allowed_ingredients' from partially initialized module 'alchemy.grimoire.dark_spellbook' (most likely due to a circular import) (alchemy/grimoire/dark_spellbook.py)</code></pre>
+<table>
+<thead><tr><th>Couple</th><th>Stratégie d'import</th><th>Résultat</th></tr></thead>
+<tbody>
+<tr><td>Clair</td><td><code>light_spellbook</code> importe <code>light_validator</code> en haut ; <code>light_validator</code> importe <code>light_spellbook</code> dans la fonction.</td><td>Fonctionne, quel que soit l'ordre d'import.</td></tr>
+<tr><td>Sombre</td><td>Les deux modules s'importent mutuellement au niveau module.</td><td><code>ImportError</code> volontaire (circular import).</td></tr>
+</tbody></table>
+<blockquote><p><strong>Piège</strong> — Dans ce module, l'échec du couple sombre est le comportement demandé par <code>ex4</code> : il faut le laisser exploser. Pour corriger un cycle dans un vrai projet, déplacer un import dans la fonction (comme <code>light_validator.py</code>) ou restructurer pour rendre la dépendance unidirectionnelle.</p></blockquote>
+
+<h2 id="7-lancer-et-tester">7. Lancer et tester</h2>
+<p>Les scripts <code>ft_*.py</code> se lancent depuis la racine du module :</p>
+<pre><code class="language-sh">cd "TroncCommun/Python Module 05 bis"
+python3 ft_alembic_0.py
+python3 ft_alembic_1.py
+python3 ft_distillation_0.py
+python3 ft_transmutation_0.py
+python3 ft_kaboom_0.py
+python3 ft_kaboom_1.py</code></pre>
+<p><code>ft_alembic_1.py</code> et <code>ft_kaboom_1.py</code> se terminent par une exception volontaire (<code>AttributeError</code> pour l'attribut caché, <code>ImportError</code> pour le cycle du grimoire sombre).</p>
+<p>Pour l'environnement et la configuration :</p>
+<pre><code class="language-sh">cd "TroncCommun/Python Module 05 bis"
+python3 ex0/construct.py
+python3 ex0/loading.py
+cp ex1/.env.example ex1/.env
+python3 ex1/oracle.py</code></pre>
+<pre><code class="language-sh">cd "TroncCommun/Python Module 05 bis/ex0"
+python3 -m venv lab_env
+source lab_env/bin/activate
+pip install -r requirements.txt
+python3 construct.py
+python3 loading.py</code></pre>
+<p>Le tester vérifie les imports, les fichiers déclarés, les secrets, le venv, les sorties et les annotations :</p>
+<pre><code class="language-sh">cd "TroncCommun/Python Module 05 bis"
+bash test_python_05bis.sh
+
+# seulement certains exercices
+bash test_python_05bis.sh 2 ex4</code></pre>
+<pre><code class="language-sh">python3 -m py_compile ex*/*.py alchemy/*.py alchemy/*/*.py ft_*.py
+python3 -m mypy ex*/*.py alchemy/*.py alchemy/*/*.py ft_*.py
+python3 -m flake8 ex*/*.py alchemy/*.py alchemy/*/*.py ft_*.py</code></pre>
+<ul>
+<li>Le script exige Python 3.10 ou plus récent et se lance depuis le dossier qui contient <code>ex0/</code>, <code>ex1/</code>, <code>alchemy/</code> et les <code>ft_*.py</code>.</li>
+<li>Il crée des venvs dans <code>/tmp</code> (sans pip) pour vérifier que <code>construct.py</code> détecte bien l'environnement, et utilise <code>python3 -S</code> pour simuler des paquets absents.</li>
+<li>Il contrôle que <code>.env</code> est ignoré par git, qu'aucun secret n'est écrit en dur et que <code>python-dotenv</code> est bien déclaré.</li>
+<li><code>mypy</code> signale volontairement l'appel à l'attribut caché dans <code>ft_alembic_1.py</code> ; le tester l'accepte comme erreur attendue.</li>
+<li><code>mypy</code> et <code>flake8</code> sont optionnels ; le script les ignore s'ils ne sont pas installés.</li>
+</ul>
+
+<h2 id="8-pieges-et-limites">8. Pièges et limites</h2>
+<table>
+<thead><tr><th>Piège</th><th>Conséquence</th><th>Solution</th></tr></thead>
+<tbody>
+<tr><td>Installer dans le Python global</td><td>Pollution de la machine</td><td>Créer et activer un venv.</td></tr>
+<tr><td><code>load_dotenv(override=True)</code></td><td>Le fichier <code>.env</code> écrase l'environnement</td><td>Laisser <code>override=False</code> (valeur par défaut).</td></tr>
+<tr><td>Committer <code>.env</code> ou un secret</td><td>Fuite de credentials</td><td><code>.env</code> dans <code>.gitignore</code>, modèle dans <code>.env.example</code>.</td></tr>
+<tr><td>Déclarer <code>dotenv</code> dans <code>requirements.txt</code></td><td>Mauvais paquet PyPI</td><td>Déclarer <code>python-dotenv</code>.</td></tr>
+<tr><td>Oublier <code>__init__.py</code></td><td>Dossier non reconnu comme package classique</td><td>Ajouter <code>__init__.py</code> dans chaque package.</td></tr>
+<tr><td>Appeler <code>alchemy.create_earth()</code></td><td><code>AttributeError</code></td><td>Passer par <code>from alchemy.elements import create_earth</code> ou exposer le nom dans <code>__init__.py</code>.</td></tr>
+<tr><td>Import relatif dans un script racine</td><td><code>ImportError: attempted relative import with no known parent package</code></td><td>Utiliser un import absolu depuis la racine.</td></tr>
+<tr><td>Deux imports mutuels au niveau module</td><td><code>ImportError</code> de circular import</td><td>Déplacer un import dans la fonction ou casser la dépendance.</td></tr>
+<tr><td>Lancer les scripts depuis un autre dossier</td><td><code>ModuleNotFoundError: No module named 'alchemy'</code></td><td>Se placer à la racine du module 05 bis.</td></tr>
+</tbody></table>
+<blockquote><p><strong>Piège</strong> — Le couple sombre du grimoire doit lever <code>ImportError</code> dans <code>ex4</code> : ne pas « corriger » ce couple pour le module 05 bis. Le couple clair montre la technique de l'import tardif pour éviter le cycle.</p></blockquote>
+</article>
+<div class="page-next"><span>Valider</span><a href="quiz.html">Quiz du tronc commun <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></a></div>
+<footer class="site-footer"><p>Tronc commun — documentation des projets, compilée depuis le code source.</p><p><noscript><a href="index.html">Accueil</a> · <a href="notions.html">Notions C</a> · <a href="fonctions.html">Fonctions</a> · <a href="ft_printf.html">ft_printf</a> · <a href="get_next_line.html">get_next_line</a> · <a href="push_swap.html">push_swap</a> · <a href="python.html">Python</a> · <a href="python_module_00.html">Module 00</a> · <a href="python_module_01.html">Module 01</a> · <a href="python_module_02.html">Module 02</a> · <a href="python_module_03.html">Module 03</a> · <a href="python_module_04.html">Module 04</a> · <a href="python_module_05_bis.html">Module 05 bis</a> · <a href="quiz.html">Quiz</a></noscript><span data-auto-footer-links><!-- Rempli par assets/app.js --></span></p></footer>
+</main>
+</div>
+</div>
+<a class="back-to-top" href="#contenu" data-back-to-top hidden aria-label="Retour en haut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"></path><path d="m5 12 7-7 7 7"></path></svg></a>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

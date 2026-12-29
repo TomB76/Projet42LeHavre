@@ -6,7 +6,7 @@
 /*   By: tobillet <tobillet@student.42lehavre.fr>  #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/10/20 10:28:37 by tobillet         #+#    #+#              */
-/*   Updated: 2026/10/20 10:29:05 by tobillet        ###   ########.fr        */
+/*   Updated: 2026/11/02 11:45:13 by tobillet        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,12 +37,12 @@ void	*ft_memchr(const void *s, int c, size_t n)
 	return (0);
 }
 
-/*
 #include <stdio.h>
 
 int	main(void)
 {
-	printf("%s\n", (char *)ft_memchr("hello", 'l', 5));
+	char	*str = ft_memchr("hel\0lo", 'o' + 256, 6);
+
+	printf("%s\n", str);
 	return (0);
 }
-*/

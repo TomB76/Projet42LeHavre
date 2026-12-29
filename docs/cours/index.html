@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Cours de C et référence de la Libft en fiches courtes : l'essentiel des notions et des 43 fonctions, avec exemples et pièges.">
-<meta name="theme-color" content="#5856d6">
-<title>Libft — Cours de C et référence des 43 fonctions</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235856d6'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3Eft%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Cours de C et de Python, références des projets du tronc commun 42 : Libft, ft_printf, get_next_line, push_swap et modules Python, en fiches courtes avec exemples et pièges.">
+<meta name="theme-color" content="#2563eb">
+<title>Tronc commun — Cours et références des projets 42</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3E42%3C/text%3E%3C/svg%3E">
 <script>(function(){try{var t=localStorage.getItem("libft-theme");if(!t){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -14,32 +14,922 @@
 <a class="skip-link" href="#contenu">Aller au contenu</a>
 <div class="app">
 <aside class="sidebar" id="sidebar">
-<a class="brand" href="index.html"><span class="brand-mark">ft</span><span class="brand-text"><strong>libft</strong><small>cours &amp; référence</small></span></a>
+<a class="brand" href="index.html"><span class="brand-mark">42</span><span class="brand-text"><strong>tronc commun</strong><small>cours &amp; référence</small></span></a>
 <button class="icon-btn sidebar-close" id="sidebar-close" type="button" aria-label="Fermer le menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
-<nav class="nav-primary" aria-label="Navigation principale"><a class="nav-link active" href="index.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V21h14V9.5"></path><path d="M9 21v-6h6v6"></path></svg>Accueil</a><a class="nav-link" href="notions.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>Notions de C</a><a class="nav-link" href="fonctions.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Les 43 fonctions</a></nav>
+<nav class="nav-primary" aria-label="Navigation principale" data-auto-nav>
+<noscript>
+<a class="nav-link active" href="index.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V21h14V9.5"></path><path d="M9 21v-6h6v6"></path></svg>Accueil</a>
+<p class="nav-label">Libft</p>
+<a class="nav-link" href="notions.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>Notions de C</a>
+<a class="nav-link" href="fonctions.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Les 43 fonctions</a>
+<p class="nav-label">ft_printf</p>
+<a class="nav-link" href="ft_printf.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>Le projet ft_printf</a>
+<p class="nav-label">get_next_line</p>
+<a class="nav-link" href="get_next_line.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>Le projet get_next_line</a>
+<p class="nav-label">push_swap</p>
+<a class="nav-link" href="push_swap.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16V4"></path><path d="M7 4 3 8"></path><path d="M7 4l4 4"></path><path d="M17 8v12"></path><path d="M17 20l4-4"></path><path d="M17 20l-4-4"></path></svg>Le projet push_swap</a>
+<p class="nav-label">Python</p>
+<a class="nav-link" href="python.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V7a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4h-4a4 4 0 0 0-4 4v2a4 4 0 0 0 4 4h4"></path><circle cx="9" cy="6" r=".8"></circle><circle cx="15" cy="18" r=".8"></circle></svg>Notions de Python</a>
+<a class="nav-link" href="python_module_00.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V11"></path><path d="M12 11C12 7 9 4 5 4c0 4 3 7 7 7z"></path><path d="M12 11c0-4 3-7 7-7 0 4-3 7-7 7z"></path></svg>Module 00 · Growing Code</a>
+<a class="nav-link" href="python_module_01.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V8"></path><path d="M12 8 6 15h12z"></path><path d="M12 3 4 12h16z"></path></svg>Module 01 · Garden Classes</a>
+<a class="nav-link" href="python_module_02.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.2 7.5 8 9 4.8-1.5 8-4.5 8-9V6z"></path><path d="m9 12 2 2 4-4"></path></svg>Module 02 · Garden Guardian</a>
+<a class="nav-link" href="python_module_03.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5"></polygon></svg>Module 03 · Data Quest</a>
+<a class="nav-link" href="python_module_04.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"></rect><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9"></path><path d="M10 13h4"></path></svg>Module 04 · Data Archivist</a>
+<a class="nav-link" href="python_module_05_bis.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"></path><path d="M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"></path><path d="M7.5 15h9"></path></svg>Module 05 bis · The Codex</a>
+<p class="nav-label">Quiz</p>
+<a class="nav-link" href="quiz.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path></svg>Quiz</a>
+</noscript>
+<!-- Rempli par assets/app.js (SITE_PAGES). Ajouter une page = 1 ligne dans le JS. -->
+</nav>
 <div class="sidebar-footer"><span class="badge-42">42</span><span>Le Havre · Tronc commun</span></div></aside>
 <div class="sidebar-backdrop"></div>
 <div class="main">
 <header class="topbar"><div class="topbar-inner"><button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Ouvrir le menu" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"></path><path d="M4 12h16"></path><path d="M4 18h16"></path></svg></button><nav class="crumbs" aria-label="Fil d'Ariane"><a class="crumb-home" href="index.html" aria-label="Accueil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V21h14V9.5"></path><path d="M9 21v-6h6v6"></path></svg></a><span class="crumb-sep">/</span><span class="crumb-current">Accueil</span></nav><div class="topbar-actions"><button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Changer de thème" title="Changer de thème"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="M4.9 4.9l1.4 1.4"></path><path d="M17.7 17.7l1.4 1.4"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="M4.9 19.1l1.4-1.4"></path><path d="M17.7 6.3l1.4-1.4"></path></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"></path></svg></button></div></div><div class="progress" aria-hidden="true"><span id="progress-bar"></span></div></header>
 <main class="content home" id="contenu">
-<section class="home-hero"><div class="hero-grid"><div class="hero-copy"><p class="eyebrow">42 · Tronc commun · Libft</p><h1>Comprendre la <span class="gradient-text">Libft</span>, ligne par ligne.</h1><p class="lead">L'essentiel du C et des 43 fonctions de la Libft, en fiches courtes : les points clés, un exemple et les pièges. Rien de plus.</p><div class="hero-actions"><a class="btn btn-primary" href="notions.html">Explorer les notions <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></a><a class="btn btn-ghost" href="fonctions.html">Voir les 43 fonctions</a></div><div class="hero-stats"><div><strong>43</strong><span>fonctions</span></div><div><strong>18</strong><span>chapitres</span></div><div><strong>3</strong><span>parties</span></div><div><strong>0</strong><span>dépendance</span></div></div></div><div class="hero-window"><div class="window-bar"><span></span><span></span><span></span><em>ft_strlen.c</em></div><pre data-static><code class="language-c">#include "libft.h"
-
-size_t	ft_strlen(const char *s)
-{
-	size_t	i;
-
-	i = 0;
-	while (s[i])
-		i++;
-	return (i);
-}</code></pre></div></div></section>
-<section class="home-section"><div class="section-head"><p class="eyebrow">Parcours</p><h2>Deux documents, une seule référence.</h2></div><div class="path-grid"><a class="path-card" href="notions.html"><span class="path-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg></span><span class="path-kicker">Partie 1</span><h3>Les notions de C</h3><p>Compilation, types, pointeurs, mémoire, chaînes, listes, Makefile et Norm.</p><ul class="path-list"><li>18 chapitres courts</li><li>Points clés + pièges</li><li>Extraits du code réel</li></ul><span class="path-link">Lire le cours <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a><a class="path-card" href="fonctions.html"><span class="path-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></span><span class="path-kicker">Partie 2</span><h3>Les 43 fonctions</h3><p>Une fiche par fonction : code commenté ligne par ligne, exemple et pièges.</p><ul class="path-list"><li>43 fiches commentées</li><li>Recherche instantanée</li><li>Groupes par famille</li></ul><span class="path-link">Ouvrir la référence <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a></div></section>
-<section class="home-section"><div class="section-head"><p class="eyebrow">À retenir</p><h2>Les 3 règles qui évitent le plus de bugs.</h2></div><div class="quick-grid"><div class="quick-card"><h3><code>len + 1</code></h3><p>Toute chaîne allouée garde un octet pour le <code>'\0'</code>.</p></div><div class="quick-card"><h3>Tester <code>malloc</code></h3><p>Chaque allocation peut échouer : <code>if (!ptr) return (NULL);</code></p></div><div class="quick-card"><h3>Un seul <code>free</code></h3><p>Ne libérer qu'une fois, et jamais un pointeur décalé.</p></div></div></section>
-<section class="home-section"><div class="section-head"><p class="eyebrow">Recherche rapide</p><h2>Trouver une fonction.</h2></div><div class="home-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><input id="home-search" type="search" placeholder="ft_split, memmove, liste…" autocomplete="off" aria-label="Rechercher une fonction"><kbd>/</kbd></div><div class="suggestions" id="home-suggestions" aria-live="polite"></div><script type="application/json" id="function-data">[{"id":"ft_isalpha","name":"ft_isalpha","group":"A. Tests de caractères"},{"id":"ft_isdigit","name":"ft_isdigit","group":"A. Tests de caractères"},{"id":"ft_isalnum","name":"ft_isalnum","group":"A. Tests de caractères"},{"id":"ft_isascii","name":"ft_isascii","group":"A. Tests de caractères"},{"id":"ft_isprint","name":"ft_isprint","group":"A. Tests de caractères"},{"id":"ft_strlen","name":"ft_strlen","group":"B. Longueur et mémoire"},{"id":"ft_memset","name":"ft_memset","group":"B. Longueur et mémoire"},{"id":"ft_bzero","name":"ft_bzero","group":"B. Longueur et mémoire"},{"id":"ft_memcpy","name":"ft_memcpy","group":"B. Longueur et mémoire"},{"id":"ft_memmove","name":"ft_memmove","group":"B. Longueur et mémoire"},{"id":"ft_memchr","name":"ft_memchr","group":"B. Longueur et mémoire"},{"id":"ft_memcmp","name":"ft_memcmp","group":"B. Longueur et mémoire"},{"id":"ft_strlcpy","name":"ft_strlcpy","group":"C. Chaînes bornées et recherche"},{"id":"ft_strlcat","name":"ft_strlcat","group":"C. Chaînes bornées et recherche"},{"id":"ft_strchr","name":"ft_strchr","group":"C. Chaînes bornées et recherche"},{"id":"ft_strrchr","name":"ft_strrchr","group":"C. Chaînes bornées et recherche"},{"id":"ft_strncmp","name":"ft_strncmp","group":"C. Chaînes bornées et recherche"},{"id":"ft_strnstr","name":"ft_strnstr","group":"C. Chaînes bornées et recherche"},{"id":"ft_toupper","name":"ft_toupper","group":"C. Chaînes bornées et recherche"},{"id":"ft_tolower","name":"ft_tolower","group":"C. Chaînes bornées et recherche"},{"id":"ft_atoi","name":"ft_atoi","group":"D. Conversion et allocation"},{"id":"ft_strdup","name":"ft_strdup","group":"D. Conversion et allocation"},{"id":"ft_calloc","name":"ft_calloc","group":"D. Conversion et allocation"},{"id":"ft_substr","name":"ft_substr","group":"E. Fonctions supplémentaires"},{"id":"ft_strjoin","name":"ft_strjoin","group":"E. Fonctions supplémentaires"},{"id":"ft_strtrim","name":"ft_strtrim","group":"E. Fonctions supplémentaires"},{"id":"ft_split","name":"ft_split","group":"E. Fonctions supplémentaires"},{"id":"ft_itoa","name":"ft_itoa","group":"E. Fonctions supplémentaires"},{"id":"ft_strmapi","name":"ft_strmapi","group":"E. Fonctions supplémentaires"},{"id":"ft_striteri","name":"ft_striteri","group":"E. Fonctions supplémentaires"},{"id":"ft_putchar_fd","name":"ft_putchar_fd","group":"F. Sortie sur descripteur"},{"id":"ft_putstr_fd","name":"ft_putstr_fd","group":"F. Sortie sur descripteur"},{"id":"ft_putendl_fd","name":"ft_putendl_fd","group":"F. Sortie sur descripteur"},{"id":"ft_putnbr_fd","name":"ft_putnbr_fd","group":"F. Sortie sur descripteur"},{"id":"ft_lstnew","name":"ft_lstnew","group":"G. Listes chaînées"},{"id":"ft_lstadd_front","name":"ft_lstadd_front","group":"G. Listes chaînées"},{"id":"ft_lstsize","name":"ft_lstsize","group":"G. Listes chaînées"},{"id":"ft_lstlast","name":"ft_lstlast","group":"G. Listes chaînées"},{"id":"ft_lstadd_back","name":"ft_lstadd_back","group":"G. Listes chaînées"},{"id":"ft_lstdelone","name":"ft_lstdelone","group":"G. Listes chaînées"},{"id":"ft_lstclear","name":"ft_lstclear","group":"G. Listes chaînées"},{"id":"ft_lstiter","name":"ft_lstiter","group":"G. Listes chaînées"},{"id":"ft_lstmap","name":"ft_lstmap","group":"G. Listes chaînées"}]</script></section>
-<section class="home-section"><div class="section-head"><p class="eyebrow">Démarrage</p><h2>Compiler et utiliser la bibliothèque.</h2></div><div class="quick-grid"><div class="quick-card"><h3>Construire</h3><pre><code class="language-sh">make</code></pre><p>Produit libft.a à la racine du projet.</p></div><div class="quick-card"><h3>Lier</h3><pre><code class="language-sh">cc -Wall -Wextra -Werror -I. main.c -L. -lft -o programme</code></pre><p>L'ordre compte : les sources avant -lft.</p></div><div class="quick-card"><h3>Tester</h3><pre><code class="language-sh">bash test_libft.sh</code></pre><p>Compilation stricte, ASan, Valgrind et norminette.</p></div></div></section><footer class="site-footer"><p>Libft — documentation du projet, compilée depuis le code source.</p><p><a href="index.html">Accueil</a> · <a href="notions.html">Notions</a> · <a href="fonctions.html">Fonctions</a></p></footer>
+<section class="home-hero">
+<h1>Cours et références du tronc commun</h1>
+<p class="lead">Les projets 42 en C et en Python : notions, code commenté, exemples et pièges, en fiches courtes. Tout fonctionne hors ligne, sans dépendance.</p>
+<div class="home-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><input id="home-search" type="search" placeholder="ft_split, Plant, get_next_line, python…" autocomplete="off" aria-label="Rechercher une fonction ou un projet"><kbd>/</kbd></div>
+<div class="suggestions" id="home-suggestions" aria-live="polite"></div>
+</section>
+<section class="home-section">
+<div class="section-head"><h2>C · Libft et projets</h2></div>
+<div class="path-grid">
+<a class="path-card" href="notions.html"><span class="path-kicker">Libft · Cours</span><h3>Notions de C</h3><p>Compilation, types, pointeurs, mémoire, chaînes, listes, Makefile et Norm.</p></a>
+<a class="path-card" href="fonctions.html"><span class="path-kicker">Libft · Référence</span><h3>Les 43 fonctions</h3><p>Le code commenté de chaque fonction, avec exemple et pièges.</p></a>
+<a class="path-card" href="ft_printf.html"><span class="path-kicker">Projet</span><h3>ft_printf</h3><p>va_list, parcours du format et rendu des conversions.</p></a>
+<a class="path-card" href="get_next_line.html"><span class="path-kicker">Projet</span><h3>get_next_line</h3><p>Buffer, stash statique et lecture ligne par ligne.</p></a>
+<a class="path-card" href="push_swap.html"><span class="path-kicker">Projet</span><h3>push_swap</h3><p>Deux piles, opérations, stratégies et mode benchmark.</p></a>
+</div>
+</section>
+<section class="home-section">
+<div class="section-head"><h2>Python</h2></div>
+<div class="path-grid">
+<a class="path-card" href="python.html"><span class="path-kicker">Cours</span><h3>Notions de Python</h3><p>Interpréteur, types, collections, fonctions, classes, générateurs et lexique.</p></a>
+<a class="path-card" href="python_module_00.html"><span class="path-kicker">Module 00</span><h3>Growing Code</h3><p>Huit exercices : input, conditions, boucles et récursivité.</p></a>
+<a class="path-card" href="python_module_01.html"><span class="path-kicker">Module 01</span><h3>Garden Classes</h3><p>Classes, héritage, encapsulation et statistiques.</p></a>
+<a class="path-card" href="python_module_02.html"><span class="path-kicker">Module 02</span><h3>Garden Guardian</h3><p>Exceptions, erreurs personnalisées et blocs finally.</p></a>
+<a class="path-card" href="python_module_03.html"><span class="path-kicker">Module 03</span><h3>Data Quest</h3><p>Arguments, collections, générateurs et compréhensions.</p></a>
+<a class="path-card" href="python_module_04.html"><span class="path-kicker">Module 04</span><h3>Data Archivist</h3><p>Fichiers, <code>open</code>/<code>close</code>, exceptions, flux standard et <code>with</code>.</p></a>
+<a class="path-card" href="python_module_05_bis.html"><span class="path-kicker">Module 05 bis</span><h3>The Codex</h3><p>Environnements virtuels, dépendances, <code>.env</code>, packages et imports.</p></a>
+</div>
+</section>
+<section class="home-section">
+<div class="section-head"><h2>Révision</h2></div>
+<div class="path-grid">
+<a class="path-card" href="quiz.html"><span class="path-kicker">Quiz</span><h3>Tester ses réflexes</h3><p>QCM par projet, corrigé instantanément.</p></a>
+</div>
+</section>
+<section class="home-section">
+<div class="section-head"><h2>Les 3 règles qui évitent le plus de bugs</h2></div>
+<div class="quick-grid">
+<div class="quick-card"><h3><code>len + 1</code></h3><p>Toute chaîne allouée garde un octet pour le <code>'\0'</code>.</p></div>
+<div class="quick-card"><h3>Tester <code>malloc</code></h3><p>Chaque allocation peut échouer : <code>if (!ptr) return (NULL);</code></p></div>
+<div class="quick-card"><h3>Un seul <code>free</code></h3><p>Ne libérer qu'une fois, et jamais un pointeur décalé.</p></div>
+</div>
+</section>
+<section class="home-section">
+<div class="section-head"><h2>Démarrer avec la Libft</h2></div>
+<div class="quick-grid">
+<div class="quick-card"><h3>Construire</h3><pre><code class="language-sh">make</code></pre><p>Produit libft.a à la racine du projet.</p></div>
+<div class="quick-card"><h3>Lier</h3><pre><code class="language-sh">cc -Wall -Wextra -Werror -I. main.c -L. -lft -o programme</code></pre><p>L'ordre compte : les sources avant -lft.</p></div>
+<div class="quick-card"><h3>Tester</h3><pre><code class="language-sh">bash test_libft.sh</code></pre><p>Compilation stricte, ASan, Valgrind et norminette.</p></div>
+</div>
+</section>
+<section class="home-section">
+<div class="section-head"><h2>Lancer un module Python</h2></div>
+<div class="quick-grid">
+<div class="quick-card"><h3>Vérifier</h3><pre><code class="language-sh">python3 --version</code></pre><p>Les modules demandent Python 3.10 ou plus récent.</p></div>
+<div class="quick-card"><h3>Lancer</h3><pre><code class="language-sh">cd "TroncCommun/Python Module 01/ex6"
+python3 ft_garden_analytics.py</code></pre><p>Les exercices des modules 01 à 04 s'exécutent seuls ; le module 05 bis se lance depuis sa racine.</p></div>
+<div class="quick-card"><h3>Tester</h3><pre><code class="language-sh">cd "TroncCommun/Python Module 01"
+bash test_python_01.sh</code></pre><p>Constructeurs, héritage, validation, mypy et flake8. Chaque module a son script test_python_0N.sh (ou test_python_05bis.sh).</p></div>
+</div>
+</section>
+<script type="application/json" id="function-data">
+[
+  {
+    "id": "ft_isalpha",
+    "name": "ft_isalpha",
+    "group": "A. Tests de caractères"
+  },
+  {
+    "id": "ft_isdigit",
+    "name": "ft_isdigit",
+    "group": "A. Tests de caractères"
+  },
+  {
+    "id": "ft_isalnum",
+    "name": "ft_isalnum",
+    "group": "A. Tests de caractères"
+  },
+  {
+    "id": "ft_isascii",
+    "name": "ft_isascii",
+    "group": "A. Tests de caractères"
+  },
+  {
+    "id": "ft_isprint",
+    "name": "ft_isprint",
+    "group": "A. Tests de caractères"
+  },
+  {
+    "id": "ft_strlen",
+    "name": "ft_strlen",
+    "group": "B. Longueur et mémoire"
+  },
+  {
+    "id": "ft_memset",
+    "name": "ft_memset",
+    "group": "B. Longueur et mémoire"
+  },
+  {
+    "id": "ft_bzero",
+    "name": "ft_bzero",
+    "group": "B. Longueur et mémoire"
+  },
+  {
+    "id": "ft_memcpy",
+    "name": "ft_memcpy",
+    "group": "B. Longueur et mémoire"
+  },
+  {
+    "id": "ft_memmove",
+    "name": "ft_memmove",
+    "group": "B. Longueur et mémoire"
+  },
+  {
+    "id": "ft_memchr",
+    "name": "ft_memchr",
+    "group": "B. Longueur et mémoire"
+  },
+  {
+    "id": "ft_memcmp",
+    "name": "ft_memcmp",
+    "group": "B. Longueur et mémoire"
+  },
+  {
+    "id": "ft_strlcpy",
+    "name": "ft_strlcpy",
+    "group": "C. Chaînes bornées et recherche"
+  },
+  {
+    "id": "ft_strlcat",
+    "name": "ft_strlcat",
+    "group": "C. Chaînes bornées et recherche"
+  },
+  {
+    "id": "ft_strchr",
+    "name": "ft_strchr",
+    "group": "C. Chaînes bornées et recherche"
+  },
+  {
+    "id": "ft_strrchr",
+    "name": "ft_strrchr",
+    "group": "C. Chaînes bornées et recherche"
+  },
+  {
+    "id": "ft_strncmp",
+    "name": "ft_strncmp",
+    "group": "C. Chaînes bornées et recherche"
+  },
+  {
+    "id": "ft_strnstr",
+    "name": "ft_strnstr",
+    "group": "C. Chaînes bornées et recherche"
+  },
+  {
+    "id": "ft_toupper",
+    "name": "ft_toupper",
+    "group": "C. Chaînes bornées et recherche"
+  },
+  {
+    "id": "ft_tolower",
+    "name": "ft_tolower",
+    "group": "C. Chaînes bornées et recherche"
+  },
+  {
+    "id": "ft_atoi",
+    "name": "ft_atoi",
+    "group": "D. Conversion et allocation"
+  },
+  {
+    "id": "ft_strdup",
+    "name": "ft_strdup",
+    "group": "D. Conversion et allocation"
+  },
+  {
+    "id": "ft_calloc",
+    "name": "ft_calloc",
+    "group": "D. Conversion et allocation"
+  },
+  {
+    "id": "ft_substr",
+    "name": "ft_substr",
+    "group": "E. Fonctions supplémentaires"
+  },
+  {
+    "id": "ft_strjoin",
+    "name": "ft_strjoin",
+    "group": "E. Fonctions supplémentaires"
+  },
+  {
+    "id": "ft_strtrim",
+    "name": "ft_strtrim",
+    "group": "E. Fonctions supplémentaires"
+  },
+  {
+    "id": "ft_split",
+    "name": "ft_split",
+    "group": "E. Fonctions supplémentaires"
+  },
+  {
+    "id": "ft_itoa",
+    "name": "ft_itoa",
+    "group": "E. Fonctions supplémentaires"
+  },
+  {
+    "id": "ft_strmapi",
+    "name": "ft_strmapi",
+    "group": "E. Fonctions supplémentaires"
+  },
+  {
+    "id": "ft_striteri",
+    "name": "ft_striteri",
+    "group": "E. Fonctions supplémentaires"
+  },
+  {
+    "id": "ft_putchar_fd",
+    "name": "ft_putchar_fd",
+    "group": "F. Sortie sur descripteur"
+  },
+  {
+    "id": "ft_putstr_fd",
+    "name": "ft_putstr_fd",
+    "group": "F. Sortie sur descripteur"
+  },
+  {
+    "id": "ft_putendl_fd",
+    "name": "ft_putendl_fd",
+    "group": "F. Sortie sur descripteur"
+  },
+  {
+    "id": "ft_putnbr_fd",
+    "name": "ft_putnbr_fd",
+    "group": "F. Sortie sur descripteur"
+  },
+  {
+    "id": "ft_lstnew",
+    "name": "ft_lstnew",
+    "group": "G. Listes chaînées"
+  },
+  {
+    "id": "ft_lstadd_front",
+    "name": "ft_lstadd_front",
+    "group": "G. Listes chaînées"
+  },
+  {
+    "id": "ft_lstsize",
+    "name": "ft_lstsize",
+    "group": "G. Listes chaînées"
+  },
+  {
+    "id": "ft_lstlast",
+    "name": "ft_lstlast",
+    "group": "G. Listes chaînées"
+  },
+  {
+    "id": "ft_lstadd_back",
+    "name": "ft_lstadd_back",
+    "group": "G. Listes chaînées"
+  },
+  {
+    "id": "ft_lstdelone",
+    "name": "ft_lstdelone",
+    "group": "G. Listes chaînées"
+  },
+  {
+    "id": "ft_lstclear",
+    "name": "ft_lstclear",
+    "group": "G. Listes chaînées"
+  },
+  {
+    "id": "ft_lstiter",
+    "name": "ft_lstiter",
+    "group": "G. Listes chaînées"
+  },
+  {
+    "id": "ft_lstmap",
+    "name": "ft_lstmap",
+    "group": "G. Listes chaînées"
+  },
+  {
+    "id": "ft_printf",
+    "name": "ft_printf",
+    "group": "Projet · ft_printf",
+    "href": "ft_printf.html#ft_printf"
+  },
+  {
+    "id": "ft_print_format",
+    "name": "ft_print_format",
+    "group": "Projet · ft_printf",
+    "href": "ft_printf.html#ft_print_format"
+  },
+  {
+    "id": "ft_put_next",
+    "name": "ft_put_next",
+    "group": "Projet · ft_printf",
+    "href": "ft_printf.html#ft_put_next"
+  },
+  {
+    "id": "conversion",
+    "name": "conversion",
+    "group": "Projet · ft_printf",
+    "href": "ft_printf.html#conversion"
+  },
+  {
+    "id": "ft_print_char",
+    "name": "ft_print_char",
+    "group": "Projet · ft_printf",
+    "href": "ft_printf.html#ft_print_char"
+  },
+  {
+    "id": "ft_print_str",
+    "name": "ft_print_str",
+    "group": "Projet · ft_printf",
+    "href": "ft_printf.html#ft_print_str"
+  },
+  {
+    "id": "ft_print_nbr",
+    "name": "ft_print_nbr",
+    "group": "Projet · ft_printf",
+    "href": "ft_printf.html#ft_print_nbr"
+  },
+  {
+    "id": "ft_nbrlen",
+    "name": "ft_nbrlen",
+    "group": "Projet · ft_printf",
+    "href": "ft_printf.html#ft_nbrlen"
+  },
+  {
+    "id": "ft_putunbr",
+    "name": "ft_putunbr",
+    "group": "Projet · ft_printf",
+    "href": "ft_printf.html#ft_putunbr"
+  },
+  {
+    "id": "ft_puthex",
+    "name": "ft_puthex",
+    "group": "Projet · ft_printf",
+    "href": "ft_printf.html#ft_puthex"
+  },
+  {
+    "id": "ft_putptr",
+    "name": "ft_putptr",
+    "group": "Projet · ft_printf",
+    "href": "ft_printf.html#ft_putptr"
+  },
+  {
+    "id": "get_next_line",
+    "name": "get_next_line",
+    "group": "Projet · get_next_line",
+    "href": "get_next_line.html#get_next_line"
+  },
+  {
+    "id": "ft_read_stash",
+    "name": "ft_read_stash",
+    "group": "Projet · get_next_line",
+    "href": "get_next_line.html#ft_read_stash"
+  },
+  {
+    "id": "ft_extract",
+    "name": "ft_extract",
+    "group": "Projet · get_next_line",
+    "href": "get_next_line.html#ft_extract"
+  },
+  {
+    "id": "ft_clear",
+    "name": "ft_clear",
+    "group": "Projet · get_next_line",
+    "href": "get_next_line.html#ft_clear"
+  },
+  {
+    "id": "ft_strlen_gnl",
+    "name": "ft_strlen",
+    "group": "Projet · get_next_line",
+    "href": "get_next_line.html#ft_strlen"
+  },
+  {
+    "id": "ft_strchr_gnl",
+    "name": "ft_strchr",
+    "group": "Projet · get_next_line",
+    "href": "get_next_line.html#ft_strchr"
+  },
+  {
+    "id": "ft_strjoin_gnl",
+    "name": "ft_strjoin",
+    "group": "Projet · get_next_line",
+    "href": "get_next_line.html#ft_strjoin"
+  },
+  {
+    "id": "ft_substr_gnl",
+    "name": "ft_substr",
+    "group": "Projet · get_next_line",
+    "href": "get_next_line.html#ft_substr"
+  },
+  {
+    "id": "sa",
+    "name": "sa",
+    "group": "Projet · push_swap",
+    "href": "push_swap.html#sa"
+  },
+  {
+    "id": "sb",
+    "name": "sb",
+    "group": "Projet · push_swap",
+    "href": "push_swap.html#sb"
+  },
+  {
+    "id": "ss",
+    "name": "ss",
+    "group": "Projet · push_swap",
+    "href": "push_swap.html#ss"
+  },
+  {
+    "id": "pa",
+    "name": "pa",
+    "group": "Projet · push_swap",
+    "href": "push_swap.html#pa"
+  },
+  {
+    "id": "pb",
+    "name": "pb",
+    "group": "Projet · push_swap",
+    "href": "push_swap.html#pb"
+  },
+  {
+    "id": "ra",
+    "name": "ra",
+    "group": "Projet · push_swap",
+    "href": "push_swap.html#ra"
+  },
+  {
+    "id": "rb",
+    "name": "rb",
+    "group": "Projet · push_swap",
+    "href": "push_swap.html#rb"
+  },
+  {
+    "id": "rr",
+    "name": "rr",
+    "group": "Projet · push_swap",
+    "href": "push_swap.html#rr"
+  },
+  {
+    "id": "rra",
+    "name": "rra",
+    "group": "Projet · push_swap",
+    "href": "push_swap.html#rra"
+  },
+  {
+    "id": "rrb",
+    "name": "rrb",
+    "group": "Projet · push_swap",
+    "href": "push_swap.html#rrb"
+  },
+  {
+    "id": "rrr",
+    "name": "rrr",
+    "group": "Projet · push_swap",
+    "href": "push_swap.html#rrr"
+  },
+  {
+    "id": "parse_numbers",
+    "name": "parse_numbers",
+    "group": "Projet · push_swap",
+    "href": "push_swap.html#parse_numbers"
+  },
+  {
+    "id": "rank_values",
+    "name": "rank_values",
+    "group": "Projet · push_swap",
+    "href": "push_swap.html#rank_values"
+  },
+  {
+    "id": "compute_disorder",
+    "name": "compute_disorder",
+    "group": "Projet · push_swap",
+    "href": "push_swap.html#compute_disorder"
+  },
+  {
+    "id": "sort_three",
+    "name": "sort_three",
+    "group": "Projet · push_swap",
+    "href": "push_swap.html#sort_three"
+  },
+  {
+    "id": "sort_four",
+    "name": "sort_four",
+    "group": "Projet · push_swap",
+    "href": "push_swap.html#sort_four"
+  },
+  {
+    "id": "sort_five",
+    "name": "sort_five",
+    "group": "Projet · push_swap",
+    "href": "push_swap.html#sort_five"
+  },
+  {
+    "id": "sort_simple",
+    "name": "sort_simple",
+    "group": "Projet · push_swap",
+    "href": "push_swap.html#sort_simple"
+  },
+  {
+    "id": "sort_selection",
+    "name": "sort_selection",
+    "group": "Projet · push_swap",
+    "href": "push_swap.html#sort_selection"
+  },
+  {
+    "id": "sort_medium",
+    "name": "sort_medium",
+    "group": "Projet · push_swap",
+    "href": "push_swap.html#sort_medium"
+  },
+  {
+    "id": "sort_complex",
+    "name": "sort_complex",
+    "group": "Projet · push_swap",
+    "href": "push_swap.html#sort_complex"
+  },
+  {
+    "id": "sort_adaptive",
+    "name": "sort_adaptive",
+    "group": "Projet · push_swap",
+    "href": "push_swap.html#sort_adaptive"
+  },
+  {
+    "id": "print_bench",
+    "name": "print_bench",
+    "group": "Projet · push_swap",
+    "href": "push_swap.html#print_bench"
+  },
+  {
+    "id": "python",
+    "name": "Python · notions",
+    "group": "Python · Cours",
+    "href": "python.html"
+  },
+  {
+    "id": "python_lexique",
+    "name": "Lexique Python",
+    "group": "Python · Cours",
+    "href": "python.html#20-lexique"
+  },
+  {
+    "id": "python_module_00",
+    "name": "Python Module 00",
+    "group": "Projet · Python",
+    "href": "python_module_00.html"
+  },
+  {
+    "id": "python_module_01",
+    "name": "Python Module 01",
+    "group": "Projet · Python",
+    "href": "python_module_01.html"
+  },
+  {
+    "id": "python_module_02",
+    "name": "Python Module 02",
+    "group": "Projet · Python",
+    "href": "python_module_02.html"
+  },
+  {
+    "id": "python_module_03",
+    "name": "Python Module 03",
+    "group": "Projet · Python",
+    "href": "python_module_03.html"
+  },
+  {
+    "id": "python_module_04",
+    "name": "Python Module 04",
+    "group": "Projet · Python",
+    "href": "python_module_04.html"
+  },
+  {
+    "id": "python_module_05_bis",
+    "name": "Python Module 05 bis",
+    "group": "Projet · Python",
+    "href": "python_module_05_bis.html"
+  },
+  {
+    "id": "ft_hello_garden",
+    "name": "ft_hello_garden",
+    "group": "Projet · Python Module 00",
+    "href": "python_module_00.html#ft_hello_garden"
+  },
+  {
+    "id": "ft_garden_name",
+    "name": "ft_garden_name",
+    "group": "Projet · Python Module 00",
+    "href": "python_module_00.html#ft_garden_name"
+  },
+  {
+    "id": "ft_plot_area",
+    "name": "ft_plot_area",
+    "group": "Projet · Python Module 00",
+    "href": "python_module_00.html#ft_plot_area"
+  },
+  {
+    "id": "ft_harvest_total",
+    "name": "ft_harvest_total",
+    "group": "Projet · Python Module 00",
+    "href": "python_module_00.html#ft_harvest_total"
+  },
+  {
+    "id": "ft_plant_age",
+    "name": "ft_plant_age",
+    "group": "Projet · Python Module 00",
+    "href": "python_module_00.html#ft_plant_age"
+  },
+  {
+    "id": "ft_water_reminder",
+    "name": "ft_water_reminder",
+    "group": "Projet · Python Module 00",
+    "href": "python_module_00.html#ft_water_reminder"
+  },
+  {
+    "id": "ft_count_harvest_iterative",
+    "name": "ft_count_harvest_iterative",
+    "group": "Projet · Python Module 00",
+    "href": "python_module_00.html#ft_count_harvest_iterative"
+  },
+  {
+    "id": "ft_count_harvest_recursive",
+    "name": "ft_count_harvest_recursive",
+    "group": "Projet · Python Module 00",
+    "href": "python_module_00.html#ft_count_harvest_recursive"
+  },
+  {
+    "id": "ft_seed_inventory",
+    "name": "ft_seed_inventory",
+    "group": "Projet · Python Module 00",
+    "href": "python_module_00.html#ft_seed_inventory"
+  },
+  {
+    "id": "plant",
+    "name": "Plant",
+    "group": "Projet · Python Module 01",
+    "href": "python_module_01.html#plant"
+  },
+  {
+    "id": "flower",
+    "name": "Flower",
+    "group": "Projet · Python Module 01",
+    "href": "python_module_01.html#flower"
+  },
+  {
+    "id": "tree",
+    "name": "Tree",
+    "group": "Projet · Python Module 01",
+    "href": "python_module_01.html#tree"
+  },
+  {
+    "id": "vegetable",
+    "name": "Vegetable",
+    "group": "Projet · Python Module 01",
+    "href": "python_module_01.html#vegetable"
+  },
+  {
+    "id": "seed",
+    "name": "Seed",
+    "group": "Projet · Python Module 01",
+    "href": "python_module_01.html#seed"
+  },
+  {
+    "id": "_statistics",
+    "name": "_Statistics",
+    "group": "Projet · Python Module 01",
+    "href": "python_module_01.html#statistics"
+  },
+  {
+    "id": "is_older_than_a_year",
+    "name": "is_older_than_a_year",
+    "group": "Projet · Python Module 01",
+    "href": "python_module_01.html#is_older_than_a_year"
+  },
+  {
+    "id": "anonymous",
+    "name": "anonymous",
+    "group": "Projet · Python Module 01",
+    "href": "python_module_01.html#anonymous"
+  },
+  {
+    "id": "show_stats",
+    "name": "show_stats",
+    "group": "Projet · Python Module 01",
+    "href": "python_module_01.html#show_stats"
+  },
+  {
+    "id": "input_temperature",
+    "name": "input_temperature",
+    "group": "Projet · Python Module 02",
+    "href": "python_module_02.html#ft_raise_exception"
+  },
+  {
+    "id": "test_temperature",
+    "name": "test_temperature",
+    "group": "Projet · Python Module 02",
+    "href": "python_module_02.html#ft_raise_exception"
+  },
+  {
+    "id": "garden_operations",
+    "name": "garden_operations",
+    "group": "Projet · Python Module 02",
+    "href": "python_module_02.html#ft_different_errors"
+  },
+  {
+    "id": "test_error_types",
+    "name": "test_error_types",
+    "group": "Projet · Python Module 02",
+    "href": "python_module_02.html#ft_different_errors"
+  },
+  {
+    "id": "garden_error",
+    "name": "GardenError",
+    "group": "Projet · Python Module 02",
+    "href": "python_module_02.html#ft_custom_errors"
+  },
+  {
+    "id": "plant_error",
+    "name": "PlantError",
+    "group": "Projet · Python Module 02",
+    "href": "python_module_02.html#ft_custom_errors"
+  },
+  {
+    "id": "water_error",
+    "name": "WaterError",
+    "group": "Projet · Python Module 02",
+    "href": "python_module_02.html#ft_custom_errors"
+  },
+  {
+    "id": "water_plant",
+    "name": "water_plant",
+    "group": "Projet · Python Module 02",
+    "href": "python_module_02.html#ft_custom_errors"
+  },
+  {
+    "id": "fill_tank",
+    "name": "fill_tank",
+    "group": "Projet · Python Module 02",
+    "href": "python_module_02.html#ft_custom_errors"
+  },
+  {
+    "id": "test_watering_system",
+    "name": "test_watering_system",
+    "group": "Projet · Python Module 02",
+    "href": "python_module_02.html#ft_finally_block"
+  },
+  {
+    "id": "get_player_pos",
+    "name": "get_player_pos",
+    "group": "Projet · Python Module 03",
+    "href": "python_module_03.html#ft_coordinate_system"
+  },
+  {
+    "id": "gen_player_achievements",
+    "name": "gen_player_achievements",
+    "group": "Projet · Python Module 03",
+    "href": "python_module_03.html#ft_achievement_tracker"
+  },
+  {
+    "id": "gen_event",
+    "name": "gen_event",
+    "group": "Projet · Python Module 03",
+    "href": "python_module_03.html#ft_data_stream"
+  },
+  {
+    "id": "consume_event",
+    "name": "consume_event",
+    "group": "Projet · Python Module 03",
+    "href": "python_module_03.html#ft_data_stream"
+  },
+  {
+    "id": "ft_ancient_text",
+    "name": "ft_ancient_text",
+    "group": "Projet · Python Module 04",
+    "href": "python_module_04.html#ft_ancient_text"
+  },
+  {
+    "id": "ft_archive_creation",
+    "name": "ft_archive_creation",
+    "group": "Projet · Python Module 04",
+    "href": "python_module_04.html#ft_archive_creation"
+  },
+  {
+    "id": "transform_data",
+    "name": "transform_data",
+    "group": "Projet · Python Module 04",
+    "href": "python_module_04.html#transform_data"
+  },
+  {
+    "id": "ft_stream_management",
+    "name": "ft_stream_management",
+    "group": "Projet · Python Module 04",
+    "href": "python_module_04.html#ft_stream_management"
+  },
+  {
+    "id": "ft_vault_security",
+    "name": "ft_vault_security",
+    "group": "Projet · Python Module 04",
+    "href": "python_module_04.html#ft_vault_security"
+  },
+  {
+    "id": "secure_archive",
+    "name": "secure_archive",
+    "group": "Projet · Python Module 04",
+    "href": "python_module_04.html#secure_archive"
+  },
+  {
+    "id": "construct",
+    "name": "construct",
+    "group": "Projet · Python Module 05 bis",
+    "href": "python_module_05_bis.html#construct"
+  },
+  {
+    "id": "loading",
+    "name": "loading",
+    "group": "Projet · Python Module 05 bis",
+    "href": "python_module_05_bis.html#loading"
+  },
+  {
+    "id": "oracle",
+    "name": "oracle",
+    "group": "Projet · Python Module 05 bis",
+    "href": "python_module_05_bis.html#oracle"
+  },
+  {
+    "id": "ft_alembic_0",
+    "name": "ft_alembic_0",
+    "group": "Projet · Python Module 05 bis",
+    "href": "python_module_05_bis.html#ft_alembic_0"
+  },
+  {
+    "id": "ft_alembic_1",
+    "name": "ft_alembic_1",
+    "group": "Projet · Python Module 05 bis",
+    "href": "python_module_05_bis.html#ft_alembic_1"
+  },
+  {
+    "id": "ft_distillation_0",
+    "name": "ft_distillation_0",
+    "group": "Projet · Python Module 05 bis",
+    "href": "python_module_05_bis.html#ft_distillation_0"
+  },
+  {
+    "id": "ft_transmutation_0",
+    "name": "ft_transmutation_0",
+    "group": "Projet · Python Module 05 bis",
+    "href": "python_module_05_bis.html#ft_transmutation_0"
+  },
+  {
+    "id": "lead_to_gold",
+    "name": "lead_to_gold",
+    "group": "Projet · Python Module 05 bis",
+    "href": "python_module_05_bis.html#lead_to_gold"
+  },
+  {
+    "id": "light_spell_record",
+    "name": "light_spell_record",
+    "group": "Projet · Python Module 05 bis",
+    "href": "python_module_05_bis.html#light_spell_record"
+  },
+  {
+    "id": "dark_spell_record",
+    "name": "dark_spell_record",
+    "group": "Projet · Python Module 05 bis",
+    "href": "python_module_05_bis.html#dark_spell_record"
+  },
+  {
+    "id": "ft_kaboom_0",
+    "name": "ft_kaboom_0",
+    "group": "Projet · Python Module 05 bis",
+    "href": "python_module_05_bis.html#ft_kaboom_0"
+  },
+  {
+    "id": "ft_kaboom_1",
+    "name": "ft_kaboom_1",
+    "group": "Projet · Python Module 05 bis",
+    "href": "python_module_05_bis.html#ft_kaboom_1"
+  }
+]
+</script>
+<footer class="site-footer"><p>Tronc commun — documentation des projets, compilée depuis le code source.</p><p><noscript><a href="index.html">Accueil</a> · <a href="notions.html">Notions</a> · <a href="fonctions.html">Fonctions</a> · <a href="ft_printf.html">ft_printf</a> · <a href="get_next_line.html">get_next_line</a> · <a href="push_swap.html">push_swap</a> · <a href="python.html">Python</a> · <a href="python_module_00.html">Module 00</a> · <a href="python_module_01.html">Module 01</a> · <a href="python_module_02.html">Module 02</a> · <a href="python_module_03.html">Module 03</a> · <a href="python_module_04.html">Module 04</a> · <a href="python_module_05_bis.html">Module 05 bis</a> · <a href="quiz.html">Quiz</a></noscript><span data-auto-footer-links><!-- Rempli par assets/app.js --></span></p></footer>
 </main>
 </div>
 </div>
+<a class="back-to-top" href="#contenu" data-back-to-top hidden aria-label="Retour en haut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"></path><path d="m5 12 7-7 7 7"></path></svg></a>
 <script src="assets/app.js" defer></script>
 </body>
 </html>

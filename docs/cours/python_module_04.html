@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Python Module 04 — Data Archivist : lecture et écriture de fichiers, open/close, exceptions OSError et UnicodeError, flux stdin/stdout/stderr, with et secure_archive, avec les 4 exercices réels et le tester.">
+<meta name="theme-color" content="#2563eb">
+<title>Python Module 04 · Data Archivist — Tronc commun 42</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3E42%3C/text%3E%3C/svg%3E">
+<script>(function(){try{var t=localStorage.getItem("libft-theme");if(!t){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="python04">
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+<a class="brand" href="index.html"><span class="brand-mark">42</span><span class="brand-text"><strong>tronc commun</strong><small>cours &amp; référence</small></span></a>
+<button class="icon-btn sidebar-close" id="sidebar-close" type="button" aria-label="Fermer le menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+<nav class="nav-primary" aria-label="Navigation principale" data-auto-nav>
+<noscript>
+<a class="nav-link" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V21h14V9.5"></path><path d="M9 21v-6h6v6"></path></svg>Accueil</a>
+<p class="nav-label">Libft</p>
+<a class="nav-link" href="notions.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>Notions de C</a>
+<a class="nav-link" href="fonctions.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Les 43 fonctions</a>
+<p class="nav-label">ft_printf</p>
+<a class="nav-link" href="ft_printf.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>Le projet ft_printf</a>
+<p class="nav-label">get_next_line</p>
+<a class="nav-link" href="get_next_line.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>Le projet get_next_line</a>
+<p class="nav-label">push_swap</p>
+<a class="nav-link" href="push_swap.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16V4"></path><path d="M7 4 3 8"></path><path d="M7 4l4 4"></path><path d="M17 8v12"></path><path d="M17 20l4-4"></path><path d="M17 20l-4-4"></path></svg>Le projet push_swap</a>
+<p class="nav-label">Python</p>
+<a class="nav-link" href="python.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V7a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4h-4a4 4 0 0 0-4 4v2a4 4 0 0 0 4 4h4"></path><circle cx="9" cy="6" r=".8"></circle><circle cx="15" cy="18" r=".8"></circle></svg>Notions de Python</a>
+<a class="nav-link" href="python_module_00.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V11"></path><path d="M12 11C12 7 9 4 5 4c0 4 3 7 7 7z"></path><path d="M12 11c0-4 3-7 7-7 0 4-3 7-7 7z"></path></svg>Module 00 · Growing Code</a>
+<a class="nav-link" href="python_module_01.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V8"></path><path d="M12 8 6 15h12z"></path><path d="M12 3 4 12h16z"></path></svg>Module 01 · Garden Classes</a>
+<a class="nav-link" href="python_module_02.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.2 7.5 8 9 4.8-1.5 8-4.5 8-9V6z"></path><path d="m9 12 2 2 4-4"></path></svg>Module 02 · Garden Guardian</a>
+<a class="nav-link" href="python_module_03.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5"></polygon></svg>Module 03 · Data Quest</a>
+<a class="nav-link active" href="python_module_04.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"></rect><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9"></path><path d="M10 13h4"></path></svg>Module 04 · Data Archivist</a>
+<a class="nav-link" href="python_module_05_bis.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"></path><path d="M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"></path><path d="M7.5 15h9"></path></svg>Module 05 bis · The Codex</a>
+<p class="nav-label">Quiz</p>
+<a class="nav-link" href="quiz.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path></svg>Quiz</a>
+</noscript>
+<!-- Rempli par assets/app.js (SITE_PAGES). Ajouter une page = 1 ligne dans le JS. -->
+</nav>
+<div class="side-nav">
+<p class="side-label">Module 04</p>
+<div class="side-nav-scroll">
+<ul class="side-list side-functions">
+<li class="side-group"><span class="side-group-title">Chapitres</span><ul>
+<li><a href="#1-le-projet">1. Le projet</a></li>
+<li><a href="#2-lire-et-fermer-un-fichier">2. Lire et fermer</a></li>
+<li><a href="#3-transformer-et-sauvegarder">3. Transformer et sauvegarder</a></li>
+<li><a href="#4-flux-standard-stdin-stdout-stderr">4. Flux standard</a></li>
+<li><a href="#5-api-securisee-et-with">5. API sécurisée et <code>with</code></a></li>
+<li><a href="#6-lancer-et-tester">6. Lancer et tester</a></li>
+<li><a href="#7-pieges-et-limites">7. Pièges et limites</a></li>
+</ul></li>
+<li class="side-group"><span class="side-group-title">Exercices</span><ul>
+<li><a href="#ft_ancient_text"><code>ft_ancient_text</code></a></li>
+<li><a href="#ft_archive_creation"><code>ft_archive_creation</code></a></li>
+<li><a href="#transform_data"><code>transform_data</code></a></li>
+<li><a href="#ft_stream_management"><code>ft_stream_management</code></a></li>
+<li><a href="#ft_vault_security"><code>ft_vault_security</code></a></li>
+<li><a href="#secure_archive"><code>secure_archive</code></a></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<div class="sidebar-footer"><span class="badge-42">42</span><span>Le Havre · Tronc commun</span></div></aside>
+<div class="sidebar-backdrop"></div>
+<div class="main">
+<header class="topbar"><div class="topbar-inner"><button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Ouvrir le menu" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"></path><path d="M4 12h16"></path><path d="M4 18h16"></path></svg></button><nav class="crumbs" aria-label="Fil d'Ariane"><a class="crumb-home" href="index.html" aria-label="Accueil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V21h14V9.5"></path><path d="M9 21v-6h6v6"></path></svg></a><span class="crumb-sep">/</span><span class="crumb-current">Python Module 04</span></nav><div class="topbar-actions"><button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Changer de thème" title="Changer de thème"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="M4.9 4.9l1.4 1.4"></path><path d="M17.7 17.7l1.4 1.4"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="M4.9 19.1l1.4-1.4"></path><path d="M17.7 6.3l1.4-1.4"></path></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"></path></svg></button></div></div><div class="progress" aria-hidden="true"><span id="progress-bar"></span></div></header>
+<main class="content" id="contenu">
+<section class="page-hero">
+<p class="eyebrow">Python · Module 04 · Projet</p>
+<h1>Data Archivist</h1>
+<p class="lead">Lire, transformer et écrire des fichiers : <code>open</code>/<code>close</code>, exceptions <code>OSError</code> et <code>UnicodeError</code>, flux <code>stdin</code>/<code>stdout</code>/<code>stderr</code> et gestion avec <code>with</code>.</p>
+<div class="meta-row"><span class="chip">4 exercices</span><span class="chip">Python 3.10+</span><span class="chip">Fichiers</span><span class="chip">Exceptions</span><span class="chip">with</span></div>
+</section>
+<article class="doc-body">
+<aside class="essentials">
+<p class="essentials-title">En 30 secondes</p>
+<ul>
+<li><code>ex0</code> à <code>ex2</code> ouvrent et ferment les fichiers à la main : <code>open</code>, <code>try/except</code>, <code>close</code>. Le <code>with</code> est réservé à <code>ex3</code>.</li>
+<li><code>ex0</code> lit un fichier et affiche son contenu ; <code>ex1</code> ajoute <code>#</code> en fin de ligne et écrit le résultat ; <code>ex2</code> fait la même chose avec <code>sys.stdin</code>, <code>sys.stdout</code> et <code>sys.stderr</code>.</li>
+<li><code>ex3</code> regroupe tout dans <code>secure_archive(filename, action="read", content="") -&gt; tuple[bool, str]</code> avec le <code>with</code> obligatoire.</li>
+<li><code>OSError</code> couvre les erreurs d'ouverture et d'écriture ; <code>UnicodeError</code> peut survenir à la lecture d'un fichier non décodable en UTF-8.</li>
+<li>Chaque script se lance avec un chemin de fichier : <code>python3 ex0/ft_ancient_text.py &lt;fichier&gt;</code>.</li>
+</ul>
+</aside>
+<p>Le projet <strong>Data Archivist</strong> est le cinquième module Python du tronc commun. Il quitte les jeux de données en mémoire pour travailler avec de vrais fichiers : afficher une archive ancienne, la transformer, la sauvegarder, séparer les erreurs de la sortie normale et exposer une API sécurisée qui retourne un couple <code>(succès, message)</code>.</p>
+
+<h2 id="1-le-projet">1. Le projet</h2>
+<pre><code class="language-text">Python Module 04/
+├── ex0/ft_ancient_text.py
+├── ex1/ft_archive_creation.py
+├── ex2/ft_stream_management.py
+├── ex3/ft_vault_security.py
+└── test_python_04.sh</code></pre>
+<table>
+<thead><tr><th>Exercice</th><th>Notion</th><th>Livrable</th></tr></thead>
+<tbody>
+<tr><td><code>ex0</code></td><td><code>open</code>, <code>read</code>, <code>close</code></td><td>Afficher un fichier texte et gérer les erreurs d'ouverture/lecture.</td></tr>
+<tr><td><code>ex1</code></td><td><code>input()</code>, écriture</td><td>Transformer chaque ligne (<code>#</code> final) et sauvegarder dans un nouveau fichier.</td></tr>
+<tr><td><code>ex2</code></td><td><code>sys.stdin</code>, <code>stdout</code>, <code>stderr</code></td><td>Même programme sans <code>input()</code>, avec les erreurs sur <code>stderr</code>.</td></tr>
+<tr><td><code>ex3</code></td><td><code>with</code>, <code>secure_archive</code></td><td>API retournant <code>(bool, str)</code> et démo des cas de lecture/écriture.</td></tr>
+</tbody></table>
+<blockquote><p><strong>À retenir</strong> — Le sujet interdit le <code>with</code> dans <code>ex0</code> à <code>ex2</code> pour faire manipuler <code>open</code>, <code>close</code> et les chemins d'erreur à la main ; il l'exige dans <code>ex3</code>.</p></blockquote>
+
+<h2 id="2-lire-et-fermer-un-fichier">2. Lire et fermer un fichier</h2>
+<aside class="essentials">
+<p class="essentials-title">L'essentiel</p>
+<ul>
+<li><code>open(chemin, "r")</code> renvoie un objet fichier ; <code>read()</code> lit tout son contenu dans une <code>str</code>.</li>
+<li><code>OSError</code> est la famille des erreurs système : <code>FileNotFoundError</code>, <code>PermissionError</code>, <code>IsADirectoryError</code>.</li>
+<li><code>UnicodeError</code> signale un contenu impossible à décoder en mode texte (fichier binaire, mauvais encodage).</li>
+<li><code>close()</code> doit être appelé sur tous les chemins, y compris quand <code>read()</code> échoue.</li>
+</ul>
+</aside>
+<h3 id="ft_ancient_text"><code>ex0 · ft_ancient_text</code></h3>
+<p><strong>Rôle</strong> — Afficher le contenu brut du fichier passé en argument, entre deux séparateurs <code>---</code>, puis signaler sa fermeture.<span class="fn-cost">O(n)</span></p>
+<pre><code class="language-python">import sys
+import typing
+
+
+def main() -&gt; None:
+    if len(sys.argv) &lt; 2:
+        print(f"Usage: {sys.argv[0]} &lt;file&gt;")
+        return
+
+    filename: str = sys.argv[1]
+    print("=== Cyber Archives Recovery ===")
+    print(f"Accessing file '{filename}'")
+
+    try:
+        file: typing.IO[str] = open(filename, "r")
+    except OSError as error:
+        print(f"Error opening file '{filename}': {error}")
+        return
+
+    try:
+        content: str = file.read()
+    except (OSError, UnicodeError) as error:
+        file.close()
+        print(f"Error reading file '{filename}': {error}")
+        return
+    file.close()
+
+    print("---\n")
+    print(content)
+    print("---")
+    print(f"File '{filename}' closed.")
+
+
+if __name__ == "__main__":
+    main()</code></pre>
+<pre><code class="language-text">=== Cyber Archives Recovery ===
+Accessing file 'ancient_fragment.txt'
+---
+
+Hello
+world
+
+---
+File 'ancient_fragment.txt' closed.</code></pre>
+<table>
+<thead><tr><th>Mode</th><th>Effet</th><th>Erreur si absent</th></tr></thead>
+<tbody>
+<tr><td><code>"r"</code></td><td>Lecture seule.</td><td><code>FileNotFoundError</code> (une <code>OSError</code>).</td></tr>
+<tr><td><code>"w"</code></td><td>Écriture : crée ou tronque le fichier.</td><td>Crée le fichier s'il manque.</td></tr>
+<tr><td><code>"a"</code></td><td>Ajoute à la fin du fichier.</td><td>Crée le fichier s'il manque.</td></tr>
+</tbody></table>
+<blockquote><p><strong>Piège</strong> — Si <code>read()</code> échoue, le fichier est déjà ouvert : fermer avant de renvoyer évite une fuite de descripteur. À l'inverse, si <code>open()</code> échoue, il n'y a rien à fermer.</p></blockquote>
+
+<h2 id="3-transformer-et-sauvegarder">3. Transformer et sauvegarder</h2>
+<aside class="essentials">
+<p class="essentials-title">L'essentiel</p>
+<ul>
+<li><code>str.splitlines()</code> découpe en lignes sans conserver les <code>'\n'</code> ; <code>"\n".join(...)</code> recolle les morceaux.</li>
+<li>Le sujet demande d'ajouter <code>#</code> à la fin de chaque ligne ; un contenu vide reste vide.</li>
+<li>Un contenu qui se termine par <code>'\n'</code> doit conserver ce saut de ligne final.</li>
+<li><code>input()</code> renvoie une chaîne : <code>strip()</code> retire le saut de ligne et les espaces autour du nom.</li>
+</ul>
+</aside>
+<h3 id="ft_archive_creation"><code>ex1 · ft_archive_creation</code></h3>
+<p><strong>Rôle</strong> — Lire un fichier, afficher sa version transformée, demander un nom de sortie et écrire le résultat.<span class="fn-cost">O(n)</span></p>
+<h3 id="transform_data"><code>transform_data</code></h3>
+<pre><code class="language-python">def transform_data(content: str) -&gt; str:
+    if content == "":
+        return ""
+    lines: list[str] = content.splitlines()
+    transformed_lines: list[str] = []
+    for line in lines:
+        transformed_lines.append(line + "#")
+    transformed: str = "\n".join(transformed_lines)
+    if content.endswith("\n"):
+        transformed += "\n"
+    return transformed</code></pre>
+<p>Écriture manuelle du résultat (extrait de <code>ex1</code> et <code>ex2</code>) :</p>
+<pre><code class="language-python">    print(f"Saving data to '{new_filename}'")
+    try:
+        write_file: typing.IO[str] = open(new_filename, "w")
+    except OSError as error:
+        print(f"Error opening file '{new_filename}': {error}")
+        print("Data not saved.")
+        return
+
+    try:
+        write_file.write(transformed)
+    except OSError as error:
+        print(f"Error writing file '{new_filename}': {error}")
+        print("Data not saved.")
+        return
+    finally:
+        write_file.close()
+
+    print(f"Data saved in file '{new_filename}'.")</code></pre>
+<table>
+<thead><tr><th>Contenu d'origine</th><th>Résultat de <code>transform_data</code></th></tr></thead>
+<tbody>
+<tr><td><code>"a\nb\n"</code></td><td><code>"a#\nb#\n"</code></td></tr>
+<tr><td><code>"a\nb"</code></td><td><code>"a#\nb#"</code></td></tr>
+<tr><td><code>""</code></td><td><code>""</code></td></tr>
+</tbody></table>
+<blockquote><p><strong>Piège</strong> — Un nom de fichier vide annule la sauvegarde (<code>Not saving data.</code>). <code>open(nom, "w")</code> écrase un fichier existant : ne pas viser le fichier source sans précaution.</p></blockquote>
+
+<h2 id="4-flux-standard-stdin-stdout-stderr">4. Flux standard : stdin, stdout, stderr</h2>
+<aside class="essentials">
+<p class="essentials-title">L'essentiel</p>
+<ul>
+<li><code>sys.stdin.readline()</code> lit une ligne sur l'entrée standard ; elle garde le <code>'\n'</code> et renvoie <code>""</code> à la fin de l'entrée.</li>
+<li><code>sys.stdout.write(...)</code> puis <code>sys.stdout.flush()</code> affichent une invite sans saut de ligne immédiat.</li>
+<li><code>print(..., file=sys.stderr)</code> ou <code>sys.stderr.write(...)</code> écrivent sur le flux d'erreur.</li>
+<li>Séparer <code>stdout</code> et <code>stderr</code> permet de rediriger la sortie normale sans mélanger les erreurs.</li>
+</ul>
+</aside>
+<h3 id="ft_stream_management"><code>ex2 · ft_stream_management</code></h3>
+<p><strong>Rôle</strong> — Même programme que <code>ex1</code>, mais l'invite et la lecture du nom de fichier passent par <code>sys.stdout</code> et <code>sys.stdin</code>, et les erreurs par <code>sys.stderr</code>.<span class="fn-cost">O(n)</span></p>
+<pre><code class="language-python">    sys.stdout.write("Enter new file name (or empty): ")
+    sys.stdout.flush()
+    new_filename: str = sys.stdin.readline().strip()
+
+    if new_filename == "":
+        print("Not saving data.")
+        return</code></pre>
+<pre><code class="language-python">    try:
+        read_file: typing.IO[str] = open(filename, "r")
+    except OSError as error:
+        print(
+            f"[STDERR] Error opening file '{filename}': {error}",
+            file=sys.stderr,
+        )
+        return</code></pre>
+<table>
+<thead><tr><th>Flux</th><th>Accès</th><th>Usage dans le module</th></tr></thead>
+<tbody>
+<tr><td>Entrée</td><td><code>sys.stdin.readline()</code></td><td>Lire le nom du fichier de sauvegarde.</td></tr>
+<tr><td>Sortie normale</td><td><code>sys.stdout.write()</code>, <code>flush()</code></td><td>Afficher l'invite et les messages normaux.</td></tr>
+<tr><td>Erreurs</td><td><code>file=sys.stderr</code></td><td>Préfixer les erreurs par <code>[STDERR]</code>.</td></tr>
+</tbody></table>
+<blockquote><p><strong>Piège</strong> — <code>sys.stdin.readline()</code> conserve le <code>'\n'</code> : sans <code>strip()</code>, le nom de fichier contiendrait un saut de ligne. Contrairement à <code>input()</code>, elle ne lève pas <code>EOFError</code> à la fin de l'entrée : elle renvoie <code>""</code>.</p></blockquote>
+
+<h2 id="5-api-securisee-et-with">5. API sécurisée et <code>with</code></h2>
+<aside class="essentials">
+<p class="essentials-title">L'essentiel</p>
+<ul>
+<li><code>with open(...) as f:</code> ferme automatiquement le fichier à la sortie du bloc, même si une exception est levée.</li>
+<li><code>secure_archive(filename, action="read", content="")</code> renvoie toujours un <code>tuple[bool, str]</code>.</li>
+<li>Action <code>"read"</code> : <code>(True, contenu)</code> ou <code>(False, message)</code>.</li>
+<li>Action <code>"write"</code> : <code>(True, "Content successfully written to file")</code> ou <code>(False, message)</code>.</li>
+<li>Action inconnue : <code>(False, "Unknown action: ...")</code>.</li>
+</ul>
+</aside>
+<h3 id="ft_vault_security"><code>ex3 · ft_vault_security</code></h3>
+<p><strong>Rôle</strong> — Une fonction <code>secure_archive</code> qui encapsule lecture et écriture avec <code>with</code>, et une démo <code>main()</code> qui affiche plusieurs scénarios.<span class="fn-cost">O(n)</span></p>
+<h3 id="secure_archive"><code>secure_archive</code></h3>
+<pre><code class="language-python">def secure_archive(
+    filename: str,
+    action: str = "read",
+    content: str = "",
+) -&gt; tuple[bool, str]:
+    if action == "read":
+        try:
+            with open(filename, "r") as read_file:
+                data = read_file.read()
+            return True, data
+        except (OSError, UnicodeError) as error:
+            return False, str(error)
+
+    if action == "write":
+        try:
+            with open(filename, "w") as write_file:
+                write_file.write(content)
+            return True, "Content successfully written to file"
+        except (OSError, UnicodeError) as error:
+            return False, str(error)
+
+    return False, f"Unknown action: {action}"</code></pre>
+<pre><code class="language-text">=== Cyber Archives Security ===
+
+Using 'secure_archive' to read from a nonexistent file:
+(False, "[Errno 2] No such file or directory: '/not/existing/file'")
+
+Using 'secure_archive' to read from an inaccessible file:
+(False, "[Errno 2] No such file or directory: '/etc/master.passwd'")
+
+Using 'secure_archive' to read from a regular file:
+(True, 'vault data\n')
+
+Using 'secure_archive' to write previous content to a new file:
+(True, 'Content successfully written to file')</code></pre>
+<table>
+<thead><tr><th>Appel</th><th>Résultat attendu</th></tr></thead>
+<tbody>
+<tr><td><code>secure_archive("f.txt")</code></td><td><code>(True, contenu)</code> si lecture OK, sinon <code>(False, str(error))</code>.</td></tr>
+<tr><td><code>secure_archive("f.txt", "write", data)</code></td><td><code>(True, "Content successfully written to file")</code> ou <code>(False, str(error))</code>.</td></tr>
+<tr><td><code>secure_archive("f.txt", "delete")</code></td><td><code>(False, "Unknown action: delete")</code>.</td></tr>
+</tbody></table>
+<blockquote><p><strong>Piège</strong> — <code>with</code> ferme le fichier, mais ne rattrape pas l'exception : sans <code>try/except OSError</code>, une erreur remonte jusqu'à l'appelant au lieu de renvoyer <code>(False, ...)</code>. La démo de <code>main()</code> suppose un fichier <code>ancient_fragment.txt</code> présent dans <code>ex3/</code>.</p></blockquote>
+
+<h2 id="6-lancer-et-tester">6. Lancer et tester</h2>
+<p>Chaque script se lance depuis le dossier du module avec un fichier cible :</p>
+<pre><code class="language-sh">cd "TroncCommun/Python Module 04"
+python3 ex0/ft_ancient_text.py chemin/vers/fichier.txt
+python3 ex1/ft_archive_creation.py chemin/vers/fichier.txt
+python3 ex2/ft_stream_management.py chemin/vers/fichier.txt
+python3 ex3/ft_vault_security.py</code></pre>
+<p>Pour <code>ex1</code> et <code>ex2</code>, le nom du fichier de sortie est lu sur l'entrée standard :</p>
+<pre><code class="language-sh">printf 'nouveau.txt\n' | python3 ex1/ft_archive_creation.py ancient_fragment.txt</code></pre>
+<p>Le tester du module vérifie les sorties, les erreurs, les fichiers créés, les annotations et le respect des consignes :</p>
+<pre><code class="language-sh">cd "TroncCommun/Python Module 04"
+bash test_python_04.sh
+
+# seulement certains exercices
+bash test_python_04.sh 2 ex3</code></pre>
+<pre><code class="language-sh">python3 -m py_compile ex*/*.py
+python3 -m mypy ex*/*.py
+python3 -m flake8 ex*/*.py</code></pre>
+<ul>
+<li>Le script exige Python 3.10 ou plus récent et se lance depuis le dossier qui contient <code>ex0/</code>, <code>ex1/</code>, etc.</li>
+<li>Les fichiers de test sont créés dans <code>/tmp</code> ; chaque test tourne dans un processus séparé avec un délai de 10 secondes.</li>
+<li>Le tester vérifie explicitement l'absence de <code>with</code> dans <code>ex0</code>–<code>ex2</code> et sa présence dans <code>ex3</code>.</li>
+<li><code>mypy</code> et <code>flake8</code> sont optionnels ; le script les ignore s'ils ne sont pas installés.</li>
+</ul>
+
+<h2 id="7-pieges-et-limites">7. Pièges et limites</h2>
+<table>
+<thead><tr><th>Piège</th><th>Conséquence</th><th>Solution</th></tr></thead>
+<tbody>
+<tr><td>Oublier <code>close()</code> sur le chemin d'erreur de <code>read()</code></td><td>Descripteur non libéré</td><td>Fermer avant chaque <code>return</code>, ou utiliser <code>with</code> dans <code>ex3</code>.</td></tr>
+<tr><td>Utiliser <code>with</code> dans <code>ex0</code>–<code>ex2</code></td><td>Consigne du sujet non respectée</td><td>Gérer manuellement <code>open</code>/<code>except</code>/<code>close</code>.</td></tr>
+<tr><td>Ne capturer que <code>FileNotFoundError</code></td><td>Traceback sur dossier, permissions ou encodage</td><td>Capturer <code>OSError</code> et <code>UnicodeError</code>.</td></tr>
+<tr><td>Écrire dans un dossier inexistant</td><td><code>FileNotFoundError</code> à l'ouverture en <code>"w"</code></td><td>Afficher l'erreur et <code>Data not saved.</code>, ne pas annoncer la sauvegarde.</td></tr>
+<tr><td>Oublier <code>strip()</code> sur <code>sys.stdin.readline()</code></td><td>Nom de fichier terminé par <code>'\n'</code></td><td>Nettoyer la ligne avant de l'utiliser.</td></tr>
+<tr><td>Mélanger erreurs et sortie normale</td><td>Redirection <code>stdout</code> polluée</td><td>Écrire sur <code>sys.stderr</code> dans <code>ex2</code>.</td></tr>
+<tr><td>Ouvrir un fichier existant en <code>"w"</code></td><td>Écrasement silencieux du contenu</td><td>Choisir un autre nom ou faire une sauvegarde.</td></tr>
+</tbody></table>
+<blockquote><p><strong>Piège</strong> — Un fichier binaire en mode texte peut lever <code>UnicodeError</code> : le programme doit afficher un message propre et rendre la main, jamais laisser remonter un traceback.</p></blockquote>
+</article>
+<div class="page-next"><span>Projet suivant</span><a href="python_module_05_bis.html">Module 05 bis · The Codex <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></a></div>
+<footer class="site-footer"><p>Tronc commun — documentation des projets, compilée depuis le code source.</p><p><noscript><a href="index.html">Accueil</a> · <a href="notions.html">Notions C</a> · <a href="fonctions.html">Fonctions</a> · <a href="ft_printf.html">ft_printf</a> · <a href="get_next_line.html">get_next_line</a> · <a href="push_swap.html">push_swap</a> · <a href="python.html">Python</a> · <a href="python_module_00.html">Module 00</a> · <a href="python_module_01.html">Module 01</a> · <a href="python_module_02.html">Module 02</a> · <a href="python_module_03.html">Module 03</a> · <a href="python_module_04.html">Module 04</a> · <a href="python_module_05_bis.html">Module 05 bis</a> · <a href="quiz.html">Quiz</a></noscript><span data-auto-footer-links><!-- Rempli par assets/app.js --></span></p></footer>
+</main>
+</div>
+</div>
+<a class="back-to-top" href="#contenu" data-back-to-top hidden aria-label="Retour en haut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"></path><path d="m5 12 7-7 7 7"></path></svg></a>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

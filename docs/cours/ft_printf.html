@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ft_printf expliqué : va_list, parsing du format, conversions %c %s %p %d %i %u %x %X %%, code commenté, compilation et pièges.">
+<meta name="theme-color" content="#2563eb">
+<title>ft_printf — Tronc commun 42</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3E42%3C/text%3E%3C/svg%3E">
+<script>(function(){try{var t=localStorage.getItem("libft-theme");if(!t){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="printf">
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+<a class="brand" href="index.html"><span class="brand-mark">42</span><span class="brand-text"><strong>tronc commun</strong><small>cours &amp; référence</small></span></a>
+<button class="icon-btn sidebar-close" id="sidebar-close" type="button" aria-label="Fermer le menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+<nav class="nav-primary" aria-label="Navigation principale" data-auto-nav>
+<noscript>
+<a class="nav-link" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V21h14V9.5"></path><path d="M9 21v-6h6v6"></path></svg>Accueil</a>
+<p class="nav-label">Libft</p>
+<a class="nav-link" href="notions.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>Notions de C</a>
+<a class="nav-link" href="fonctions.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Les 43 fonctions</a>
+<p class="nav-label">ft_printf</p>
+<a class="nav-link active" href="ft_printf.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>Le projet ft_printf</a>
+<p class="nav-label">get_next_line</p>
+<a class="nav-link" href="get_next_line.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>Le projet get_next_line</a>
+<p class="nav-label">push_swap</p>
+<a class="nav-link" href="push_swap.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16V4"></path><path d="M7 4 3 8"></path><path d="M7 4l4 4"></path><path d="M17 8v12"></path><path d="M17 20l4-4"></path><path d="M17 20l-4-4"></path></svg>Le projet push_swap</a>
+<p class="nav-label">Python</p>
+<a class="nav-link" href="python.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V7a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4h-4a4 4 0 0 0-4 4v2a4 4 0 0 0 4 4h4"></path><circle cx="9" cy="6" r=".8"></circle><circle cx="15" cy="18" r=".8"></circle></svg>Notions de Python</a>
+<a class="nav-link" href="python_module_00.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V11"></path><path d="M12 11C12 7 9 4 5 4c0 4 3 7 7 7z"></path><path d="M12 11c0-4 3-7 7-7 0 4-3 7-7 7z"></path></svg>Module 00 · Growing Code</a>
+<a class="nav-link" href="python_module_01.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V8"></path><path d="M12 8 6 15h12z"></path><path d="M12 3 4 12h16z"></path></svg>Module 01 · Garden Classes</a>
+<a class="nav-link" href="python_module_02.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.2 7.5 8 9 4.8-1.5 8-4.5 8-9V6z"></path><path d="m9 12 2 2 4-4"></path></svg>Module 02 · Garden Guardian</a>
+<a class="nav-link" href="python_module_03.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5"></polygon></svg>Module 03 · Data Quest</a>
+<a class="nav-link" href="python_module_04.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"></rect><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9"></path><path d="M10 13h4"></path></svg>Module 04 · Data Archivist</a>
+<a class="nav-link" href="python_module_05_bis.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"></path><path d="M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"></path><path d="M7.5 15h9"></path></svg>Module 05 bis · The Codex</a>
+<p class="nav-label">Quiz</p>
+<a class="nav-link" href="quiz.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path></svg>Quiz</a>
+</noscript>
+<!-- Rempli par assets/app.js (SITE_PAGES). Ajouter une page = 1 ligne dans le JS. -->
+</nav>
+<div class="side-nav">
+<p class="side-label">ft_printf</p>
+<div class="side-nav-scroll">
+<ul class="side-list side-functions">
+<li class="side-group"><span class="side-group-title">Chapitres</span><ul>
+<li><a href="#1-le-projet">1. Le projet</a></li>
+<li><a href="#2-le-parcours-dun-appel">2. Parcours d'un appel</a></li>
+<li><a href="#3-les-conversions">3. Les conversions</a></li>
+<li><a href="#4-les-fonctions">4. Les fonctions</a></li>
+<li><a href="#5-compiler-et-tester">5. Compiler et tester</a></li>
+<li><a href="#6-complexite-et-limites">6. Complexité et limites</a></li>
+</ul></li>
+<li class="side-group"><span class="side-group-title">Fonctions</span><ul>
+<li><a href="#ft_printf"><code>ft_printf</code></a></li>
+<li><a href="#ft_print_format"><code>ft_print_format</code></a></li>
+<li><a href="#ft_put_next"><code>ft_put_next</code></a></li>
+<li><a href="#conversion"><code>conversion</code></a></li>
+<li><a href="#ft_print_char"><code>ft_print_char</code></a></li>
+<li><a href="#ft_print_str"><code>ft_print_str</code></a></li>
+<li><a href="#ft_print_nbr"><code>ft_print_nbr</code></a></li>
+<li><a href="#ft_nbrlen"><code>ft_nbrlen</code></a></li>
+<li><a href="#ft_putunbr"><code>ft_putunbr</code></a></li>
+<li><a href="#ft_puthex"><code>ft_puthex</code></a></li>
+<li><a href="#ft_putptr"><code>ft_putptr</code></a></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<div class="sidebar-footer"><span class="badge-42">42</span><span>Le Havre · Tronc commun</span></div></aside>
+<div class="sidebar-backdrop"></div>
+<div class="main">
+<header class="topbar"><div class="topbar-inner"><button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Ouvrir le menu" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"></path><path d="M4 12h16"></path><path d="M4 18h16"></path></svg></button><nav class="crumbs" aria-label="Fil d'Ariane"><a class="crumb-home" href="index.html" aria-label="Accueil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V21h14V9.5"></path><path d="M9 21v-6h6v6"></path></svg></a><span class="crumb-sep">/</span><span class="crumb-current">ft_printf</span></nav><div class="topbar-actions"><button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Changer de thème" title="Changer de thème"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="M4.9 4.9l1.4 1.4"></path><path d="M17.7 17.7l1.4 1.4"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="M4.9 19.1l1.4-1.4"></path><path d="M17.7 6.3l1.4-1.4"></path></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"></path></svg></button></div></div><div class="progress" aria-hidden="true"><span id="progress-bar"></span></div></header>
+<main class="content" id="contenu">
+<section class="page-hero">
+<p class="eyebrow">42 · Tronc commun · ft_printf</p>
+<h1>ft_printf</h1>
+<p class="lead">Réimplémenter <code>printf</code> : parcourir un format, lire les arguments avec <code>va_list</code> et écrire chaque conversion sur la sortie standard, en comptant exactement les octets produits.</p>
+<div class="meta-row"><span class="chip">9 conversions</span><span class="chip">Libft incluse</span><span class="chip">Aucune allocation</span><span class="chip">Norm 42</span></div>
+</section>
+<article class="doc-body">
+<aside class="essentials">
+<p class="essentials-title">En 30 secondes</p>
+<ul>
+<li><code>ft_printf</code> = parcourir le format, lire chaque argument avec <code>va_list</code>, écrire sur <code>fd 1</code>.</li>
+<li>Le retour = nombre d'octets écrits ; <code>-1</code> si conversion inconnue.</li>
+<li>Exemple : <code>ft_printf("Hello %s: %d\n", "42", 42)</code> → <code>Hello 42: 42</code>, retour <code>11</code>.</li>
+</ul>
+</aside>
+<p>Le projet reprend le contrat de <code>printf</code> pour les conversions obligatoires : sortie sur <code>fd 1</code>, valeur de retour égale au nombre de caractères écrits, et <code>-1</code> en cas de format invalide ou de conversion inconnue. La bibliothèque produite s'appelle <code>libftprintf.a</code> et embarque la Libft personnelle.</p>
+
+<aside class="essentials">
+<p class="essentials-title">L'essentiel</p>
+<ul>
+<li>Un seul parcours du format ; chaque conversion consomme exactement un argument.</li>
+<li><code>va_start</code> et <code>va_end</code> vont toujours par paire.</li>
+<li>Chaque helper renvoie le nombre d'octets écrits ; <code>ft_printf</code> les additionne.</li>
+<li>La Libft est archivée dans <code>libftprintf.a</code> : pas de <code>-lft</code> séparé à la liaison.</li>
+</ul>
+</aside>
+
+<h2 id="1-le-projet">1. Le projet</h2>
+<p>La bibliothèque ne fait aucune allocation : elle écrit directement avec les helpers de la Libft, eux-mêmes basés sur <code>write</code>. Cette contrainte supprime les chemins d'échec mémoire et garde le code court, ce qui aide à respecter la Norme.</p>
+
+<table>
+<thead><tr><th>Fichier</th><th>Rôle</th></tr></thead>
+<tbody>
+<tr><td><code>ft_printf.c</code></td><td>Point d'entrée, parcours du format et dispatch des conversions.</td></tr>
+<tr><td><code>ft_print_hex.c</code></td><td>Conversion hexadécimale récursive pour <code>%x</code> et <code>%X</code>.</td></tr>
+<tr><td><code>ft_print_ptr.c</code></td><td>Formatage des pointeurs pour <code>%p</code>, avec le cas <code>NULL</code>.</td></tr>
+<tr><td><code>ft_printf_utils.c</code></td><td>Helpers caractère, chaîne, entier signé, entier non signé et longueur.</td></tr>
+<tr><td><code>ft_printf.h</code></td><td>Prototypes publics et includes nécessaires.</td></tr>
+<tr><td><code>libft/</code></td><td>Libft personnelle, compilée dans la même archive.</td></tr>
+<tr><td><code>Makefile</code></td><td>Construit <code>libftprintf.a</code> avec les règles <code>all</code>, <code>clean</code>, <code>fclean</code> et <code>re</code>.</td></tr>
+</tbody></table>
+
+<blockquote><p><strong>À retenir</strong> — <code>ft_printf</code> ne tamponne rien : chaque caractère ou presque part directement dans un <code>write</code>. C'est simple et sans allocation, mais moins efficace qu'un <code>printf</code> bufferisé.</p></blockquote>
+
+<h2 id="2-le-parcours-dun-appel">2. Le parcours d'un appel</h2>
+<p>Un appel traverse quatre niveaux : le point d'entrée, la boucle de parcours, l'aiguillage sur le caractère courant, puis la conversion elle-même.</p>
+
+<pre><code class="language-text">ft_printf("Hello %s: %d\n", "42", 42)
+        │
+        ├─ "Hello "  → ft_putchar_fd, un caractère à la fois
+        ├─ %s        → ft_print_str("42")
+        ├─ ": "      → ft_putchar_fd
+        ├─ %d        → ft_print_nbr(42)
+        └─ "\n"      → ft_putchar_fd</code></pre>
+
+<h3 id="ft_printf"><code>ft_printf</code></h3>
+<p><strong>Rôle</strong> — Valide le format, initialise la liste d'arguments, délègue le parcours et garantit l'appel à <code>va_end</code>. Renvoie le nombre total de caractères écrits, ou <code>-1</code> si le format est <code>NULL</code> ou contient une conversion inconnue. <span class="fn-cost">O(L)</span></p>
+<pre><code class="language-c">int	ft_printf(const char *str, ...)
+{
+	va_list	ap;
+	int		len;
+
+	if (!str)
+		return (-1);
+	va_start(ap, str);
+	len = ft_print_format(str, &ap);
+	va_end(ap);
+	return (len);
+}</code></pre>
+<ul>
+<li><code>va_start</code> reçoit le dernier paramètre nommé, ici <code>str</code>.</li>
+<li><code>va_end</code> est appelé même si le parcours échoue : pas de retour anticipé après <code>va_start</code>.</li>
+<li><code>len</code> est un <code>int</code>, comme le retour de <code>printf</code>.</li>
+</ul>
+
+<h3 id="ft_print_format"><code>ft_print_format</code></h3>
+<p><strong>Rôle</strong> — Parcourt le format une seule fois avec un index, appelle <code>ft_put_next</code> à chaque position et accumule les octets écrits. S'arrête et renvoie <code>-1</code> dès qu'une conversion échoue. <span class="fn-cost">O(L)</span></p>
+<pre><code class="language-c">static int	ft_print_format(const char *str, va_list *ap)
+{
+	size_t	i;
+	int		len;
+	int		tmp;
+
+	i = 0;
+	len = 0;
+	while (str[i])
+	{
+		tmp = ft_put_next(str, &i, ap);
+		if (tmp &lt; 0)
+			return (-1);
+		len += tmp;
+		i++;
+	}
+	return (len);
+}</code></pre>
+<ul>
+<li>L'index est passé par adresse : <code>conversion</code> doit pouvoir avancer après le <code>%</code>.</li>
+<li>Un caractère ordinaire compte pour <code>1</code>, une conversion pour le nombre d'octets qu'elle produit.</li>
+</ul>
+
+<h3 id="ft_put_next"><code>ft_put_next</code></h3>
+<p><strong>Rôle</strong> — Traite la position courante : un <code>%</code> délègue à <code>conversion</code>, tout autre caractère est écrit tel quel et compte pour un octet. <span class="fn-cost">O(1)</span></p>
+<pre><code class="language-c">static int	ft_put_next(const char *str, size_t *i, va_list *ap)
+{
+	if (str[*i] == '%')
+		return (conversion(str, i, ap));
+	ft_putchar_fd(str[*i], 1);
+	return (1);
+}</code></pre>
+
+<h3 id="conversion"><code>conversion</code></h3>
+<p><strong>Rôle</strong> — Avance après le <code>%</code>, lit le spécificateur et récupère l'argument avec le type attendu par <code>va_arg</code>. Renvoie le nombre d'octets écrits, ou <code>-1</code> si le spécificateur n'est pas supporté. <span class="fn-cost">O(1) + coût du helper</span></p>
+<pre><code class="language-c">static int	conversion(const char *str, size_t *i, va_list *ap)
+{
+	(*i)++;
+	if (str[*i] == 'c')
+		return ((int) ft_print_char((char) va_arg(*ap, int)));
+	if (str[*i] == 's')
+		return ((int) ft_print_str(va_arg(*ap, char *)));
+	if (str[*i] == 'd' || str[*i] == 'i')
+		return ((int) ft_print_nbr(va_arg(*ap, int)));
+	if (str[*i] == 'u')
+		return ((int) ft_putunbr(va_arg(*ap, unsigned int)));
+	if (str[*i] == 'x' || str[*i] == 'X')
+		return ((int) ft_puthex(va_arg(*ap, unsigned int), str[*i]));
+	if (str[*i] == 'p')
+		return ((int) ft_putptr(va_arg(*ap, void *)));
+	if (str[*i] == '%')
+		return ((int) ft_print_char('%'));
+	return (-1);
+}</code></pre>
+<blockquote><p><strong>Piège</strong> — le type donné à <code>va_arg</code> doit correspondre au type réellement passé, après les promotions par défaut. <code>%c</code> se lit donc en <code>int</code>, pas en <code>char</code>.</p></blockquote>
+
+<h2 id="3-les-conversions">3. Les conversions</h2>
+<p>Neuf spécificateurs sont pris en charge. Les autres renvoient <code>-1</code> : <code>ft_printf</code> s'arrête alors, contrairement au <code>printf</code> de la libc qui afficherait le spécificateur inconnu.</p>
+<table>
+<thead><tr><th>Spécificateur</th><th>Type attendu</th><th>Sortie</th><th>Exemple</th></tr></thead>
+<tbody>
+<tr><td><code>%c</code></td><td><code>int</code> (converti en <code>char</code>)</td><td>un caractère</td><td><code>'A'</code></td></tr>
+<tr><td><code>%s</code></td><td><code>char *</code></td><td>la chaîne ; <code>NULL</code> devient <code>(null)</code></td><td><code>"42"</code></td></tr>
+<tr><td><code>%p</code></td><td><code>void *</code></td><td><code>0x</code> + hexadécimal minuscule ; <code>NULL</code> devient <code>(nil)</code></td><td><code>0x7ffd...</code></td></tr>
+<tr><td><code>%d</code></td><td><code>int</code></td><td>entier décimal signé</td><td><code>-42</code></td></tr>
+<tr><td><code>%i</code></td><td><code>int</code></td><td>même sortie que <code>%d</code></td><td><code>42</code></td></tr>
+<tr><td><code>%u</code></td><td><code>unsigned int</code></td><td>entier décimal non signé</td><td><code>4294967295</code></td></tr>
+<tr><td><code>%x</code></td><td><code>unsigned int</code></td><td>hexadécimal minuscule</td><td><code>ff</code></td></tr>
+<tr><td><code>%X</code></td><td><code>unsigned int</code></td><td>hexadécimal majuscule</td><td><code>FF</code></td></tr>
+<tr><td><code>%%</code></td><td>aucun argument</td><td>un <code>%</code> littéral</td><td><code>%</code></td></tr>
+</tbody></table>
+<pre><code class="language-c">ft_printf("%c|%s|%d|%i|%u|%x|%X|%p|%%\n",
+	'A', "42", -42, 42, 42u, 255u, 255u, (void *)0);
+/* A|42|-42|42|42|ff|FF|(nil)|% */</code></pre>
+<ul>
+<li><code>%d</code> et <code>%i</code> sont volontairement identiques ici : la distinction n'existe que pour l'entrée avec <code>scanf</code>.</li>
+<li><code>%x</code> et <code>%X</code> choisissent l'alphabet dans <code>"0123456789abcdef"</code> ou <code>"0123456789ABCDEF"</code>.</li>
+<li><code>%p</code> convertit le pointeur en <code>uintptr_t</code> avant la récursion hexadécimale.</li>
+</ul>
+
+<h2 id="4-les-fonctions">4. Les fonctions</h2>
+<p>Les helpers ci-dessous écrivent sur <code>fd 1</code>, sauf <code>ft_nbrlen</code> qui ne fait que mesurer. Ceux qui écrivent renvoient le nombre d'octets produits ; les conversions numériques reposent sur la même idée : écrire d'abord le quotient, puis le chiffre courant.</p>
+
+<section class="function-card" data-group="P">
+<h3 id="ft_print_char"><code>ft_print_char</code><span class="family-badge">Caractère</span></h3>
+<p><strong>Rôle</strong> — Écrit un octet, le caractère <code>c</code>, sur la sortie standard et renvoie <code>1</code>. <span class="fn-cost">O(1)</span></p>
+<pre><code class="language-c">size_t	ft_print_char(char c)
+{
+	ft_putchar_fd(c, 1);
+	return (1);
+}</code></pre>
+<p><strong>Exemple</strong> — <code>ft_print_char('A')</code> → <code>A</code>, retour <code>1</code>.</p>
+<ul><li>Utilisé pour <code>%c</code> et pour le <code>%</code> littéral de <code>%%</code>.</li></ul>
+</section>
+
+<section class="function-card" data-group="P">
+<h3 id="ft_print_str"><code>ft_print_str</code><span class="family-badge">Chaîne</span></h3>
+<p><strong>Rôle</strong> — Écrit la chaîne <code>s</code> sur la sortie standard, sans son <code>'\0'</code>, et renvoie sa longueur. Une chaîne <code>NULL</code> est remplacée par <code>"(null)"</code>. <span class="fn-cost">O(n)</span></p>
+<pre><code class="language-c">size_t	ft_print_str(char *s)
+{
+	if (!s)
+		s = "(null)";
+	ft_putstr_fd(s, 1);
+	return (ft_strlen(s));
+}</code></pre>
+<p><strong>Exemple</strong> — <code>ft_print_str("42")</code> → <code>42</code>, retour <code>2</code> · <code>ft_print_str(NULL)</code> → <code>(null)</code>, retour <code>6</code>.</p>
+<ul><li>Le retour est calculé après le remplacement : la longueur correspond bien à ce qui a été écrit.</li></ul>
+</section>
+
+<section class="function-card" data-group="P">
+<h3 id="ft_print_nbr"><code>ft_print_nbr</code><span class="family-badge">Entier signé</span></h3>
+<p><strong>Rôle</strong> — Écrit <code>n</code> en décimal avec <code>ft_putnbr_fd</code>, puis renvoie le nombre de caractères via <code>ft_nbrlen</code>. <span class="fn-cost">O(log n)</span></p>
+<pre><code class="language-c">size_t	ft_print_nbr(int n)
+{
+	ft_putnbr_fd(n, 1);
+	return (ft_nbrlen(n));
+}</code></pre>
+<p><strong>Exemple</strong> — <code>ft_print_nbr(-42)</code> → <code>-42</code>, retour <code>3</code> · <code>ft_print_nbr(INT_MIN)</code> → <code>-2147483648</code>, retour <code>11</code>.</p>
+<ul><li><code>ft_putnbr_fd</code> ne renvoie rien : la longueur est mesurée séparément.</li></ul>
+</section>
+
+<section class="function-card" data-group="P">
+<h3 id="ft_nbrlen"><code>ft_nbrlen</code><span class="family-badge">Mesure</span></h3>
+<p><strong>Rôle</strong> — Renvoie le nombre de caractères nécessaires pour écrire <code>n</code> en décimal, signe compris. Ne nie jamais <code>n</code> : <code>INT_MIN</code> ne déborde donc pas. <span class="fn-cost">O(log n)</span></p>
+<pre><code class="language-c">size_t	ft_nbrlen(int n)
+{
+	size_t	len;
+
+	len = 1;
+	if (n &lt; 0)
+		len++;
+	while (n &lt;= -10 || n &gt;= 10)
+	{
+		n /= 10;
+		len++;
+	}
+	return (len);
+}</code></pre>
+<p><strong>Exemple</strong> — <code>ft_nbrlen(0)</code> → <code>1</code> · <code>ft_nbrlen(-42)</code> → <code>3</code> · <code>ft_nbrlen(INT_MIN)</code> → <code>11</code>.</p>
+<ul><li>La comparaison <code>n &lt;= -10 || n &gt;= 10</code> évite <code>-INT_MIN</code>, qui est un comportement indéfini.</li></ul>
+</section>
+
+<section class="function-card" data-group="P">
+<h3 id="ft_putunbr"><code>ft_putunbr</code><span class="family-badge">Entier non signé</span></h3>
+<p><strong>Rôle</strong> — Écrit <code>n</code> en décimal non signé, chiffre par chiffre, et renvoie le nombre d'octets écrits. <span class="fn-cost">O(log n)</span></p>
+<pre><code class="language-c">size_t	ft_putunbr(unsigned int n)
+{
+	size_t	len;
+
+	len = 0;
+	if (n &gt;= 10)
+		len += ft_putunbr(n / 10);
+	ft_putchar_fd('0' + (n % 10), 1);
+	return (len + 1);
+}</code></pre>
+<p><strong>Exemple</strong> — <code>ft_putunbr(42u)</code> → <code>42</code>, retour <code>2</code> · <code>ft_putunbr(UINT_MAX)</code> → <code>4294967295</code>, retour <code>10</code>.</p>
+<ul><li>La récursion écrit les chiffres de gauche à droite : quotient d'abord, unité ensuite.</li><li>La profondeur est bornée par 10 chiffres.</li></ul>
+</section>
+
+<section class="function-card" data-group="P">
+<h3 id="ft_puthex"><code>ft_puthex</code><span class="family-badge">Hexadécimal</span></h3>
+<p><strong>Rôle</strong> — Écrit <code>n</code> en base 16 avec l'alphabet minuscule pour <code>'x'</code> et majuscule pour <code>'X'</code>. Renvoie le nombre de caractères écrits. <span class="fn-cost">O(log n)</span></p>
+<pre><code class="language-c">size_t	ft_puthex(unsigned int n, char format)
+{
+	char	*base;
+	size_t	len;
+
+	len = 0;
+	if (format == 'x')
+		base = "0123456789abcdef";
+	else
+		base = "0123456789ABCDEF";
+	if (n &gt;= 16)
+		len += ft_puthex(n / 16, format);
+	ft_putchar_fd(base[n % 16], 1);
+	len++;
+	return (len);
+}</code></pre>
+<p><strong>Exemple</strong> — <code>ft_puthex(255u, 'x')</code> → <code>ff</code> · <code>ft_puthex(255u, 'X')</code> → <code>FF</code>.</p>
+<ul><li><code>base[n % 16]</code> transforme un reste en caractère sans table numérique séparée.</li></ul>
+</section>
+
+<section class="function-card" data-group="P">
+<h3 id="ft_putptr"><code>ft_putptr</code><span class="family-badge">Pointeur</span></h3>
+<p><strong>Rôle</strong> — Écrit une adresse au format <code>0x</code> suivi de l'hexadécimal minuscule. Un pointeur <code>NULL</code> est écrit <code>(nil)</code>. Renvoie le nombre d'octets écrits. <span class="fn-cost">O(log ptr)</span></p>
+<pre><code class="language-c">static size_t	ft_puthex_ptr(uintptr_t n)
+{
+	char	*base;
+	size_t	len;
+
+	base = "0123456789abcdef";
+	len = 0;
+	if (n &gt;= 16)
+		len += ft_puthex_ptr(n / 16);
+	ft_putchar_fd(base[n % 16], 1);
+	return (len + 1);
+}
+
+size_t	ft_putptr(void *ptr)
+{
+	size_t	len;
+
+	if (!ptr)
+	{
+		ft_putstr_fd("(nil)", 1);
+		return (5);
+	}
+	ft_putstr_fd("0x", 1);
+	len = ft_puthex_ptr((uintptr_t)ptr);
+	return (len + 2);
+}</code></pre>
+<p><strong>Exemple</strong> — <code>ft_putptr((void *)0)</code> → <code>(nil)</code>, retour <code>5</code> · <code>ft_putptr(&amp;x)</code> → <code>0x7ffd...</code>.</p>
+<ul><li>Le cast en <code>uintptr_t</code> donne un entier assez large pour contenir l'adresse.</li><li>Le préfixe <code>0x</code> et les deux caractères ajoutés expliquent le <code>+ 2</code>.</li></ul>
+</section>
+
+<h2 id="5-compiler-et-tester">5. Compiler et tester</h2>
+<p>La bibliothèque se construit depuis le dossier du projet. Les sources de la Libft sont listées dans le <code>Makefile</code> et archivées avec celles de <code>ft_printf</code>.</p>
+<pre><code class="language-sh">cd TroncCommun/ft_printf
+make</code></pre>
+<p>Le <code>Makefile</code> expose les règles attendues :</p>
+<table>
+<thead><tr><th>Règle</th><th>Effet</th></tr></thead>
+<tbody>
+<tr><td><code>all</code></td><td>Construit <code>libftprintf.a</code>.</td></tr>
+<tr><td><code>clean</code></td><td>Supprime les fichiers objets.</td></tr>
+<tr><td><code>fclean</code></td><td>Supprime les objets et <code>libftprintf.a</code>.</td></tr>
+<tr><td><code>re</code></td><td>Relance <code>fclean</code> puis <code>all</code>.</td></tr>
+</tbody></table>
+<p><strong>Utilisation</strong> — inclure le header et lier l'archive. Exemple de <code>main.c</code> :</p>
+<pre><code class="language-c">#include "ft_printf.h"
+
+int	main(void)
+{
+	int	len;
+
+	len = ft_printf("Hello %s: %d %i %u %x %X %c %% null=%p\n",
+			"42", -42, 42, 42u, 255u, 255u, '!', (void *)0);
+	ft_printf("returned=%d\n", len);
+	return (0);
+}</code></pre>
+<pre><code class="language-sh">cc -Wall -Wextra -Werror -I. main.c -L. -lftprintf -o demo
+./demo</code></pre>
+<pre><code class="language-text">Hello 42: -42 42 42 ff FF ! % null=(nil)
+returned=41</code></pre>
+<p><strong>Vérifications</strong> — la Norme, les warnings et l'absence de fuites :</p>
+<pre><code class="language-sh">norminette *.c *.h libft/*.c libft/*.h
+bash test_ft_printf.sh
+valgrind --leak-check=full --show-leak-kinds=all ./demo</code></pre>
+<ul>
+<li>Le testeur local compare chaque conversion au <code>printf</code> de la libc, sur la sortie <strong>et</strong> la valeur de retour.</li>
+<li>Il couvre aussi les cas limites : <code>NULL</code>, <code>INT_MIN</code>, <code>UINT_MAX</code>, zéro et les conversions mélangées.</li>
+<li>Les bonus (largeur, précision, flags) ne font pas partie de cette implémentation.</li>
+</ul>
+
+<h2 id="6-complexite-et-limites">6. Complexité et limites</h2>
+<p>Soit <code>L</code> la longueur du format et <code>d</code> le nombre de chiffres d'une valeur convertie.</p>
+<table>
+<thead><tr><th>Étape</th><th>Coût</th></tr></thead>
+<tbody>
+<tr><td>Parcours du format</td><td><code>O(L)</code> en temps</td></tr>
+<tr><td>Conversion d'un nombre</td><td><code>O(d)</code>, soit <code>O(log n)</code></td></tr>
+<tr><td>Total</td><td><code>O(L + Σd)</code></td></tr>
+<tr><td>Mémoire auxiliaire</td><td><code>O(1)</code>, plus la pile de récursion <code>O(d)</code></td></tr>
+</tbody></table>
+<p><strong>Limites assumées</strong></p>
+<ul>
+<li>Sortie uniquement sur <code>fd 1</code>, comme <code>printf</code> ; pas de version <code>fd</code> ni de buffer.</li>
+<li>Pas de largeur, précision ni flags ; seules les conversions obligatoires sont gérées.</li>
+<li>Le retour est un <code>int</code> : aucun contrôle de débordement sur une sortie énorme.</li>
+<li>Une conversion inconnue renvoie <code>-1</code> et interrompt le parcours.</li>
+<li>Le retour de <code>write</code> n'est pas vérifié : une écriture partielle n'est pas signalée.</li>
+</ul>
+<blockquote><p><strong>Piège</strong> — <code>%u</code>, <code>%x</code> et <code>%X</code> attendent un <code>unsigned int</code>. Passer un <code>int</code> négatif est autorisé par la conversion implicite, mais lire un <code>int</code> avec <code>va_arg(*ap, unsigned int)</code> n'est pas correct si le type réel diffère.</p></blockquote>
+<blockquote><p><strong>Piège</strong> — <code>%p</code> attend un <code>void *</code>. Passer un <code>char *</code> fonctionne après conversion, mais passer un entier est un comportement indéfini.</p></blockquote>
+<blockquote><p><strong>Bonne pratique</strong> — tester chaque couple format/valeur contre <code>printf</code>, y compris <code>NULL</code>, <code>0</code>, <code>INT_MIN</code> et <code>UINT_MAX</code>, et comparer la valeur de retour, pas seulement le texte affiché.</p></blockquote>
+</article>
+<div class="page-next"><span>Projet suivant</span><a href="get_next_line.html">Lire get_next_line <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></a></div>
+<footer class="site-footer"><p>ft_printf — documentation du projet, compilée depuis le code source.</p><p><noscript><a href="index.html">Accueil</a> · <a href="notions.html">Notions</a> · <a href="fonctions.html">Fonctions</a> · <a href="ft_printf.html">ft_printf</a> · <a href="get_next_line.html">get_next_line</a> · <a href="push_swap.html">push_swap</a> · <a href="python.html">Python</a> · <a href="python_module_00.html">Module 00</a> · <a href="python_module_01.html">Module 01</a> · <a href="python_module_02.html">Module 02</a> · <a href="python_module_03.html">Module 03</a> · <a href="python_module_04.html">Module 04</a> · <a href="python_module_05_bis.html">Module 05 bis</a> · <a href="quiz.html">Quiz</a></noscript><span data-auto-footer-links><!-- Rempli par assets/app.js --></span></p></footer>
+</main>
+</div>
+</div>
+<a class="back-to-top" href="#contenu" data-back-to-top hidden aria-label="Retour en haut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"></path><path d="m5 12 7-7 7 7"></path></svg></a>
+<script src="assets/app.js" defer></script>
+</body>
+</html>
