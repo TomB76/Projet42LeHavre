@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Python Module 00 — Growing Code : les 8 exercices du module, fonctions, input, conditions, boucles, récursivité et type hints, avec le code réel et le helper main.py.">
+<meta name="theme-color" content="#2563eb">
+<title>Python Module 00 · Growing Code — Tronc commun 42</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3E42%3C/text%3E%3C/svg%3E">
+<script>(function(){try{var t=localStorage.getItem("libft-theme");if(!t){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="python00">
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+<a class="brand" href="index.html"><span class="brand-mark">42</span><span class="brand-text"><strong>tronc commun</strong><small>cours &amp; référence</small></span></a>
+<button class="icon-btn sidebar-close" id="sidebar-close" type="button" aria-label="Fermer le menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+<nav class="nav-primary" aria-label="Navigation principale" data-auto-nav>
+<noscript>
+<a class="nav-link" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V21h14V9.5"></path><path d="M9 21v-6h6v6"></path></svg>Accueil</a>
+<p class="nav-label">Libft</p>
+<a class="nav-link" href="notions.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>Notions de C</a>
+<a class="nav-link" href="fonctions.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Les 43 fonctions</a>
+<p class="nav-label">ft_printf</p>
+<a class="nav-link" href="ft_printf.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>Le projet ft_printf</a>
+<p class="nav-label">get_next_line</p>
+<a class="nav-link" href="get_next_line.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>Le projet get_next_line</a>
+<p class="nav-label">push_swap</p>
+<a class="nav-link" href="push_swap.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16V4"></path><path d="M7 4 3 8"></path><path d="M7 4l4 4"></path><path d="M17 8v12"></path><path d="M17 20l4-4"></path><path d="M17 20l-4-4"></path></svg>Le projet push_swap</a>
+<p class="nav-label">Python</p>
+<a class="nav-link" href="python.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V7a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4h-4a4 4 0 0 0-4 4v2a4 4 0 0 0 4 4h4"></path><circle cx="9" cy="6" r=".8"></circle><circle cx="15" cy="18" r=".8"></circle></svg>Notions de Python</a>
+<a class="nav-link active" href="python_module_00.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V11"></path><path d="M12 11C12 7 9 4 5 4c0 4 3 7 7 7z"></path><path d="M12 11c0-4 3-7 7-7 0 4-3 7-7 7z"></path></svg>Module 00 · Growing Code</a>
+<a class="nav-link" href="python_module_01.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V8"></path><path d="M12 8 6 15h12z"></path><path d="M12 3 4 12h16z"></path></svg>Module 01 · Garden Classes</a>
+<a class="nav-link" href="python_module_02.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.2 7.5 8 9 4.8-1.5 8-4.5 8-9V6z"></path><path d="m9 12 2 2 4-4"></path></svg>Module 02 · Garden Guardian</a>
+<a class="nav-link" href="python_module_03.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5"></polygon></svg>Module 03 · Data Quest</a>
+<a class="nav-link" href="python_module_04.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"></rect><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9"></path><path d="M10 13h4"></path></svg>Module 04 · Data Archivist</a>
+<a class="nav-link" href="python_module_05_bis.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"></path><path d="M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"></path><path d="M7.5 15h9"></path></svg>Module 05 bis · The Codex</a>
+<p class="nav-label">Quiz</p>
+<a class="nav-link" href="quiz.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path></svg>Quiz</a>
+</noscript>
+<!-- Rempli par assets/app.js (SITE_PAGES). Ajouter une page = 1 ligne dans le JS. -->
+</nav>
+<div class="side-nav">
+<p class="side-label">Module 00</p>
+<div class="side-nav-scroll">
+<ul class="side-list side-functions">
+<li class="side-group"><span class="side-group-title">Chapitres</span><ul>
+<li><a href="#1-le-projet">1. Le projet</a></li>
+<li><a href="#2-les-exercices">2. Les exercices</a></li>
+<li><a href="#3-le-helper-mainpy">3. Le helper main.py</a></li>
+<li><a href="#4-lancer-et-tester">4. Lancer et tester</a></li>
+<li><a href="#5-pieges-et-limites">5. Pièges et limites</a></li>
+</ul></li>
+<li class="side-group"><span class="side-group-title">Exercices</span><ul>
+<li><a href="#ft_hello_garden"><code>ft_hello_garden</code></a></li>
+<li><a href="#ft_garden_name"><code>ft_garden_name</code></a></li>
+<li><a href="#ft_plot_area"><code>ft_plot_area</code></a></li>
+<li><a href="#ft_harvest_total"><code>ft_harvest_total</code></a></li>
+<li><a href="#ft_plant_age"><code>ft_plant_age</code></a></li>
+<li><a href="#ft_water_reminder"><code>ft_water_reminder</code></a></li>
+<li><a href="#ft_count_harvest_iterative"><code>ft_count_harvest_iterative</code></a></li>
+<li><a href="#ft_count_harvest_recursive"><code>ft_count_harvest_recursive</code></a></li>
+<li><a href="#ft_seed_inventory"><code>ft_seed_inventory</code></a></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<div class="sidebar-footer"><span class="badge-42">42</span><span>Le Havre · Tronc commun</span></div></aside>
+<div class="sidebar-backdrop"></div>
+<div class="main">
+<header class="topbar"><div class="topbar-inner"><button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Ouvrir le menu" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"></path><path d="M4 12h16"></path><path d="M4 18h16"></path></svg></button><nav class="crumbs" aria-label="Fil d'Ariane"><a class="crumb-home" href="index.html" aria-label="Accueil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V21h14V9.5"></path><path d="M9 21v-6h6v6"></path></svg></a><span class="crumb-sep">/</span><span class="crumb-current">Python Module 00</span></nav><div class="topbar-actions"><button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Changer de thème" title="Changer de thème"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="M4.9 4.9l1.4 1.4"></path><path d="M17.7 17.7l1.4 1.4"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="M4.9 19.1l1.4-1.4"></path><path d="M17.7 6.3l1.4-1.4"></path></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"></path></svg></button></div></div><div class="progress" aria-hidden="true"><span id="progress-bar"></span></div></header>
+<main class="content" id="contenu">
+<section class="page-hero">
+<p class="eyebrow">Python · Module 00 · Projet</p>
+<h1>Growing Code</h1>
+<p class="lead">Huit exercices pour passer du premier <code>print</code> aux fonctions annotées : entrées, conditions, boucles, récursivité et type hints.</p>
+<div class="meta-row"><span class="chip">8 exercices</span><span class="chip">Python 3.10+</span><span class="chip">Entrées/sorties</span><span class="chip">Fonctions et récursivité</span></div>
+</section>
+<article class="doc-body">
+<aside class="essentials">
+<p class="essentials-title">En 30 secondes</p>
+<ul>
+<li>Chaque exercice est une fonction <code>ft_...</code> dans son dossier <code>exN/</code>.</li>
+<li>Le helper <code>main.py</code> importe le fichier et appelle la fonction du même nom.</li>
+<li>Les fichiers ne s'exécutent pas seuls : lancer le helper depuis le dossier de l'exercice.</li>
+<li>Le module 00 n'utilise que des fonctions : les classes arrivent au module 01.</li>
+</ul>
+</aside>
+<p>Le projet <strong>Growing Code</strong> est le premier module Python du tronc commun. Il couvre les bases du langage à travers un thème unique, le jardin : afficher un message, lire une entrée, calculer une aire, additionner une récolte, tester un âge, compter des jours et inventorier des graines.</p>
+
+<h2 id="1-le-projet">1. Le projet</h2>
+<p>Le module est un dossier de huit exercices indépendants. Le fichier <code>main.py</code> sert de lanceur : il importe l'exercice choisi et appelle sa fonction. Le sujet impose un fichier par exercice et une fonction portant exactement le nom du fichier, sans <code>.py</code>.</p>
+<pre><code class="language-text">Python Module 00/
+├── main.py
+├── ex0/ft_hello_garden.py
+├── ex1/ft_garden_name.py
+├── ex2/ft_plot_area.py
+├── ex3/ft_harvest_total.py
+├── ex4/ft_plant_age.py
+├── ex5/ft_water_reminder.py
+├── ex6/ft_count_harvest_iterative.py
+├── ex6/ft_count_harvest_recursive.py
+└── ex7/ft_seed_inventory.py</code></pre>
+<table>
+<thead><tr><th>Fichier</th><th>Rôle</th></tr></thead>
+<tbody>
+<tr><td><code>main.py</code></td><td>Helper interactif : importe l'exercice et appelle sa fonction.</td></tr>
+<tr><td><code>ex0/ft_hello_garden.py</code></td><td>Première fonction, premier <code>print</code>.</td></tr>
+<tr><td><code>ex1/ft_garden_name.py</code></td><td>Lecture d'une chaîne avec <code>input</code>.</td></tr>
+<tr><td><code>ex2/ft_plot_area.py</code></td><td>Conversion en <code>int</code> et multiplication.</td></tr>
+<tr><td><code>ex3/ft_harvest_total.py</code></td><td>Addition de trois récoltes.</td></tr>
+<tr><td><code>ex4/ft_plant_age.py</code></td><td>Comparaison et <code>if/else</code>.</td></tr>
+<tr><td><code>ex5/ft_water_reminder.py</code></td><td>Deuxième condition simple.</td></tr>
+<tr><td><code>ex6/</code></td><td>Même comptage en version itérative et récursive.</td></tr>
+<tr><td><code>ex7/ft_seed_inventory.py</code></td><td>Type hints, <code>if/elif/else</code> et chaîne formatée.</td></tr>
+</tbody></table>
+<blockquote><p><strong>Piège</strong> — Les fichiers d'exercice ne contiennent qu'une définition de fonction. Les lancer directement avec <code>python3 ft_hello_garden.py</code> n'affiche rien : c'est <code>main.py</code> qui les importe et les appelle.</p></blockquote>
+
+<h2 id="2-les-exercices">2. Les exercices</h2>
+<p>Les extraits ci-dessous sont le code réel du dépôt. Les sorties correspondent à des entrées valides ; les exercices interactifs attendent les valeurs au clavier.</p>
+
+<h3 id="ft_hello_garden"><code>ft_hello_garden</code></h3>
+<p><strong>Rôle</strong> — Afficher le message d'accueil. C'est le plus petit programme possible : une fonction, un <code>print</code>, aucun paramètre.<span class="fn-cost">O(1)</span></p>
+<pre><code class="language-python">def ft_hello_garden():
+    print("Hello, Garden Community!")</code></pre>
+<pre><code class="language-text">Hello, Garden Community!</code></pre>
+<ul>
+<li>La fonction ne renvoie rien : elle renvoie <code>None</code>, ce qui est acceptable ici.</li>
+<li>Le nom du fichier et celui de la fonction doivent être identiques.</li>
+</ul>
+
+<h3 id="ft_garden_name"><code>ft_garden_name</code></h3>
+<p><strong>Rôle</strong> — Lire le nom du jardin et afficher deux lignes de statut.<span class="fn-cost">O(1)</span></p>
+<pre><code class="language-python">def ft_garden_name():
+    input_garden_name = input("Enter garden name: ")
+    print("Garden:", input_garden_name)
+    print("Status: Growing well!")</code></pre>
+<pre><code class="language-text">Enter garden name: Rose Garden
+Garden: Rose Garden
+Status: Growing well!</code></pre>
+<ul>
+<li><code>input</code> affiche son prompt puis renvoie la ligne saisie sous forme de <code>str</code>.</li>
+<li><code>print</code> sépare ses arguments par une espace et ajoute un saut de ligne.</li>
+</ul>
+
+<h3 id="ft_plot_area"><code>ft_plot_area</code></h3>
+<p><strong>Rôle</strong> — Calculer l'aire d'une parcelle rectangulaire à partir de deux entiers.<span class="fn-cost">O(1)</span></p>
+<pre><code class="language-python">def ft_plot_area():
+    lenght = int(input("Enter length: "))
+    width = int(input("Enter width: "))
+    result = lenght * width
+    print("Plot area:", result)</code></pre>
+<pre><code class="language-text">Enter length: 4
+Enter width: 5
+Plot area: 20</code></pre>
+<ul>
+<li>Sans <code>int()</code>, <code>input</code> renverrait deux chaînes et <code>*</code> répéterait le texte.</li>
+<li>La variable s'appelle <code>lenght</code> dans le code : l'orthographe n'a pas d'effet, mais un nom clair vaut mieux.</li>
+</ul>
+
+<h3 id="ft_harvest_total"><code>ft_harvest_total</code></h3>
+<p><strong>Rôle</strong> — Additionner trois quantités de récolte.<span class="fn-cost">O(1)</span></p>
+<pre><code class="language-python">def ft_harvest_total():
+    day1 = int(input("Day 1 harvest: "))
+    day2 = int(input("Day 2 harvest: "))
+    day3 = int(input("Day 3 harvest: "))
+    calcule = day1 + day2 + day3
+    print("Total harvest:", calcule)</code></pre>
+<pre><code class="language-text">Day 1 harvest: 2
+Day 2 harvest: 3
+Day 3 harvest: 4
+Total harvest: 9</code></pre>
+<ul>
+<li>Trois conversions indépendantes : une entrée invalide interrompt tout le programme.</li>
+<li>Pour généraliser, on remplacerait les trois variables par une boucle et une liste.</li>
+</ul>
+
+<h3 id="ft_plant_age"><code>ft_plant_age</code></h3>
+<p><strong>Rôle</strong> — Dire si une plante est prête à être récoltée selon son âge en jours.<span class="fn-cost">O(1)</span></p>
+<pre><code class="language-python">def ft_plant_age():
+    age_plant = int(input("Enter plant age in days: "))
+    if age_plant &gt; 60:
+        print("Plant is ready to harvest!")
+    else:
+        print("Plant needs more time to grow.")</code></pre>
+<pre><code class="language-text">Enter plant age in days: 61
+Plant is ready to harvest!</code></pre>
+<ul>
+<li>La comparaison stricte <code>&gt; 60</code> exclut exactement 60 jours.</li>
+<li>L'indentation de <code>else</code> doit correspondre à celle de <code>if</code>.</li>
+</ul>
+
+<h3 id="ft_water_reminder"><code>ft_water_reminder</code></h3>
+<p><strong>Rôle</strong> — Rappeler d'arroser si la dernière fois remonte à plus de deux jours.<span class="fn-cost">O(1)</span></p>
+<pre><code class="language-python">def ft_water_reminder():
+    water_reminder = int(input("Days since last watering: "))
+    if water_reminder &gt; 2:
+        print("Water the plants!")
+    else:
+        print("Plants are fine")</code></pre>
+<pre><code class="language-text">Days since last watering: 3
+Water the plants!</code></pre>
+<ul>
+<li>Même structure que l'exercice précédent : un seuil et deux messages.</li>
+<li>Le nom de variable reprend le nom de la fonction, ce qui fonctionne mais reste imprécis.</li>
+</ul>
+
+<h3 id="ft_count_harvest_iterative"><code>ft_count_harvest_iterative</code></h3>
+<p><strong>Rôle</strong> — Compter les jours jusqu'à la récolte avec une boucle <code>while</code>.<span class="fn-cost">O(n)</span></p>
+<pre><code class="language-python">def ft_count_harvest_iterative():
+    until_harvest = int(input("Days until harvest: "))
+    i = 0
+    while i &lt; until_harvest:
+        i += 1
+        print("Day", i)
+    print("Harvest time!")</code></pre>
+<pre><code class="language-text">Days until harvest: 3
+Day 1
+Day 2
+Day 3
+Harvest time!</code></pre>
+<ul>
+<li><code>i</code> est incrémenté avant l'affichage pour commencer à <code>Day 1</code>.</li>
+<li>La condition utilise l'entrée convertie, pas la chaîne brute.</li>
+</ul>
+
+<h3 id="ft_count_harvest_recursive"><code>ft_count_harvest_recursive</code></h3>
+<p><strong>Rôle</strong> — Produire exactement la même sortie avec une fonction récursive.<span class="fn-cost">O(n)</span></p>
+<pre><code class="language-python">def ft_count_harvest_recursive():
+    until_harvest = int(input("Days until harvest: "))
+
+    def count(day):
+        if day &lt;= until_harvest:
+            print("Day", day)
+            count(day + 1)
+        else:
+            print("Harvest time!")
+
+    count(1)</code></pre>
+<pre><code class="language-text">Days until harvest: 3
+Day 1
+Day 2
+Day 3
+Harvest time!</code></pre>
+<ul>
+<li>Le cas de base est le <code>else</code> : dès que <code>day</code> dépasse la limite, la récursion s'arrête.</li>
+<li>La fonction interne capture <code>until_harvest</code> dans la portée englobante.</li>
+<li>Pour <code>until_harvest = 0</code>, le message final s'affiche sans aucun jour.</li>
+</ul>
+
+<h3 id="ft_seed_inventory"><code>ft_seed_inventory</code></h3>
+<p><strong>Rôle</strong> — Afficher un inventaire de graines selon l'unité, avec des annotations de type.<span class="fn-cost">O(1)</span></p>
+<pre><code class="language-python">def ft_seed_inventory(seed_type: str, quantity: int, unit: str) -&gt; None:
+    name = seed_type.capitalize()
+    if unit == "packets":
+        print(name, "seeds:", quantity, "packets available")
+    elif unit == "grams":
+        print(name, "seeds:", quantity, "grams total")
+    elif unit == "area":
+        print(name, "seeds: covers", quantity, "square meters")
+    else:
+        print("Unknown unit type")</code></pre>
+<pre><code class="language-text">Tomato seeds: 15 packets available
+Carrot seeds: 8 grams total
+Lettuce seeds: covers 12 square meters
+Unknown unit type</code></pre>
+<ul>
+<li><code>seed_type.capitalize()</code> transforme <code>"tomato"</code> en <code>"Tomato"</code>.</li>
+<li>Les trois unités connues ont chacune leur message ; tout le reste tombe dans <code>else</code>.</li>
+<li>Les annotations n'empêchent pas d'appeler la fonction avec un mauvais type : <code>mypy</code> le signale à la vérification.</li>
+</ul>
+
+<h2 id="3-le-helper-mainpy">3. Le helper <code>main.py</code></h2>
+<p><code>main.py</code> est un lanceur interactif. Il affiche un menu, importe le fichier choisi et récupère la fonction portant le même nom. Le cas de l'exercice 7 est particulier : la fonction attend trois paramètres, donc le helper l'appelle quatre fois avec des unités différentes.</p>
+<pre><code class="language-python">import sys
+
+sys.path.append(".")
+ft_module = __import__(exercise_file_name)
+ft_function = getattr(ft_module, exercise_file_name)
+
+if exercise_file_name == "ft_seed_inventory":
+    ft_function("tomato", 15, "packets")
+    ft_function("carrot", 8, "grams")
+    ft_function("lettuce", 12, "area")
+else:
+    ft_function()</code></pre>
+<table>
+<thead><tr><th>Étape</th><th>Code</th><th>Effet</th></tr></thead>
+<tbody>
+<tr><td>Chemin</td><td><code>sys.path.append(".")</code></td><td>Cherche les modules dans le dossier courant.</td></tr>
+<tr><td>Import</td><td><code>__import__(nom)</code></td><td>Importe un module dont le nom est une variable.</td></tr>
+<tr><td>Récupération</td><td><code>getattr(module, nom)</code></td><td>Récupère la fonction du même nom.</td></tr>
+<tr><td>Appel</td><td><code>ft_function()</code></td><td>Exécute l'exercice.</td></tr>
+</tbody></table>
+<ul>
+<li>Les erreurs <code>ImportError</code>, <code>AttributeError</code> et <code>TypeError</code> sont capturées pour afficher un message pédagogique.</li>
+<li>Le helper ne vérifie pas les valeurs : une entrée non numérique lève toujours <code>ValueError</code>.</li>
+</ul>
+<blockquote><p><strong>À retenir</strong> — <code>sys.path.append(".")</code> désigne le répertoire de lancement, pas le dossier du script. C'est pour cela que le helper doit être lancé depuis le dossier de l'exercice.</p></blockquote>
+
+<h2 id="4-lancer-et-tester">4. Lancer et tester</h2>
+<p>Depuis le dossier de l'exercice, lancer le helper avec un chemin relatif puis choisir le numéro correspondant :</p>
+<pre><code class="language-sh">cd "TroncCommun/Python Module 00/ex2"
+python3 ../main.py
+# choisir 2 pour ft_plot_area</code></pre>
+<p>Autre possibilité : copier <code>main.py</code> dans le dossier de l'exercice et lancer le script local.</p>
+<pre><code class="language-sh">cp "TroncCommun/Python Module 00/main.py" "TroncCommun/Python Module 00/ex2/"
+cd "TroncCommun/Python Module 00/ex2"
+python3 main.py</code></pre>
+<p>Pour appeler une fonction sans passer par le menu :</p>
+<pre><code class="language-sh">python3 -c "from ft_plot_area import ft_plot_area; ft_plot_area()"</code></pre>
+<p>Vérifications statiques :</p>
+<pre><code class="language-sh">python3 -m py_compile ex*/*.py
+python3 -m mypy ex7/ft_seed_inventory.py
+python3 -m flake8 ex*/*.py</code></pre>
+<ul>
+<li><code>py_compile</code> valide la syntaxe sans exécuter les entrées.</li>
+<li><code>mypy</code> contrôle réellement les annotations de <code>ft_seed_inventory</code>.</li>
+<li><code>flake8</code> signale les lignes trop longues et les imports inutiles.</li>
+</ul>
+
+<h2 id="5-pieges-et-limites">5. Pièges et limites</h2>
+<table>
+<thead><tr><th>Piège</th><th>Conséquence</th><th>Solution</th></tr></thead>
+<tbody>
+<tr><td>Lancer <code>main.py</code> depuis la racine</td><td><code>Could not find ft_...</code></td><td>Se placer dans le dossier <code>exN/</code>.</td></tr>
+<tr><td>Nom de fonction différent du fichier</td><td><code>AttributeError</code> dans le helper</td><td>Garder <code>ft_plot_area.py</code> → <code>def ft_plot_area()</code>.</td></tr>
+<tr><td><code>input()</code> sans conversion</td><td>Concaténation de texte au lieu d'un calcul</td><td><code>int(input(...))</code> ou <code>float(...)</code>.</td></tr>
+<tr><td>Entrée vide ou lettre</td><td><code>ValueError</code> et arrêt</td><td>Valider avec <code>try/except</code>.</td></tr>
+<tr><td>Récursion sans cas de base</td><td><code>RecursionError</code></td><td>Comparer <code>day</code> à la limite.</td></tr>
+<tr><td>Confondre <code>/</code> et <code>//</code></td><td><code>float</code> inattendu</td><td>Choisir explicitement la division.</td></tr>
+</tbody></table>
+<blockquote><p><strong>Piège</strong> — Le module 00 n'utilise pas encore de classes : ne pas importer <code>Plant</code> ici. Les objets, l'héritage et les statistiques sont le sujet du module 01.</p></blockquote>
+</article>
+<div class="page-next"><span>Projet suivant</span><a href="python_module_01.html">Module 01 · Garden Classes <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></a></div>
+<footer class="site-footer"><p>Tronc commun — documentation des projets, compilée depuis le code source.</p><p><noscript><a href="index.html">Accueil</a> · <a href="notions.html">Notions C</a> · <a href="fonctions.html">Fonctions</a> · <a href="ft_printf.html">ft_printf</a> · <a href="get_next_line.html">get_next_line</a> · <a href="push_swap.html">push_swap</a> · <a href="python.html">Python</a> · <a href="python_module_00.html">Module 00</a> · <a href="python_module_01.html">Module 01</a> · <a href="python_module_02.html">Module 02</a> · <a href="python_module_03.html">Module 03</a> · <a href="python_module_04.html">Module 04</a> · <a href="python_module_05_bis.html">Module 05 bis</a> · <a href="quiz.html">Quiz</a></noscript><span data-auto-footer-links><!-- Rempli par assets/app.js --></span></p></footer>
+</main>
+</div>
+</div>
+<a class="back-to-top" href="#contenu" data-back-to-top hidden aria-label="Retour en haut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"></path><path d="m5 12 7-7 7 7"></path></svg></a>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

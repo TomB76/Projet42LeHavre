@@ -1,0 +1,974 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="push_swap expliqué : les 11 opérations, parsing et validation, rangement par rangs, disorder, stratégies simple, medium, complex et adaptative, mode bench et compilation.">
+<meta name="theme-color" content="#2563eb">
+<title>push_swap — Tronc commun 42</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3E42%3C/text%3E%3C/svg%3E">
+<script>(function(){try{var t=localStorage.getItem("libft-theme");if(!t){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="pushswap">
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+<a class="brand" href="index.html"><span class="brand-mark">42</span><span class="brand-text"><strong>tronc commun</strong><small>cours &amp; référence</small></span></a>
+<button class="icon-btn sidebar-close" id="sidebar-close" type="button" aria-label="Fermer le menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+<nav class="nav-primary" aria-label="Navigation principale" data-auto-nav>
+<noscript>
+<a class="nav-link" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V21h14V9.5"></path><path d="M9 21v-6h6v6"></path></svg>Accueil</a>
+<p class="nav-label">Libft</p>
+<a class="nav-link" href="notions.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>Notions de C</a>
+<a class="nav-link" href="fonctions.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Les 43 fonctions</a>
+<p class="nav-label">ft_printf</p>
+<a class="nav-link" href="ft_printf.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>Le projet ft_printf</a>
+<p class="nav-label">get_next_line</p>
+<a class="nav-link" href="get_next_line.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>Le projet get_next_line</a>
+<p class="nav-label">push_swap</p>
+<a class="nav-link active" href="push_swap.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16V4"></path><path d="M7 4 3 8"></path><path d="M7 4l4 4"></path><path d="M17 8v12"></path><path d="M17 20l4-4"></path><path d="M17 20l-4-4"></path></svg>Le projet push_swap</a>
+<p class="nav-label">Python</p>
+<a class="nav-link" href="python.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V7a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4h-4a4 4 0 0 0-4 4v2a4 4 0 0 0 4 4h4"></path><circle cx="9" cy="6" r=".8"></circle><circle cx="15" cy="18" r=".8"></circle></svg>Notions de Python</a>
+<a class="nav-link" href="python_module_00.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V11"></path><path d="M12 11C12 7 9 4 5 4c0 4 3 7 7 7z"></path><path d="M12 11c0-4 3-7 7-7 0 4-3 7-7 7z"></path></svg>Module 00 · Growing Code</a>
+<a class="nav-link" href="python_module_01.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V8"></path><path d="M12 8 6 15h12z"></path><path d="M12 3 4 12h16z"></path></svg>Module 01 · Garden Classes</a>
+<a class="nav-link" href="python_module_02.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.2 7.5 8 9 4.8-1.5 8-4.5 8-9V6z"></path><path d="m9 12 2 2 4-4"></path></svg>Module 02 · Garden Guardian</a>
+<a class="nav-link" href="python_module_03.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5"></polygon></svg>Module 03 · Data Quest</a>
+<a class="nav-link" href="python_module_04.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"></rect><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9"></path><path d="M10 13h4"></path></svg>Module 04 · Data Archivist</a>
+<a class="nav-link" href="python_module_05_bis.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"></path><path d="M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"></path><path d="M7.5 15h9"></path></svg>Module 05 bis · The Codex</a>
+<p class="nav-label">Quiz</p>
+<a class="nav-link" href="quiz.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path></svg>Quiz</a>
+</noscript>
+<!-- Rempli par assets/app.js (SITE_PAGES). Ajouter une page = 1 ligne dans le JS. -->
+</nav>
+<div class="side-nav">
+<p class="side-label">push_swap</p>
+<div class="side-nav-scroll">
+<ul class="side-list side-functions">
+<li class="side-group"><span class="side-group-title">Chapitres</span><ul>
+<li><a href="#1-le-projet">1. Le projet</a></li>
+<li><a href="#2-les-11-operations">2. Les 11 opérations</a></li>
+<li><a href="#3-parsing-et-preparation">3. Parsing et préparation</a></li>
+<li><a href="#4-les-strategies">4. Les stratégies</a></li>
+<li><a href="#5-compiler-et-tester">5. Compiler et tester</a></li>
+<li><a href="#6-complexite-et-limites">6. Complexité et limites</a></li>
+</ul></li>
+<li class="side-group"><span class="side-group-title">Opérations</span><ul>
+<li><a href="#sa"><code>sa</code></a></li>
+<li><a href="#sb"><code>sb</code></a></li>
+<li><a href="#ss"><code>ss</code></a></li>
+<li><a href="#pa"><code>pa</code></a></li>
+<li><a href="#pb"><code>pb</code></a></li>
+<li><a href="#ra"><code>ra</code></a></li>
+<li><a href="#rb"><code>rb</code></a></li>
+<li><a href="#rr"><code>rr</code></a></li>
+<li><a href="#rra"><code>rra</code></a></li>
+<li><a href="#rrb"><code>rrb</code></a></li>
+<li><a href="#rrr"><code>rrr</code></a></li>
+</ul></li>
+<li class="side-group"><span class="side-group-title">Fonctions</span><ul>
+<li><a href="#parse_numbers"><code>parse_numbers</code></a></li>
+<li><a href="#rank_values"><code>rank_values</code></a></li>
+<li><a href="#compute_disorder"><code>compute_disorder</code></a></li>
+<li><a href="#sort_simple"><code>sort_simple</code></a></li>
+<li><a href="#sort_three"><code>sort_three</code></a></li>
+<li><a href="#sort_four"><code>sort_four</code></a></li>
+<li><a href="#sort_five"><code>sort_five</code></a></li>
+<li><a href="#sort_selection"><code>sort_selection</code></a></li>
+<li><a href="#sort_medium"><code>sort_medium</code></a></li>
+<li><a href="#sort_complex"><code>sort_complex</code></a></li>
+<li><a href="#sort_adaptive"><code>sort_adaptive</code></a></li>
+<li><a href="#print_bench"><code>print_bench</code></a></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<div class="sidebar-footer"><span class="badge-42">42</span><span>Le Havre · Tronc commun</span></div></aside>
+<div class="sidebar-backdrop"></div>
+<div class="main">
+<header class="topbar"><div class="topbar-inner"><button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Ouvrir le menu" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"></path><path d="M4 12h16"></path><path d="M4 18h16"></path></svg></button><nav class="crumbs" aria-label="Fil d'Ariane"><a class="crumb-home" href="index.html" aria-label="Accueil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V21h14V9.5"></path><path d="M9 21v-6h6v6"></path></svg></a><span class="crumb-sep">/</span><span class="crumb-current">push_swap</span></nav><div class="topbar-actions"><button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Changer de thème" title="Changer de thème"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="M4.9 4.9l1.4 1.4"></path><path d="M17.7 17.7l1.4 1.4"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="M4.9 19.1l1.4-1.4"></path><path d="M17.7 6.3l1.4-1.4"></path></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"></path></svg></button></div></div><div class="progress" aria-hidden="true"><span id="progress-bar"></span></div></header>
+<main class="content" id="contenu">
+<section class="page-hero">
+<p class="eyebrow">42 · Tronc commun · push_swap</p>
+<h1>push_swap</h1>
+<p class="lead">Trier une pile d'entiers avec deux piles et onze opérations : mesurer le désordre, choisir la bonne stratégie et n'écrire sur stdout que la suite d'opérations qui trie <code>a</code>.</p>
+<div class="meta-row"><span class="chip">11 opérations</span><span class="chip">4 stratégies</span><span class="chip">Mode --bench</span><span class="chip">Libft incluse</span></div>
+</section>
+<article class="doc-body">
+<aside class="essentials">
+<p class="essentials-title">En 30 secondes</p>
+<ul>
+<li>Deux piles chaînées <code>a</code> et <code>b</code> ; le premier argument est le sommet de <code>a</code>.</li>
+<li>Onze opérations seulement : échanger, pousser, tourner dans un sens ou dans l'autre.</li>
+<li>Le <strong>disorder</strong> mesure la proportion de paires inversées ; la stratégie adaptative le lit une fois, avant le premier coup.</li>
+<li>Les opérations vont sur <strong>stdout</strong>, les métriques de <code>--bench</code> sur <strong>stderr</strong>.</li>
+</ul>
+</aside>
+<p>Le programme reçoit des entiers, séparés ou groupés dans une chaîne citée, vérifie qu'ils tiennent dans un <code>int</code> et qu'il n'y a pas de doublon, puis imprime une opération par ligne. À la fin, <code>a</code> contient les valeurs triées par ordre croissant, la plus petite en haut, et <code>b</code> est vide. Rien d'autre ne doit sortir sur stdout : c'est ce qui permet de compter les opérations avec <code>wc -l</code>.</p>
+
+<aside class="essentials">
+<p class="essentials-title">L'essentiel</p>
+<ul>
+<li>La complexité se compte en <strong>opérations push_swap générées</strong>, pas en temps d'exécution.</li>
+<li>Les rangs <code>0 .. n-1</code> normalisent les valeurs : le radix travaille sur des entiers positifs.</li>
+<li>Le disorder est calculé avant tout mouvement et sert à choisir le régime adaptatif.</li>
+<li>Jusqu'à 5 éléments, les séquences dédiées sont toujours utilisées.</li>
+</ul>
+</aside>
+
+<h2 id="1-le-projet">1. Le projet</h2>
+<p>Quatre stratégies cohabitent dans un seul binaire et se choisissent à l'exécution. Chacune manipule directement les deux listes chaînées et incrémente les mêmes compteurs, ce qui permet au mode <code>--bench</code> de comparer les approches sur une même entrée.</p>
+
+<table>
+<thead><tr><th>Fichier</th><th>Rôle</th></tr></thead>
+<tbody>
+<tr><td><code>push_swap.h</code></td><td>Types partagés, prototypes et structures des piles et des compteurs.</td></tr>
+<tr><td><code>main.c</code></td><td>Point d'entrée, lecture des options, ordre des étapes et libération finale.</td></tr>
+<tr><td><code>parsing.c</code></td><td>Options, validation des nombres et détection des doublons.</td></tr>
+<tr><td><code>parsing_numbers.c</code></td><td>Découpage des arguments et remplissage de la pile <code>a</code>.</td></tr>
+<tr><td><code>parsing_int.c</code></td><td>Conversion en <code>int</code> avec contrôle de débordement pendant la conversion.</td></tr>
+<tr><td><code>stack.c</code>, <code>stack_more.c</code></td><td>Listes chaînées : création, ajout, retrait, taille et libération.</td></tr>
+<tr><td><code>stack_rank.c</code></td><td>Test de tri et remplacement des valeurs par leur rang.</td></tr>
+<tr><td><code>operations*.c</code></td><td>Les onze opérations autorisées et leurs compteurs.</td></tr>
+<tr><td><code>disorder.c</code></td><td>Métrique du sujet : proportion de paires inversées.</td></tr>
+<tr><td><code>algo_simple.c</code>, <code>algo_selection.c</code></td><td>Tris dédiés aux petites tailles et tri par sélection O(n²).</td></tr>
+<tr><td><code>algo_medium.c</code></td><td>Partitionnement par paquets, O(n√n).</td></tr>
+<tr><td><code>algo_complex.c</code></td><td>Tri radix LSD sur les rangs, O(n log n).</td></tr>
+<tr><td><code>algo_adaptive.c</code></td><td>Choix de la stratégie selon le disorder mesuré.</td></tr>
+<tr><td><code>bench.c</code></td><td>Rapport de <code>--bench</code> sur stderr.</td></tr>
+<tr><td><code>get_val.c</code></td><td>Position, minimum et maximum dans une pile.</td></tr>
+<tr><td><code>Libft/</code></td><td>Bibliothèque personnelle autorisée, liée au binaire.</td></tr>
+<tr><td><code>Makefile</code></td><td><code>all</code>, <code>clean</code>, <code>fclean</code> et <code>re</code>.</td></tr>
+</tbody></table>
+
+<p>Chaque nœud porte une valeur et un lien vers le suivant ; le sommet de la pile est la tête de liste. Les deux piles et les compteurs sont regroupés dans <code>t_push_swap</code> :</p>
+<pre><code class="language-c">typedef struct s_stack
+{
+	int				value;
+	struct s_stack	*next;
+}	t_stack;
+
+typedef struct s_push_swap
+{
+	t_stack		*a;
+	t_stack		*b;
+	t_counts	counts;
+	double		disorder;
+	t_strategy	used;
+	int			quiet;
+}	t_push_swap;</code></pre>
+
+<p><strong>Parcours d'un appel</strong> — les étapes sont toujours dans le même ordre :</p>
+<pre><code class="language-text">./push_swap --adaptive 3 2 1
+        │
+        ├─ parse_flags       → stratégie, --bench, --calcule
+        ├─ parse_numbers     → validation puis pile a = 3 → 2 → 1
+        ├─ rank_values       → a = 2 → 1 → 0
+        ├─ compute_disorder  → 1.00 (toutes les paires sont inversées)
+        └─ run_strategy      → opérations imprimées sur stdout</code></pre>
+
+<blockquote><p><strong>À retenir</strong> — le nombre d'opérations imprimé est la seule mesure qui compte pour le sujet. Une rotation <code>ra</code> vaut une opération, même si son implémentation parcourt toute la liste.</p></blockquote>
+
+<h2 id="2-les-11-operations">2. Les 11 opérations</h2>
+<p>Chaque opération est une fonction <code>op_xx</code> qui vérifie ses préconditions, modifie les piles, incrémente son compteur et <code>total</code>, puis imprime son nom avec <code>print_op</code>. <code>print_op</code> n'écrit rien quand l'option <code>--calcule</code> est active : les compteurs continuent alors de tourner.</p>
+<table>
+<thead><tr><th>Opération</th><th>Effet</th><th>Pile(s)</th></tr></thead>
+<tbody>
+<tr><td><code>sa</code></td><td>échange les deux premiers éléments</td><td><code>a</code></td></tr>
+<tr><td><code>sb</code></td><td>échange les deux premiers éléments</td><td><code>b</code></td></tr>
+<tr><td><code>ss</code></td><td><code>sa</code> et <code>sb</code> en une opération</td><td><code>a</code> et <code>b</code></td></tr>
+<tr><td><code>pa</code></td><td>pousse le sommet de <code>b</code> sur <code>a</code></td><td><code>b</code> → <code>a</code></td></tr>
+<tr><td><code>pb</code></td><td>pousse le sommet de <code>a</code> sur <code>b</code></td><td><code>a</code> → <code>b</code></td></tr>
+<tr><td><code>ra</code></td><td>rotation vers le haut : le premier devient dernier</td><td><code>a</code></td></tr>
+<tr><td><code>rb</code></td><td>rotation vers le haut</td><td><code>b</code></td></tr>
+<tr><td><code>rr</code></td><td><code>ra</code> et <code>rb</code> en une opération</td><td><code>a</code> et <code>b</code></td></tr>
+<tr><td><code>rra</code></td><td>rotation inverse : le dernier devient premier</td><td><code>a</code></td></tr>
+<tr><td><code>rrb</code></td><td>rotation inverse</td><td><code>b</code></td></tr>
+<tr><td><code>rrr</code></td><td><code>rra</code> et <code>rrb</code> en une opération</td><td><code>a</code> et <code>b</code></td></tr>
+</tbody></table>
+<p>Une opération combinée (<code>ss</code>, <code>rr</code>, <code>rrr</code>) ne compte que pour <strong>une</strong> opération et exige que les deux piles contiennent assez d'éléments ; sinon elle ne fait rien du tout.</p>
+
+<section class="function-card" data-group="S">
+<h3 id="sa"><code>sa</code><span class="family-badge">Échange</span></h3>
+<p><strong>Rôle</strong> — Échange les valeurs des deux premiers maillons de <code>a</code>. Ne fait rien si <code>a</code> contient moins de deux éléments. <span class="fn-cost">1 opération</span></p>
+<pre><code class="language-c">static void	swap_top(t_stack *s)
+{
+	int	tmp;
+
+	tmp = s->value;
+	s->value = s->next->value;
+	s->next->value = tmp;
+}
+
+void	op_sa(t_push_swap *ps)
+{
+	if (!ps->a || !ps->a->next)
+		return ;
+	swap_top(ps->a);
+	ps->counts.sa++;
+	ps->counts.total++;
+	print_op(ps, "sa");
+}</code></pre>
+<p><strong>Exemple</strong> — <code>[2, 1, 3]</code> → <code>sa</code> → <code>[1, 2, 3]</code>.</p>
+<ul><li>Les maillons ne bougent pas : seules les valeurs sont échangées, ce qui rend l'opération <code>O(1)</code>.</li></ul>
+</section>
+
+<section class="function-card" data-group="S">
+<h3 id="sb"><code>sb</code><span class="family-badge">Échange</span></h3>
+<p><strong>Rôle</strong> — Même échange sur <code>b</code>. Le compteur incrémenté est <code>counts.sb</code>. <span class="fn-cost">1 opération</span></p>
+<pre><code class="language-c">void	op_sb(t_push_swap *ps)
+{
+	if (!ps->b || !ps->b->next)
+		return ;
+	swap_top(ps->b);
+	ps->counts.sb++;
+	ps->counts.total++;
+	print_op(ps, "sb");
+}</code></pre>
+<p><strong>Exemple</strong> — <code>b = [5, 4]</code> → <code>sb</code> → <code>b = [4, 5]</code>.</p>
+</section>
+
+<section class="function-card" data-group="S">
+<h3 id="ss"><code>ss</code><span class="family-badge">Échange double</span></h3>
+<p><strong>Rôle</strong> — Applique <code>sa</code> et <code>sb</code> en une seule opération. Si l'une des deux piles a moins de deux éléments, rien n'est fait. <span class="fn-cost">1 opération</span></p>
+<pre><code class="language-c">void	op_ss(t_push_swap *ps)
+{
+	if (!ps->a || !ps->a->next || !ps->b || !ps->b->next)
+		return ;
+	swap_top(ps->a);
+	swap_top(ps->b);
+	ps->counts.ss++;
+	ps->counts.total++;
+	print_op(ps, "ss");
+}</code></pre>
+<p><strong>Exemple</strong> — <code>a = [2, 1]</code>, <code>b = [4, 3]</code> → <code>ss</code> → <code>a = [1, 2]</code>, <code>b = [3, 4]</code>.</p>
+<ul><li>Le gain est réel : deux échanges pour le prix d'une opération dans le décompte.</li></ul>
+</section>
+
+<section class="function-card" data-group="S">
+<h3 id="pa"><code>pa</code><span class="family-badge">Push</span></h3>
+<p><strong>Rôle</strong> — Retire le sommet de <code>b</code> et l'empile sur <code>a</code>. Ne fait rien si <code>b</code> est vide. <span class="fn-cost">1 opération</span></p>
+<pre><code class="language-c">static void	push_top(t_stack **from, t_stack **to)
+{
+	int	value;
+
+	stack_pop(from, &amp;value);
+	stack_push(to, value);
+}
+
+void	op_pa(t_push_swap *ps)
+{
+	if (!ps->b)
+		return ;
+	push_top(&amp;ps->b, &amp;ps->a);
+	ps->counts.pa++;
+	ps->counts.total++;
+	print_op(ps, "pa");
+}</code></pre>
+<p><strong>Exemple</strong> — <code>b = [1, 9]</code>, <code>a = [7]</code> → <code>pa</code> → <code>a = [1, 7]</code>, <code>b = [9]</code>.</p>
+<ul><li><code>stack_pop</code> libère le maillon retiré ; <code>stack_push</code> en alloue un nouveau en tête de la pile destination.</li></ul>
+</section>
+
+<section class="function-card" data-group="S">
+<h3 id="pb"><code>pb</code><span class="family-badge">Push</span></h3>
+<p><strong>Rôle</strong> — Retire le sommet de <code>a</code> et l'empile sur <code>b</code>. Ne fait rien si <code>a</code> est vide. <span class="fn-cost">1 opération</span></p>
+<pre><code class="language-c">void	op_pb(t_push_swap *ps)
+{
+	if (!ps->a)
+		return ;
+	push_top(&amp;ps->a, &amp;ps->b);
+	ps->counts.pb++;
+	ps->counts.total++;
+	print_op(ps, "pb");
+}</code></pre>
+<p><strong>Exemple</strong> — <code>a = [1, 2, 3]</code>, <code>b = []</code> → <code>pb</code> → <code>a = [2, 3]</code>, <code>b = [1]</code>.</p>
+</section>
+
+<section class="function-card" data-group="S">
+<h3 id="ra"><code>ra</code><span class="family-badge">Rotation</span></h3>
+<p><strong>Rôle</strong> — Rotation vers le haut de <code>a</code> : le premier élément passe en dernier, tous les autres montent d'un rang. <span class="fn-cost">1 opération</span></p>
+<pre><code class="language-c">static void	rotate_up(t_stack **s)
+{
+	t_stack	*first;
+	t_stack	*last;
+
+	first = *s;
+	*s = first->next;
+	last = stack_last(*s);
+	last->next = first;
+	first->next = NULL;
+}
+
+void	op_ra(t_push_swap *ps)
+{
+	if (!ps->a || !ps->a->next)
+		return ;
+	rotate_up(&amp;ps->a);
+	ps->counts.ra++;
+	ps->counts.total++;
+	print_op(ps, "ra");
+}</code></pre>
+<p><strong>Exemple</strong> — <code>[1, 2, 3]</code> → <code>ra</code> → <code>[2, 3, 1]</code>.</p>
+<ul><li><code>stack_last</code> parcourt la liste pour trouver le dernier maillon : en temps, cette rotation est <code>O(n)</code>, mais elle ne compte que pour une opération.</li></ul>
+</section>
+
+<section class="function-card" data-group="S">
+<h3 id="rb"><code>rb</code><span class="family-badge">Rotation</span></h3>
+<p><strong>Rôle</strong> — Même rotation vers le haut, appliquée à <code>b</code>. <span class="fn-cost">1 opération</span></p>
+<pre><code class="language-c">void	op_rb(t_push_swap *ps)
+{
+	if (!ps->b || !ps->b->next)
+		return ;
+	rotate_up(&amp;ps->b);
+	ps->counts.rb++;
+	ps->counts.total++;
+	print_op(ps, "rb");
+}</code></pre>
+<p><strong>Exemple</strong> — <code>b = [1, 2, 3]</code> → <code>rb</code> → <code>b = [2, 3, 1]</code>.</p>
+</section>
+
+<section class="function-card" data-group="S">
+<h3 id="rr"><code>rr</code><span class="family-badge">Rotation double</span></h3>
+<p><strong>Rôle</strong> — Applique <code>ra</code> et <code>rb</code> en une seule opération. Les deux piles doivent avoir au moins deux éléments. <span class="fn-cost">1 opération</span></p>
+<pre><code class="language-c">void	op_rr(t_push_swap *ps)
+{
+	if (!ps->a || !ps->a->next || !ps->b || !ps->b->next)
+		return ;
+	rotate_up(&amp;ps->a);
+	rotate_up(&amp;ps->b);
+	ps->counts.rr++;
+	ps->counts.total++;
+	print_op(ps, "rr");
+}</code></pre>
+<p><strong>Exemple</strong> — <code>a = [1, 2]</code>, <code>b = [3, 4]</code> → <code>rr</code> → <code>a = [2, 1]</code>, <code>b = [4, 3]</code>.</p>
+</section>
+
+<section class="function-card" data-group="S">
+<h3 id="rra"><code>rra</code><span class="family-badge">Rotation inverse</span></h3>
+<p><strong>Rôle</strong> — Rotation inverse de <code>a</code> : le dernier élément devient le premier, tous les autres descendent d'un rang. <span class="fn-cost">1 opération</span></p>
+<pre><code class="language-c">void	rotate_down(t_stack **s)
+{
+	t_stack	*previous;
+	t_stack	*last;
+
+	if (!s || !*s || !(*s)->next)
+		return ;
+	previous = NULL;
+	last = *s;
+	while (last->next)
+	{
+		previous = last;
+		last = last->next;
+	}
+	previous->next = NULL;
+	last->next = *s;
+	*s = last;
+}
+
+void	op_rra(t_push_swap *ps)
+{
+	if (!ps->a || !ps->a->next)
+		return ;
+	rotate_down(&amp;ps->a);
+	ps->counts.rra++;
+	ps->counts.total++;
+	print_op(ps, "rra");
+}</code></pre>
+<p><strong>Exemple</strong> — <code>[1, 2, 3]</code> → <code>rra</code> → <code>[3, 1, 2]</code>.</p>
+<ul><li>La liste est parcourue jusqu'à l'avant-dernier maillon : complexité temporelle <code>O(n)</code>, mais une seule opération au compteur.</li></ul>
+</section>
+
+<section class="function-card" data-group="S">
+<h3 id="rrb"><code>rrb</code><span class="family-badge">Rotation inverse</span></h3>
+<p><strong>Rôle</strong> — Même rotation inverse, appliquée à <code>b</code>. <span class="fn-cost">1 opération</span></p>
+<pre><code class="language-c">void	op_rrb(t_push_swap *ps)
+{
+	if (!ps->b || !ps->b->next)
+		return ;
+	rotate_down(&amp;ps->b);
+	ps->counts.rrb++;
+	ps->counts.total++;
+	print_op(ps, "rrb");
+}</code></pre>
+<p><strong>Exemple</strong> — <code>b = [1, 2, 3]</code> → <code>rrb</code> → <code>b = [3, 1, 2]</code>.</p>
+</section>
+
+<section class="function-card" data-group="S">
+<h3 id="rrr"><code>rrr</code><span class="family-badge">Rotation double inverse</span></h3>
+<p><strong>Rôle</strong> — Applique <code>rra</code> et <code>rrb</code> en une seule opération. Les deux piles doivent avoir au moins deux éléments. <span class="fn-cost">1 opération</span></p>
+<pre><code class="language-c">void	op_rrr(t_push_swap *ps)
+{
+	if (!ps->a || !ps->a->next || !ps->b || !ps->b->next)
+		return ;
+	rotate_down(&amp;ps->a);
+	rotate_down(&amp;ps->b);
+	ps->counts.rrr++;
+	ps->counts.total++;
+	print_op(ps, "rrr");
+}</code></pre>
+<p><strong>Exemple</strong> — <code>a = [1, 2]</code>, <code>b = [3, 4]</code> → <code>rrr</code> → <code>a = [2, 1]</code>, <code>b = [4, 3]</code>.</p>
+</section>
+
+<h2 id="3-parsing-et-preparation">3. Parsing et préparation</h2>
+<p>Avant de trier, le programme vérifie l'entrée, construit la pile <code>a</code>, remplace les valeurs par leurs rangs et mesure le disorder. Toute erreur affiche <code>Error\n</code> sur stderr et renvoie le code de sortie <code>1</code>, sans rien écrire sur stdout.</p>
+
+<section class="function-card" data-group="S">
+<h3 id="parse_numbers"><code>parse_numbers</code><span class="family-badge">Validation</span></h3>
+<p><strong>Rôle</strong> — Valide et empile tous les arguments numériques à partir de l'indice <code>start</code>. Les nombres peuvent être séparés par des espaces ou des tabulations dans un même argument. Renvoie <code>1</code> au premier échec après avoir libéré ce qui était déjà alloué. <span class="fn-cost">O(n²)</span></p>
+<pre><code class="language-c">int	parse_numbers(int argc, char **argv, int start, t_stack **a)
+{
+	int	i;
+
+	if (count_numbers(argc, argv, start) &lt; 0)
+		return (1);
+	i = start;
+	while (i &lt; argc)
+	{
+		if (fill_arg(argv[i], a))
+		{
+			stack_free(a);
+			return (1);
+		}
+		i++;
+	}
+	if (has_duplicate(*a))
+	{
+		stack_free(a);
+		return (1);
+	}
+	return (0);
+}</code></pre>
+<ul>
+<li><code>count_numbers</code> refuse un argument vide et une entrée sans aucun nombre.</li>
+<li><code>fill_arg</code> découpe sur les espaces et les tabulations, convertit chaque mot avec <code>parse_int</code> puis ajoute en queue de pile.</li>
+<li><code>has_duplicate</code> compare toutes les paires : un doublon coûte <code>O(n²)</code>, mais n'arrive qu'une fois.</li>
+<li>L'ordre des arguments est conservé : le premier nombre est le sommet de <code>a</code>.</li>
+</ul>
+</section>
+
+<p><strong><code>parse_int</code></strong> — la conversion contrôle le débordement <em>pendant</em> la lecture des chiffres. La limite vaut <code>INT_MAX</code> pour un nombre positif et <code>INT_MAX + 1</code> pour un négatif, ce qui accepte exactement <code>INT_MIN</code> :</p>
+<pre><code class="language-c">static int	parse_digits(const char *s, int len, long *res, long limit)
+{
+	int	i;
+
+	i = 0;
+	while (i &lt; len &amp;&amp; ft_isdigit(s[i]))
+	{
+		if (*res &gt; (limit - (s[i] - '0')) / 10)
+			return (1);
+		*res = *res * 10 + (s[i] - '0');
+		i++;
+	}
+	if (i != len)
+		return (1);
+	return (0);
+}</code></pre>
+<p>Ainsi <code>2147483648</code> et <code>-2147483649</code> sont rejetés avant tout dépassement, et <code>+42</code> comme <code>-42</code> sont acceptés.</p>
+
+<section class="function-card" data-group="S">
+<h3 id="rank_values"><code>rank_values</code><span class="family-badge">Rangs</span></h3>
+<p><strong>Rôle</strong> — Remplace chaque valeur par son rang dans <code>0 .. n-1</code>. Les doublons ayant déjà été rejetés, les rangs sont uniques. Les valeurs négatives ou extrêmes sont ainsi normalisées pour le radix. <span class="fn-cost">O(n²)</span></p>
+<pre><code class="language-c">int	rank_values(t_stack *s)
+{
+	t_stack	*copy;
+	t_stack	*current;
+	t_stack	*reference;
+	int		rank;
+
+	copy = stack_dup(s);
+	if (!copy &amp;&amp; s)
+		return (1);
+	current = s;
+	while (current)
+	{
+		rank = 0;
+		reference = copy;
+		while (reference)
+		{
+			if (reference->value &lt; current->value)
+				rank++;
+			reference = reference->next;
+		}
+		current->value = rank;
+		current = current->next;
+	}
+	stack_free(&amp;copy);
+	return (0);
+}</code></pre>
+<ul>
+<li>La copie temporaire sert de référence : les valeurs d'origine ne sont pas écrasées avant d'avoir toutes été classées.</li>
+<li>Une seule allocation de copie, libérée à la fin ; l'échec de <code>stack_dup</code> est propagé.</li>
+</ul>
+</section>
+
+<section class="function-card" data-group="S">
+<h3 id="compute_disorder"><code>compute_disorder</code><span class="family-badge">Mesure</span></h3>
+<p><strong>Rôle</strong> — Calcule la proportion de paires inversées : <code>inversions / (n(n-1)/2)</code>. Vaut <code>0</code> pour une pile triée et <code>1</code> pour une pile triée à l'envers. Mesurée <strong>avant tout mouvement</strong>, en <code>O(n²)</code> et sans allocation. <span class="fn-cost">O(n²)</span></p>
+<pre><code class="language-c">double	compute_disorder(const t_stack *a)
+{
+	long long		inversions;
+	long long		total;
+	const t_stack	*i;
+	const t_stack	*j;
+	int				n;
+
+	n = stack_size(a);
+	inversions = 0;
+	total = (long long) n * (n - 1) / 2;
+	i = a;
+	while (i)
+	{
+		j = i-&gt;next;
+		while (j)
+		{
+			if (i-&gt;value &gt; j-&gt;value)
+				inversions++;
+			j = j-&gt;next;
+		}
+		i = i-&gt;next;
+	}
+	if (total == 0)
+		return (0.0);
+	return ((double) inversions / (double) total);
+}</code></pre>
+<p><strong>Exemple</strong> — <code>[1, 2, 3]</code> → <code>0.00</code> · <code>[2, 1, 3]</code> → <code>0.33</code> (une inversion sur trois paires) · <code>[3, 2, 1]</code> → <code>1.00</code>.</p>
+<ul><li><code>total</code> est calculé en <code>long long</code> : pour les grandes piles, le nombre de paires dépasse la capacité d'un <code>int</code>. Une pile de 0 ou 1 élément renvoie <code>0.0</code> sans division par zéro.</li></ul>
+</section>
+
+<p><code>stack_is_sorted</code> parcourt la pile une fois et renvoie <code>1</code> si les valeurs sont croissantes du sommet vers le bas. <code>main</code> l'utilise pour ne rien imprimer sur une entrée déjà triée, même avec un sélecteur explicite.</p>
+
+<h2 id="4-les-strategies">4. Les stratégies</h2>
+<p>Les quatre sélecteurs fonctionnent pour toute taille valide. Jusqu'à 5 éléments, les séquences dédiées remplacent la stratégie choisie : à cette taille, les boucles génériques sont toujours plus coûteuses que quelques coups précis.</p>
+<table>
+<thead><tr><th>Sélecteur</th><th>Principe</th><th>Classe</th></tr></thead>
+<tbody>
+<tr><td><code>--simple</code></td><td>tri par sélection adapté aux deux piles, avec cas dédiés pour <code>n ≤ 5</code></td><td><code>O(n²)</code></td></tr>
+<tr><td><code>--medium</code></td><td>partitionnement par paquets puis extraction des maxima</td><td><code>O(n√n)</code></td></tr>
+<tr><td><code>--complex</code></td><td>tri radix LSD sur les rangs</td><td><code>O(n log n)</code></td></tr>
+<tr><td><code>--adaptive</code></td><td>choisit l'une des trois selon le disorder (défaut)</td><td>dépend du régime</td></tr>
+</tbody></table>
+
+<section class="function-card" data-group="S">
+<h3 id="sort_simple"><code>sort_simple</code><span class="family-badge">Aiguillage</span></h3>
+<p><strong>Rôle</strong> — Choisit la séquence dédiée pour <code>n ≤ 5</code>, et le tri par sélection au-delà. C'est le point d'entrée de la stratégie simple. <span class="fn-cost">O(1) + coût du tri</span></p>
+<pre><code class="language-c">void	sort_simple(t_push_swap *ps, int size)
+{
+	if (size &lt; 2)
+		return ;
+	if (size == 2)
+		op_sa(ps);
+	else if (size == 3)
+		sort_three(ps);
+	else if (size == 4)
+		sort_four(ps);
+	else if (size == 5)
+		sort_five(ps);
+	else
+		sort_selection(ps);
+}</code></pre>
+<ul><li><code>2 1</code> ne coûte qu'un <code>sa</code> : inutile de lancer une passe de radix.</li></ul>
+</section>
+
+<section class="function-card" data-group="S">
+<h3 id="sort_three"><code>sort_three</code><span class="family-badge">Petite taille</span></h3>
+<p><strong>Rôle</strong> — Trie trois éléments en au plus deux opérations : place le plus grand en dernier, puis échange les deux premiers si nécessaire. <span class="fn-cost">≤ 2 opérations</span></p>
+<pre><code class="language-c">void	sort_three(t_push_swap *ps)
+{
+	int	highest;
+
+	if (stack_is_sorted(ps->a))
+		return ;
+	highest = get_highest_val(ps->a);
+	if (ps->a-&gt;value == highest)
+		op_ra(ps);
+	else if (ps->a-&gt;next-&gt;value == highest)
+		op_rra(ps);
+	if (ps->a-&gt;value &gt; ps->a-&gt;next-&gt;value)
+		op_sa(ps);
+}</code></pre>
+<p><strong>Exemple</strong> — <code>[3, 2, 1]</code> → <code>ra</code> → <code>[2, 1, 3]</code> → <code>sa</code> → <code>[1, 2, 3]</code>.</p>
+</section>
+
+<section class="function-card" data-group="S">
+<h3 id="sort_four"><code>sort_four</code><span class="family-badge">Petite taille</span></h3>
+<p><strong>Rôle</strong> — Amène le plus petit en haut de <code>a</code> par la rotation la plus courte, le pousse sur <code>b</code>, trie les trois restants puis le remet sur <code>a</code>. <span class="fn-cost">O(1) rotations + <code>sort_three</code></span></p>
+<pre><code class="language-c">void	sort_four(t_push_swap *ps)
+{
+	int	lowest;
+
+	lowest = get_lowest_val(ps->a);
+	while (ps->a-&gt;value != lowest)
+	{
+		if (get_val_position(ps->a, lowest) &gt; 1)
+			op_rra(ps);
+		else
+			op_ra(ps);
+	}
+	op_pb(ps);
+	sort_three(ps);
+	op_pa(ps);
+}</code></pre>
+<p><strong>Exemple</strong> — <code>[3, 1, 4, 2]</code> → <code>ra</code> → <code>[1, 4, 2, 3]</code> → <code>pb</code> → <code>a = [4, 2, 3]</code>, <code>b = [1]</code> → <code>sort_three</code> (<code>ra</code>) → <code>a = [2, 3, 4]</code> → <code>pa</code> → <code>[1, 2, 3, 4]</code>.</p>
+<ul><li><code>get_val_position</code> renvoie la position du minimum ; au-delà de l'indice 1, la rotation inverse est plus courte.</li></ul>
+</section>
+
+<section class="function-card" data-group="S">
+<h3 id="sort_five"><code>sort_five</code><span class="family-badge">Petite taille</span></h3>
+<p><strong>Rôle</strong> — Même principe avec cinq éléments : extrait le minimum, trie les quatre restants avec <code>sort_four</code>, puis le remet en place. <span class="fn-cost">O(1) rotations + <code>sort_four</code></span></p>
+<pre><code class="language-c">void	sort_five(t_push_swap *ps)
+{
+	int	lowest;
+
+	lowest = get_lowest_val(ps->a);
+	while (ps->a-&gt;value != lowest)
+	{
+		if (get_val_position(ps->a, lowest) &gt; 2)
+			op_rra(ps);
+		else
+			op_ra(ps);
+	}
+	op_pb(ps);
+	sort_four(ps);
+	op_pa(ps);
+}</code></pre>
+<p><strong>Exemple</strong> — <code>[5, 4, 3, 2, 1]</code> : le <code>1</code> est en position 4, donc <code>rra</code> le ramène en tête ; <code>pb</code> le met de côté, <code>sort_four</code> trie le reste, <code>pa</code> le replace en haut.</p>
+</section>
+
+<section class="function-card" data-group="S">
+<h3 id="sort_selection"><code>sort_selection</code><span class="family-badge">Simple</span></h3>
+<p><strong>Rôle</strong> — Pour <code>n &gt; 5</code> : extrait les rangs <code>0, 1, … n-1</code> un par un. Chaque rang est amené en haut de <code>a</code> par la rotation la plus courte, puis poussé sur <code>b</code>. Les <code>pa</code> finaux reconstruisent <code>a</code> trié. <span class="fn-cost">O(n²) opérations</span></p>
+<pre><code class="language-c">static void	rotate_to_top(t_push_swap *ps, int value)
+{
+	int	size;
+	int	pos;
+
+	size = stack_size(ps-&gt;a);
+	pos = get_val_position(ps-&gt;a, value);
+	while (ps-&gt;a-&gt;value != value)
+	{
+		if (pos &lt;= size / 2)
+			op_ra(ps);
+		else
+			op_rra(ps);
+	}
+}
+
+void	sort_selection(t_push_swap *ps)
+{
+	int	target;
+	int	size;
+
+	size = stack_size(ps-&gt;a);
+	target = 0;
+	while (target &lt; size)
+	{
+		rotate_to_top(ps, target);
+		op_pb(ps);
+		target++;
+	}
+	while (ps-&gt;b)
+		op_pa(ps);
+}</code></pre>
+<ul>
+<li>Une extraction coûte au plus <code>n/2</code> rotations et un <code>pb</code>, d'où environ <code>n²/8 + 2n</code> opérations sur une entrée aléatoire.</li>
+<li>Les rangs sont extraits dans l'ordre croissant ; les <code>pa</code> finaux rebâtissent <code>a</code> du plus petit au plus grand.</li>
+<li>La mémoire auxiliaire reste <code>O(1)</code> : les piles sont modifiées en place.</li>
+</ul>
+</section>
+
+<section class="function-card" data-group="S">
+<h3 id="sort_medium"><code>sort_medium</code><span class="family-badge">Medium</span></h3>
+<p><strong>Rôle</strong> — Partitionne <code>a</code> en paquets de rangs, les pousse sur <code>b</code>, puis extrait les maxima de <code>b</code> pour reconstruire <code>a</code>. La taille de paquet vaut <code>15</code> jusqu'à 100 éléments, <code>35</code> au-delà. <span class="fn-cost">O(n√n) opérations</span></p>
+<pre><code class="language-c">void	push_chunks_to_b(t_push_swap *ps, int range)
+{
+	int	i;
+
+	i = 0;
+	while (ps-&gt;a != NULL)
+	{
+		if (ps-&gt;a-&gt;value &lt;= i)
+		{
+			op_pb(ps);
+			op_rb(ps);
+			i++;
+		}
+		else if (ps-&gt;a-&gt;value &lt;= i + range)
+		{
+			op_pb(ps);
+			i++;
+		}
+		else
+			op_ra(ps);
+	}
+}
+
+void	push_back_to_a(t_push_swap *ps)
+{
+	int	max;
+	int	pos;
+	int	size;
+
+	while (ps-&gt;b != NULL)
+	{
+		max = get_highest_val(ps-&gt;b);
+		pos = get_val_position(ps-&gt;b, max);
+		size = stack_size(ps-&gt;b);
+		while (ps-&gt;b-&gt;value != max)
+		{
+			if (pos &lt;= size / 2)
+				op_rb(ps);
+			else
+				op_rrb(ps);
+		}
+		op_pa(ps);
+	}
+}
+
+void	sort_medium(t_push_swap *ps)
+{
+	int	size;
+	int	range;
+
+	size = stack_size(ps-&gt;a);
+	if (size &lt;= 100)
+		range = 15;
+	else
+		range = 35;
+	push_chunks_to_b(ps, range);
+	push_back_to_a(ps);
+}</code></pre>
+<ul>
+<li>Un rang déjà dans la zone triée (<code>value ≤ i</code>) est poussé puis tourné au fond de <code>b</code> : le fond de <code>b</code> se remplit dans l'ordre croissant.</li>
+<li>Les autres rangs du paquet sont simplement poussés ; ceux qui sont trop grands restent dans <code>a</code> et seront revus au tour suivant.</li>
+<li>Chaque paquet coûte au plus un passage sur <code>a</code> ; il y a environ <code>n / range</code> paquets, avec <code>range ≈ √n</code>, d'où <code>O(n√n)</code>.</li>
+<li>Mémoire auxiliaire : <code>O(1)</code> en plus des deux piles.</li>
+</ul>
+</section>
+
+<section class="function-card" data-group="S">
+<h3 id="sort_complex"><code>sort_complex</code><span class="family-badge">Complex</span></h3>
+<p><strong>Rôle</strong> — Tri radix LSD sur les rangs. Pour chaque bit, du poids faible au poids fort, les éléments dont le bit est à 1 restent dans <code>a</code> via <code>ra</code>, les autres sont poussés sur <code>b</code> ; les <code>pa</code> finaux regroupent les zéros avant les uns. <span class="fn-cost">O(n log n) opérations</span></p>
+<pre><code class="language-c">static int	count_bits(int n)
+{
+	int	bits;
+
+	bits = 0;
+	while ((1 &lt;&lt; bits) &lt; n)
+		bits++;
+	return (bits);
+}
+
+void	sort_complex(t_push_swap *ps)
+{
+	int	bit;
+	int	bits;
+	int	count;
+
+	bits = count_bits(stack_size(ps-&gt;a));
+	bit = 0;
+	while (bit &lt; bits)
+	{
+		count = stack_size(ps-&gt;a);
+		while (count-- &gt; 0)
+		{
+			if ((ps-&gt;a-&gt;value &gt;&gt; bit) &amp; 1)
+				op_ra(ps);
+			else
+				op_pb(ps);
+		}
+		while (ps-&gt;b)
+			op_pa(ps);
+		bit++;
+	}
+}</code></pre>
+<ul>
+<li><code>count</code> est figé au début de chaque passe : un élément poussé sur <code>b</code> n'est pas revisité pendant cette passe.</li>
+<li>Le nombre de passes est <code>ceil(log2 n)</code> : une seule passe pour 2 et 3 éléments, deux passes à partir de 4, etc.</li>
+<li>Le tri sur les rangs est déterministe et indépendant de l'ordre initial, ce qui explique les <code>1084</code> opérations pour 100 éléments quelle que soit l'entrée.</li>
+</ul>
+</section>
+
+<section class="function-card" data-group="S">
+<h3 id="sort_adaptive"><code>sort_adaptive</code><span class="family-badge">Adaptatif</span></h3>
+<p><strong>Rôle</strong> — Lit le disorder calculé une fois et choisit le régime : tri simple en dessous de <code>0.2</code>, par paquets en dessous de <code>0.5</code>, radix au-delà. Les piles de 5 éléments ou moins gardent toujours les séquences dédiées. <span class="fn-cost">O(1) de choix + stratégie</span></p>
+<pre><code class="language-c">t_strategy	choose_strategy(const t_push_swap *ps)
+{
+	if (ps-&gt;disorder &lt; 0.2)
+		return (SIMPLE);
+	if (ps-&gt;disorder &lt; 0.5)
+		return (MEDIUM);
+	return (COMPLEX);
+}
+
+void	sort_adaptive(t_push_swap *ps)
+{
+	ps-&gt;used = choose_strategy(ps);
+	if (stack_size(ps-&gt;a) &lt;= 5)
+		sort_simple(ps, stack_size(ps-&gt;a));
+	else if (ps-&gt;used == SIMPLE)
+		sort_simple(ps, stack_size(ps-&gt;a));
+	else if (ps-&gt;used == MEDIUM)
+		sort_medium(ps);
+	else
+		sort_complex(ps);
+}
+
+void	run_strategy(t_push_swap *ps, t_strategy strategy)
+{
+	ps-&gt;used = strategy;
+	if (strategy == ADAPTIVE)
+		sort_adaptive(ps);
+	else if (strategy == MEDIUM &amp;&amp; stack_size(ps-&gt;a) &gt; 5)
+		sort_medium(ps);
+	else if (strategy == COMPLEX &amp;&amp; stack_size(ps-&gt;a) &gt; 5)
+		sort_complex(ps);
+	else
+		sort_simple(ps, stack_size(ps-&gt;a));
+}</code></pre>
+<table>
+<thead><tr><th>Disorder</th><th>Stratégie choisie</th><th>Pourquoi</th></tr></thead>
+<tbody>
+<tr><td><code>&lt; 0.2</code></td><td>simple</td><td>Pile presque triée : les rotations courtes suffisent, environ <code>2n</code> opérations.</td></tr>
+<tr><td><code>0.2 ≤ d &lt; 0.5</code></td><td>medium</td><td>Le mélange est modéré : les paquets équilibrent passages sur <code>a</code> et extractions de <code>b</code>.</td></tr>
+<tr><td><code>≥ 0.5</code></td><td>complex</td><td>Pile proche du hasard ou inversée : le radix déterministe <code>O(n log n)</code> est le plus sûr.</td></tr>
+</tbody></table>
+<ul><li>Le libellé affiché par <code>--bench</code> reste <code>Adaptive</code>, mais la classe de complexité affichée est celle du régime réellement choisi, par exemple <code>Adaptive / O(n²)</code>.</li></ul>
+</section>
+
+<section class="function-card" data-group="S">
+<h3 id="print_bench"><code>print_bench</code><span class="family-badge">Benchmark</span></h3>
+<p><strong>Rôle</strong> — Écrit sur stderr le disorder, le nom de la stratégie demandée, la classe réellement utilisée, le total d'opérations et le détail par type. Ne touche jamais à stdout. <span class="fn-cost">O(1)</span></p>
+<pre><code class="language-c">void	print_bench(const t_push_swap *ps, t_strategy strategy)
+{
+	ft_putstr_fd("[bench] disorder: ", 2);
+	put_disorder(ps-&gt;disorder);
+	ft_putstr_fd("\n[bench] strategy: ", 2);
+	ft_putstr_fd(strategy_name(strategy), 2);
+	ft_putstr_fd(" / ", 2);
+	ft_putstr_fd(complexity_name(ps-&gt;used), 2);
+	ft_putstr_fd("\n[bench] total_ops: ", 2);
+	ft_putnbr_fd((int) ps-&gt;counts.total, 2);
+	print_swap_counts(&amp;ps-&gt;counts);
+}</code></pre>
+<p><strong>Exemple</strong> — <code>./push_swap --bench 2 1 3 6 5 8 2&gt;&amp;1 &gt;/dev/null</code> :</p>
+<pre><code class="language-text">[bench] disorder: 13.33%
+[bench] strategy: Adaptive / O(n²)
+[bench] total_ops: 16
+[bench] sa: 0 sb: 0 ss: 0 pa: 6 pb: 6
+[bench] ra: 3 rb: 0 rr: 0 rra: 1 rrb: 0 rrr: 0</code></pre>
+<ul><li><code>put_disorder</code> arrondit au centième de pourcent et ajoute le signe <code>%</code> ; <code>print_swap_counts</code> sort les onze compteurs en deux lignes.</li></ul>
+</section>
+
+<h3>Performances mesurées</h3>
+<p>Entrées aléatoires (<code>seq 1 n | shuf</code>), en nombre d'opérations générées :</p>
+<table>
+<thead><tr><th>n</th><th><code>--simple</code></th><th><code>--medium</code></th><th><code>--complex</code></th><th><code>--adaptive</code></th></tr></thead>
+<tbody>
+<tr><td>100</td><td>1310 – 1571</td><td>546 – 585</td><td>1084</td><td>558 – 1084</td></tr>
+<tr><td>500</td><td>31039 – 33510</td><td>4932 – 5095</td><td>6784</td><td>5053 – 6784</td></tr>
+</tbody></table>
+<p>Objectifs du sujet : pour 100 nombres, <code>&lt; 2000</code> pour valider, <code>&lt; 1500</code> pour bien faire et <code>&lt; 700</code> pour l'excellence ; pour 500 nombres, <code>&lt; 12000</code>, <code>&lt; 8000</code> et <code>&lt; 5500</code>. Le mode adaptatif et <code>--medium</code> se situent entre « bien » et « excellent », et <code>--complex</code> reste dans les objectifs. Sur une entrée presque triée, l'adaptatif retombe sur le tri simple et tourne autour de <code>2n</code> opérations.</p>
+
+<h2 id="5-compiler-et-tester">5. Compiler et tester</h2>
+<pre><code class="language-sh">cd TroncCommun/ft_push_swap
+make</code></pre>
+<p>Le <code>Makefile</code> compile avec <code>cc -Wall -Wextra -Werror</code> et lie la Libft embarquée :</p>
+<table>
+<thead><tr><th>Règle</th><th>Effet</th></tr></thead>
+<tbody>
+<tr><td><code>all</code></td><td>Construit <code>push_swap</code>.</td></tr>
+<tr><td><code>clean</code></td><td>Supprime les fichiers objets du projet et de la Libft.</td></tr>
+<tr><td><code>fclean</code></td><td>Supprime les objets et le binaire <code>push_swap</code>.</td></tr>
+<tr><td><code>re</code></td><td>Relance <code>fclean</code> puis <code>all</code>.</td></tr>
+</tbody></table>
+
+<p><strong>Utilisation</strong> — les options se placent avant les nombres :</p>
+<pre><code class="language-sh">./push_swap [--simple|--medium|--complex|--adaptive] [--bench] [--calcule] &lt;integers...&gt;</code></pre>
+<ul>
+<li>Les entiers peuvent être séparés (<code>./push_swap 3 2 1</code>) ou groupés dans une chaîne citée (<code>./push_swap "3 2 1"</code>).</li>
+<li>Le premier argument est le sommet de <code>a</code>.</li>
+<li><code>--adaptive</code> est le défaut ; chaque sélecteur accepte n'importe quelle taille valide.</li>
+<li><code>--bench</code> écrit le rapport sur stderr.</li>
+<li><code>--calcule</code> désactive l'impression des opérations : le programme ne sort rien sur stdout, mais les compteurs continuent d'être mis à jour. Combiné à <code>--bench</code>, il ne reste que les métriques sur stderr.</li>
+<li>Sans argument, rien n'est affiché et le programme rend la main avec le code <code>0</code>.</li>
+</ul>
+
+<p><strong>Exemple</strong> — <code>./push_swap 2 1 3 6 5 8</code> :</p>
+<pre><code class="language-text">ra
+pb
+rra
+pb
+pb
+ra
+pb
+ra
+pb
+pb
+pa
+pa
+pa
+pa
+pa
+pa</code></pre>
+<pre><code class="language-sh">ARG="4 67 3 87 23"; ./push_swap --adaptive $ARG | wc -l
+# 9</code></pre>
+
+<p><strong>Erreurs</strong> — toute entrée invalide affiche <code>Error</code> sur stderr et sort avec le code <code>1</code>, sans rien sur stdout :</p>
+<pre><code class="language-sh">./push_swap --adaptive 0 one 2 3
+# Error</code></pre>
+<pre><code class="language-sh">./push_swap 1 2 2      # doublon
+./push_swap 2147483648 # hors int
+./push_swap --inconnu 3 2 1
+# Error</code></pre>
+
+<p><strong>Vérifications</strong> — la Norme, la mémoire et les objectifs de performance :</p>
+<pre><code class="language-sh">norminette *.c *.h Libft/*.c Libft/*.h
+valgrind --leak-check=full --show-leak-kinds=all ./push_swap 5 4 3 2 1</code></pre>
+<ul>
+<li>Le checker du sujet vérifie que la sortie trie bien la pile ; un tester 42 comme <code>PswapTester</code> ajoute les cibles de performance.</li>
+<li>Comparer le nombre d'opérations aux cibles du sujet plutôt que seulement vérifier que la sortie trie la pile.</li>
+<li>Tester les tailles 0, 1, 2, 3, 4 et 5, puis 100 et 500, avec les quatre sélecteurs.</li>
+<li>Vérifier que stdout ne contient que les opérations autorisées, une par ligne.</li>
+<li>Valgrind doit signaler zéro fuite et zéro erreur, y compris sur un chemin d'erreur de parsing.</li>
+</ul>
+
+<h2 id="6-complexite-et-limites">6. Complexité et limites</h2>
+<p>Soit <code>n</code> le nombre d'entiers et <code>d = ceil(log2 n)</code> le nombre de bits utiles. La complexité ci-dessous est celle du nombre d'opérations générées, conformément au sujet.</p>
+<table>
+<thead><tr><th>Étape</th><th>Coût</th></tr></thead>
+<tbody>
+<tr><td>Validation et doublons</td><td><code>O(n²)</code> en temps</td></tr>
+<tr><td>Rangs</td><td><code>O(n²)</code> en temps, <code>O(n)</code> mémoire temporaire</td></tr>
+<tr><td>Disorder</td><td><code>O(n²)</code> en temps, <code>O(1)</code> mémoire</td></tr>
+<tr><td><code>--simple</code></td><td><code>O(n²)</code> opérations</td></tr>
+<tr><td><code>--medium</code></td><td><code>O(n√n)</code> opérations</td></tr>
+<tr><td><code>--complex</code></td><td><code>O(n log n)</code> opérations, soit <code>d</code> passes</td></tr>
+<tr><td><code>--adaptive</code></td><td>classe du régime choisi par le disorder</td></tr>
+<tr><td>Piles</td><td><code>O(n)</code> mémoire, libérées en fin de programme</td></tr>
+</tbody></table>
+
+<p><strong>Limites assumées</strong></p>
+<ul>
+<li>La mesure de complexité porte sur les opérations, pas sur le temps : une rotation parcourt la liste en <code>O(n)</code> mais compte pour <code>1</code>.</li>
+<li>Le parsing et le disorder sont en <code>O(n²)</code> ; ils sont négligeables devant les tris pour les tailles visées (100 et 500).</li>
+<li>Seuls les <code>int</code> valides et distincts sont acceptés. Les doublons, les débordements et les options inconnues produisent <code>Error</code> sur stderr et le code <code>1</code>.</li>
+<li>Les tailles 0 et 1 ne produisent aucune opération ; une pile déjà triée n'en produit pas non plus.</li>
+<li>Jusqu'à 5 éléments, les séquences dédiées sont toujours utilisées, même si un autre sélecteur est demandé.</li>
+<li>Les allocations de nœuds pendant un <code>push</code> ne sont pas propagées : le projet suppose que la mémoire est disponible pendant le tri.</li>
+<li>Il n'y a ni visualiseur ni checker intégré, ni bonus de sortie colorée : stdout reste strictement réservé aux opérations.</li>
+</ul>
+
+<blockquote><p><strong>Piège</strong> — le disorder doit être mesuré avant le premier mouvement. Après un <code>ra</code>, il change et le régime adaptatif ne correspondrait plus à l'entrée d'origine.</p></blockquote>
+<blockquote><p><strong>Piège</strong> — le radix ne fonctionne sur les bits que parce que les valeurs ont été remplacées par des rangs positifs. Trier directement des valeurs négatives avec <code>&gt;&gt;</code> donnerait un résultat faux.</p></blockquote>
+<blockquote><p><strong>Piège</strong> — <code>stack_last</code> et <code>get_val_position</code> parcourent la liste. Leur coût temporel est <code>O(n)</code> même s'ils n'impriment aucune opération.</p></blockquote>
+<blockquote><p><strong>Bonne pratique</strong> — tester chaque sélecteur sur les tailles 0 à 5, puis 100 et 500, et comparer le total d'opérations aux cibles du sujet avec <code>--bench --calcule</code>.</p></blockquote>
+</article>
+<div class="page-next"><span>Pour finir</span><a href="quiz.html">Faire le quiz <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></a></div>
+<footer class="site-footer"><p>push_swap — documentation du projet, compilée depuis le code source.</p><p><noscript><a href="index.html">Accueil</a> · <a href="notions.html">Notions</a> · <a href="fonctions.html">Fonctions</a> · <a href="ft_printf.html">ft_printf</a> · <a href="get_next_line.html">get_next_line</a> · <a href="push_swap.html">push_swap</a> · <a href="python.html">Python</a> · <a href="python_module_00.html">Module 00</a> · <a href="python_module_01.html">Module 01</a> · <a href="python_module_02.html">Module 02</a> · <a href="python_module_03.html">Module 03</a> · <a href="python_module_04.html">Module 04</a> · <a href="python_module_05_bis.html">Module 05 bis</a> · <a href="quiz.html">Quiz</a></noscript><span data-auto-footer-links><!-- Rempli par assets/app.js --></span></p></footer>
+</main>
+</div>
+</div>
+<a class="back-to-top" href="#contenu" data-back-to-top hidden aria-label="Retour en haut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"></path><path d="m5 12 7-7 7 7"></path></svg></a>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

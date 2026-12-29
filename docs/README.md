@@ -182,3 +182,14 @@ L'IA a été utilisée comme assistant de programmation pour :
 
 Les fonctions livrées ont été compilées, exécutées et validées par l'auteur,
 qui reste responsable de l'ensemble du rendu.
+
+## Site de documentation
+
+Le dossier [`cours`](cours) contient un site statique sans dépendance qui
+regroupe les fiches du tronc commun : notions de C, les 43 fonctions de la
+Libft, ft_printf, get_next_line, push_swap, les notions de Python (avec un
+lexique des termes techniques) et les modules Python 00, 01, 02, 03, 04 et
+05 bis.
+
+Ouvrir [`cours/index.html`](cours/index.html) directement dans un navigateur :
+le site fonctionne en `file://`, sans serveur ni build.

@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Python Module 02 — Garden Guardian : exceptions, try/except/else/finally, lever ValueError, erreurs personnalisées GardenError PlantError WaterError et nettoyage garanti.">
+<meta name="theme-color" content="#2563eb">
+<title>Python Module 02 · Garden Guardian — Tronc commun 42</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3E42%3C/text%3E%3C/svg%3E">
+<script>(function(){try{var t=localStorage.getItem("libft-theme");if(!t){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="python02">
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+<a class="brand" href="index.html"><span class="brand-mark">42</span><span class="brand-text"><strong>tronc commun</strong><small>cours &amp; référence</small></span></a>
+<button class="icon-btn sidebar-close" id="sidebar-close" type="button" aria-label="Fermer le menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+<nav class="nav-primary" aria-label="Navigation principale" data-auto-nav>
+<noscript>
+<a class="nav-link" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V21h14V9.5"></path><path d="M9 21v-6h6v6"></path></svg>Accueil</a>
+<p class="nav-label">Libft</p>
+<a class="nav-link" href="notions.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>Notions de C</a>
+<a class="nav-link" href="fonctions.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Les 43 fonctions</a>
+<p class="nav-label">ft_printf</p>
+<a class="nav-link" href="ft_printf.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>Le projet ft_printf</a>
+<p class="nav-label">get_next_line</p>
+<a class="nav-link" href="get_next_line.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>Le projet get_next_line</a>
+<p class="nav-label">push_swap</p>
+<a class="nav-link" href="push_swap.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16V4"></path><path d="M7 4 3 8"></path><path d="M7 4l4 4"></path><path d="M17 8v12"></path><path d="M17 20l4-4"></path><path d="M17 20l-4-4"></path></svg>Le projet push_swap</a>
+<p class="nav-label">Python</p>
+<a class="nav-link" href="python.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V7a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4h-4a4 4 0 0 0-4 4v2a4 4 0 0 0 4 4h4"></path><circle cx="9" cy="6" r=".8"></circle><circle cx="15" cy="18" r=".8"></circle></svg>Notions de Python</a>
+<a class="nav-link" href="python_module_00.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V11"></path><path d="M12 11C12 7 9 4 5 4c0 4 3 7 7 7z"></path><path d="M12 11c0-4 3-7 7-7 0 4-3 7-7 7z"></path></svg>Module 00 · Growing Code</a>
+<a class="nav-link" href="python_module_01.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V8"></path><path d="M12 8 6 15h12z"></path><path d="M12 3 4 12h16z"></path></svg>Module 01 · Garden Classes</a>
+<a class="nav-link active" href="python_module_02.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.2 7.5 8 9 4.8-1.5 8-4.5 8-9V6z"></path><path d="m9 12 2 2 4-4"></path></svg>Module 02 · Garden Guardian</a>
+<a class="nav-link" href="python_module_03.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5"></polygon></svg>Module 03 · Data Quest</a>
+<a class="nav-link" href="python_module_04.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"></rect><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9"></path><path d="M10 13h4"></path></svg>Module 04 · Data Archivist</a>
+<a class="nav-link" href="python_module_05_bis.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"></path><path d="M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"></path><path d="M7.5 15h9"></path></svg>Module 05 bis · The Codex</a>
+<p class="nav-label">Quiz</p>
+<a class="nav-link" href="quiz.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path></svg>Quiz</a>
+</noscript>
+<!-- Rempli par assets/app.js (SITE_PAGES). Ajouter une page = 1 ligne dans le JS. -->
+</nav>
+<div class="side-nav">
+<p class="side-label">Module 02</p>
+<div class="side-nav-scroll">
+<ul class="side-list side-functions">
+<li class="side-group"><span class="side-group-title">Chapitres</span><ul>
+<li><a href="#1-le-projet">1. Le projet</a></li>
+<li><a href="#2-try-except-else-finally">2. try / except / finally</a></li>
+<li><a href="#3-les-exercices">3. Les exercices</a></li>
+<li><a href="#4-erreurs-personnalisees">4. Erreurs personnalisées</a></li>
+<li><a href="#5-le-bloc-finally">5. Le bloc finally</a></li>
+<li><a href="#6-lancer-et-tester">6. Lancer et tester</a></li>
+<li><a href="#7-pieges-et-limites">7. Pièges et limites</a></li>
+</ul></li>
+<li class="side-group"><span class="side-group-title">Exercices</span><ul>
+<li><a href="#ft_first_exception"><code>ft_first_exception</code></a></li>
+<li><a href="#ft_raise_exception"><code>ft_raise_exception</code></a></li>
+<li><a href="#ft_different_errors"><code>ft_different_errors</code></a></li>
+<li><a href="#ft_custom_errors"><code>ft_custom_errors</code></a></li>
+<li><a href="#ft_finally_block"><code>ft_finally_block</code></a></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<div class="sidebar-footer"><span class="badge-42">42</span><span>Le Havre · Tronc commun</span></div></aside>
+<div class="sidebar-backdrop"></div>
+<div class="main">
+<header class="topbar"><div class="topbar-inner"><button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Ouvrir le menu" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"></path><path d="M4 12h16"></path><path d="M4 18h16"></path></svg></button><nav class="crumbs" aria-label="Fil d'Ariane"><a class="crumb-home" href="index.html" aria-label="Accueil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V21h14V9.5"></path><path d="M9 21v-6h6v6"></path></svg></a><span class="crumb-sep">/</span><span class="crumb-current">Python Module 02</span></nav><div class="topbar-actions"><button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Changer de thème" title="Changer de thème"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="M4.9 4.9l1.4 1.4"></path><path d="M17.7 17.7l1.4 1.4"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="M4.9 19.1l1.4-1.4"></path><path d="M17.7 6.3l1.4-1.4"></path></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"></path></svg></button></div></div><div class="progress" aria-hidden="true"><span id="progress-bar"></span></div></header>
+<main class="content" id="contenu">
+<section class="page-hero">
+<p class="eyebrow">Python · Module 02 · Projet</p>
+<h1>Garden Guardian</h1>
+<p class="lead">Cinq exercices pour apprivoiser les erreurs : lever une exception, capturer le bon type, créer ses propres erreurs et garantir le nettoyage avec <code>finally</code>.</p>
+<div class="meta-row"><span class="chip">5 exercices</span><span class="chip">Python 3.10+</span><span class="chip">Exceptions</span><span class="chip">try · except · finally</span></div>
+</section>
+<article class="doc-body">
+<aside class="essentials">
+<p class="essentials-title">En 30 secondes</p>
+<ul>
+<li>Chaque exercice est un script complet avec <code>main()</code> et <code>if __name__ == "__main__":</code>.</li>
+<li><code>try</code> contient le code risqué ; <code>except</code> capture un type d'erreur précis ; <code>else</code> s'exécute si aucune erreur ne survient ; <code>finally</code> s'exécute toujours.</li>
+<li><code>raise ValueError("...")</code> lève volontairement une erreur avec un message lisible.</li>
+<li>Une erreur personnalisée hérite d'une classe qui hérite elle-même de <code>Exception</code>.</li>
+<li>Le module ne plante jamais sur les entrées de test : les erreurs sont attrapées et affichées.</li>
+</ul>
+</aside>
+<p>Le projet <strong>Garden Guardian</strong> est le troisième module Python. Il reprend le thème du jardin et montre comment un programme réagit à des données invalides : température non numérique ou hors plage, opérations mathématiques impossibles, fichier absent, nom de plante mal formé. L'objectif est de comprendre le mécanisme des exceptions plutôt que de les subir.</p>
+
+<h2 id="1-le-projet">1. Le projet</h2>
+<p>Le module contient cinq exercices indépendants et un script de test. Chaque fichier peut être lancé directement avec <code>python3</code> : les démonstrations intégrées exécutent les cas valides et invalides.</p>
+<pre><code class="language-text">Python Module 02/
+├── ex0/ft_first_exception.py
+├── ex1/ft_raise_exception.py
+├── ex2/ft_different_errors.py
+├── ex3/ft_custom_errors.py
+├── ex4/ft_finally_block.py
+└── test_python_02.sh</code></pre>
+<table>
+<thead><tr><th>Exercice</th><th>Notion</th><th>Livrable</th></tr></thead>
+<tbody>
+<tr><td><code>ex0</code></td><td>Capturer une exception</td><td><code>input_temperature("abc")</code> gérée sans crash.</td></tr>
+<tr><td><code>ex1</code></td><td>Lever <code>ValueError</code></td><td>Température bornée entre 0 et 40 °C inclus.</td></tr>
+<tr><td><code>ex2</code></td><td>Plusieurs types d'erreurs</td><td><code>ValueError</code>, <code>ZeroDivisionError</code>, <code>FileNotFoundError</code>, <code>TypeError</code> et un cas sans erreur.</td></tr>
+<tr><td><code>ex3</code></td><td>Erreurs personnalisées</td><td><code>GardenError</code>, <code>PlantError</code>, <code>WaterError</code>.</td></tr>
+<tr><td><code>ex4</code></td><td><code>finally</code> et nettoyage</td><td>Fermeture du système d'arrosage même après une erreur ou un <code>return</code>.</td></tr>
+</tbody></table>
+<blockquote><p><strong>À retenir</strong> — Contrairement aux fichiers du module 00, chaque exercice du module 02 possède son propre <code>main()</code> et s'exécute seul.</p></blockquote>
+
+<h2 id="2-try-except-else-finally">2. Comprendre <code>try</code> / <code>except</code> / <code>else</code> / <code>finally</code></h2>
+<aside class="essentials">
+<p class="essentials-title">L'essentiel</p>
+<ul>
+<li>Le code qui peut échouer est placé dans <code>try</code>.</li>
+<li>Un bloc <code>except Type as error</code> ne capture que l'erreur demandée et donne accès à son message.</li>
+<li><code>else</code> s'exécute uniquement si le <code>try</code> arrive au bout sans exception.</li>
+<li><code>finally</code> s'exécute dans tous les cas, y compris après <code>return</code> ou <code>raise</code>.</li>
+</ul>
+</aside>
+<pre><code class="language-python">try:
+    result = int(value)
+except ValueError as error:
+    print(f"Caught ValueError: {error}")
+else:
+    print(f"Value is {result}")
+finally:
+    print("Cleanup done")</code></pre>
+<table>
+<thead><tr><th>Exception Python</th><th>Cause typique</th><th>Exemple du module</th></tr></thead>
+<tbody>
+<tr><td><code>ValueError</code></td><td>Conversion impossible ou valeur refusée.</td><td><code>int("abc")</code>, température hors plage.</td></tr>
+<tr><td><code>ZeroDivisionError</code></td><td>Division par zéro.</td><td><code>10 / 0</code>.</td></tr>
+<tr><td><code>FileNotFoundError</code></td><td>Fichier introuvable à l'ouverture.</td><td><code>open("/non/existent/file")</code>.</td></tr>
+<tr><td><code>TypeError</code></td><td>Opération entre types incompatibles.</td><td><code>"garden" + 3</code>.</td></tr>
+</tbody></table>
+<blockquote><p><strong>Piège</strong> — Un <code>try</code> trop large masque les bugs : capturer un type précis et laisser les autres erreurs remonter aide à diagnostiquer.</p></blockquote>
+
+<h2 id="3-les-exercices">3. Les exercices</h2>
+<p>Les extraits ci-dessous sont le code réel du dépôt. Les sorties correspondent à l'exécution directe de chaque script.</p>
+
+<h3 id="ft_first_exception"><code>ex0 · ft_first_exception</code></h3>
+<p><strong>Rôle</strong> — Convertir une chaîne en entier et capturer le <code>ValueError</code> sans arrêter le programme.<span class="fn-cost">O(1)</span></p>
+<pre><code class="language-python">def input_temperature(temp_str: str) -&gt; int:
+    return int(temp_str)
+
+
+def test_temperature() -&gt; None:
+    print("=== Garden Temperature ===")
+    for data in ("25", "abc"):
+        print(f"\nInput data is '{data}'")
+        try:
+            print(f"Temperature is now {input_temperature(data)}°C")
+        except ValueError as error:
+            print(f"Caught input_temperature error: {error}")
+    print("\nAll tests completed - program didn't crash!")</code></pre>
+<pre><code class="language-text">=== Garden Temperature ===
+
+Input data is '25'
+Temperature is now 25°C
+
+Input data is 'abc'
+Caught input_temperature error: invalid literal for int() with base 10: 'abc'
+
+All tests completed - program didn't crash!</code></pre>
+<ul>
+<li><code>input_temperature</code> ne fait aucune validation : c'est <code>int()</code> qui lève <code>ValueError</code> sur <code>"abc"</code>.</li>
+<li>La boucle continue après l'erreur : le second tour est capturé, le programme ne s'arrête pas.</li>
+<li>Le message affiché vient directement de l'objet exception capturé dans <code>error</code>.</li>
+</ul>
+
+<h3 id="ft_raise_exception"><code>ex1 · ft_raise_exception</code></h3>
+<p><strong>Rôle</strong> — Refuser une température hors de l'intervalle 0–40 °C en levant soi-même une exception.<span class="fn-cost">O(1)</span></p>
+<pre><code class="language-python">def input_temperature(temp_str: str) -&gt; int:
+    temperature = int(temp_str)
+    if temperature &gt; 40:
+        raise ValueError(f"{temperature}°C is too hot for plants (max 40°C)")
+    if temperature &lt; 0:
+        raise ValueError(f"{temperature}°C is too cold for plants (min 0°C)")
+    return temperature
+
+
+def test_temperature() -&gt; None:
+    print("=== Garden Temperature Checker ===")
+    for data in ("25", "abc", "100", "-50"):
+        print(f"\nInput data is '{data}'")
+        try:
+            print(f"Temperature is now {input_temperature(data)}°C")
+        except ValueError as error:
+            print(f"Caught input_temperature error: {error}")
+    print("\nAll tests completed - program didn't crash!")</code></pre>
+<pre><code class="language-text">=== Garden Temperature Checker ===
+
+Input data is '25'
+Temperature is now 25°C
+
+Input data is 'abc'
+Caught input_temperature error: invalid literal for int() with base 10: 'abc'
+
+Input data is '100'
+Caught input_temperature error: 100°C is too hot for plants (max 40°C)
+
+Input data is '-50'
+Caught input_temperature error: -50°C is too cold for plants (min 0°C)
+
+All tests completed - program didn't crash!</code></pre>
+<ul>
+<li>Les bornes sont inclusives : <code>0</code> et <code>40</code> sont acceptés, <code>-1</code> et <code>41</code> sont refusés.</li>
+<li>Le même type <code>ValueError</code> couvre trois cas : conversion impossible, trop chaud, trop froid.</li>
+<li><code>raise</code> interrompt immédiatement la fonction : le <code>return temperature</code> n'est pas atteint.</li>
+</ul>
+
+<h3 id="ft_different_errors"><code>ex2 · ft_different_errors</code></h3>
+<p><strong>Rôle</strong> — Provoquer puis capturer quatre types d'erreurs différents et montrer qu'une opération peut aussi réussir.<span class="fn-cost">O(1)</span></p>
+<pre><code class="language-python">def garden_operations(operation_number: int) -&gt; None:
+    if operation_number == 0:
+        int("abc")
+    elif operation_number == 1:
+        10 / 0
+    elif operation_number == 2:
+        open("/non/existent/file")
+    elif operation_number == 3:
+        "garden" + operation_number
+
+
+def test_error_types() -&gt; None:
+    print("=== Garden Error Types Demo ===")
+    operation = 0
+    while operation &lt; 5:
+        print(f"Testing operation {operation}...")
+        try:
+            garden_operations(operation)
+        except ValueError as error:
+            print(f"Caught ValueError: {error}")
+        except ZeroDivisionError as error:
+            print(f"Caught ZeroDivisionError: {error}")
+        except FileNotFoundError as error:
+            print(f"Caught FileNotFoundError: {error}")
+        except TypeError as error:
+            print(f"Caught TypeError: {error}")
+        else:
+            print("Operation completed successfully")
+        operation = operation + 1
+    print("\nAll error types tested successfully!")</code></pre>
+<pre><code class="language-text">=== Garden Error Types Demo ===
+Testing operation 0...
+Caught ValueError: invalid literal for int() with base 10: 'abc'
+Testing operation 1...
+Caught ZeroDivisionError: division by zero
+Testing operation 2...
+Caught FileNotFoundError: [Errno 2] No such file or directory: '/non/existent/file'
+Testing operation 3...
+Caught TypeError: can only concatenate str (not "int") to str
+Testing operation 4...
+Operation completed successfully
+
+All error types tested successfully!</code></pre>
+<ul>
+<li>Chaque <code>except</code> cible un type précis ; l'ordre des clauses n'a pas d'importance ici car les types sont disjoints.</li>
+<li>L'opération 4 n'entre dans aucun <code>if</code> : elle ne lève rien, donc le bloc <code>else</code> s'exécute.</li>
+<li>Le code fautif est volontairement laissé tel quel : les expressions lèvent l'erreur par elles-mêmes.</li>
+</ul>
+
+<h3 id="ft_custom_errors"><code>ex3 · ft_custom_errors</code></h3>
+<p><strong>Rôle</strong> — Définir une hiérarchie d'erreurs du jardin et montrer qu'un parent capture aussi ses sous-classes.<span class="fn-cost">O(1)</span></p>
+<pre><code class="language-python">class GardenError(Exception):
+    def __init__(self, message: str = "Unknown garden error") -&gt; None:
+        super().__init__(message)
+
+
+class PlantError(GardenError):
+    def __init__(self, message: str = "Unknown plant error") -&gt; None:
+        super().__init__(message)
+
+
+class WaterError(GardenError):
+    def __init__(self, message: str = "Unknown water error") -&gt; None:
+        super().__init__(message)
+
+
+def water_plant(plant_name: str) -&gt; None:
+    if plant_name == "tomato":
+        raise PlantError("The tomato plant is wilting!")
+
+
+def fill_tank(liters: int) -&gt; None:
+    if liters &lt;= 0:
+        raise WaterError("Not enough water in the tank!")</code></pre>
+<pre><code class="language-text">=== Custom Garden Errors Demo ===
+
+Testing PlantError...
+Caught PlantError: The tomato plant is wilting!
+
+Testing WaterError...
+Caught WaterError: Not enough water in the tank!
+
+Testing catching all garden errors...
+Caught GardenError: The tomato plant is wilting!
+Caught GardenError: Not enough water in the tank!
+
+All custom error types work correctly!</code></pre>
+<ul>
+<li><code>GardenError</code> hérite d'<code>Exception</code> ; <code>PlantError</code> et <code>WaterError</code> héritent de <code>GardenError</code>.</li>
+<li>Le message par défaut est défini dans la signature du constructeur.</li>
+<li><code>super().__init__(message)</code> transmet le message à <code>Exception</code> pour que <code>str(error)</code> fonctionne.</li>
+<li>Un <code>except GardenError</code> capture <code>PlantError</code> et <code>WaterError</code>, mais pas une erreur sans rapport comme <code>ValueError</code>.</li>
+</ul>
+
+<h3 id="ft_finally_block"><code>ex4 · ft_finally_block</code></h3>
+<p><strong>Rôle</strong> — Garantir la fermeture du système d'arrosage, que les plantes soient valides ou non.<span class="fn-cost">O(n)</span></p>
+<pre><code class="language-python">class GardenError(Exception):
+    def __init__(self, message: str = "Unknown garden error") -&gt; None:
+        super().__init__(message)
+
+
+class PlantError(GardenError):
+    def __init__(self, message: str = "Unknown plant error") -&gt; None:
+        super().__init__(message)
+
+
+def water_plant(plant_name: str) -&gt; None:
+    if plant_name.capitalize() != plant_name:
+        raise PlantError(f"Invalid plant name to water: '{plant_name}'")
+    print(f"Watering {plant_name}: [OK]")
+
+
+def test_watering_system(plants: list[str]) -&gt; None:
+    print("Opening watering system")
+    try:
+        for plant in plants:
+            water_plant(plant)
+    except PlantError as error:
+        print(f"Caught PlantError: {error}")
+        print(".. ending tests and returning to main")
+        return
+    finally:
+        print("Closing watering system")</code></pre>
+<pre><code class="language-text">=== Garden Watering System ===
+
+Testing valid plants...
+Opening watering system
+Watering Tomato: [OK]
+Watering Lettuce: [OK]
+Watering Carrots: [OK]
+Closing watering system
+
+Testing invalid plants...
+Opening watering system
+Watering Tomato: [OK]
+Caught PlantError: Invalid plant name to water: 'lettuce'
+.. ending tests and returning to main
+Closing watering system
+
+Cleanup always happens, even with errors!</code></pre>
+<ul>
+<li><code>plant_name.capitalize() != plant_name</code> détecte un nom qui n'est pas déjà capitalisé : <code>"lettuce"</code> échoue, <code>"Lettuce"</code> passe.</li>
+<li>Le <code>return</code> dans <code>except</code> ne saute pas le <code>finally</code> : la ligne de fermeture s'affiche quand même.</li>
+<li>La boucle s'arrête à la première plante invalide puisque l'exception remonte hors du <code>for</code>.</li>
+</ul>
+
+<h2 id="4-erreurs-personnalisees">4. Erreurs personnalisées</h2>
+<p>Créer ses propres exceptions rend les erreurs lisibles et permettent à l'appelant de choisir la granularité de ses captures.</p>
+<pre><code class="language-python">class GardenError(Exception):
+    def __init__(self, message: str = "Unknown garden error") -&gt; None:
+        super().__init__(message)
+
+
+class PlantError(GardenError):
+    def __init__(self, message: str = "Unknown plant error") -&gt; None:
+        super().__init__(message)
+
+
+class WaterError(GardenError):
+    def __init__(self, message: str = "Unknown water error") -&gt; None:
+        super().__init__(message)</code></pre>
+<table>
+<thead><tr><th>Capture</th><th>Attrape</th><th>N'attrape pas</th></tr></thead>
+<tbody>
+<tr><td><code>except PlantError</code></td><td><code>PlantError</code> et ses futures sous-classes.</td><td><code>WaterError</code>, <code>GardenError</code> seul.</td></tr>
+<tr><td><code>except WaterError</code></td><td><code>WaterError</code>.</td><td><code>PlantError</code>.</td></tr>
+<tr><td><code>except GardenError</code></td><td><code>GardenError</code>, <code>PlantError</code>, <code>WaterError</code>.</td><td><code>ValueError</code>, <code>TypeError</code>, etc.</td></tr>
+</tbody></table>
+<blockquote><p><strong>Bonne pratique</strong> — Placer les <code>except</code> les plus spécifiques avant les plus généraux si les classes sont dans la même hiérarchie. Capturer <code>GardenError</code> reste plus sûr que <code>except Exception:</code>.</p></blockquote>
+
+<h2 id="5-le-bloc-finally">5. Le bloc <code>finally</code></h2>
+<aside class="essentials">
+<p class="essentials-title">L'essentiel</p>
+<ul>
+<li><code>finally</code> s'exécute après le <code>try</code>, après un <code>except</code>, après un <code>else</code>, et même après <code>return</code>, <code>break</code> ou <code>raise</code>.</li>
+<li>Il sert à libérer une ressource : fichier, connexion, verrou, système d'arrosage.</li>
+<li>Un <code>return</code> dans <code>finally</code> masquerait l'exception ou le retour précédent : à éviter.</li>
+</ul>
+</aside>
+<pre><code class="language-python">try:
+    for plant in plants:
+        water_plant(plant)
+except PlantError as error:
+    print(f"Caught PlantError: {error}")
+    return
+finally:
+    print("Closing watering system")</code></pre>
+<blockquote><p><strong>Piège</strong> — Sans <code>finally</code>, le <code>return</code> du <code>except</code> quitterait la fonction avant la fermeture du système. Le <code>finally</code> garantit que la fermeture a toujours lieu.</p></blockquote>
+
+<h2 id="6-lancer-et-tester">6. Lancer et tester</h2>
+<p>Chaque exercice s'exécute directement :</p>
+<pre><code class="language-sh">cd "TroncCommun/Python Module 02"
+python3 ex4/ft_finally_block.py</code></pre>
+<p>Le tester du module vérifie les fonctions, les types d'erreurs, l'héritage des exceptions, le comportement de <code>finally</code>, les annotations et le style :</p>
+<pre><code class="language-sh">cd "TroncCommun/Python Module 02"
+bash test_python_02.sh
+
+# seulement certains exercices
+bash test_python_02.sh 0 ex4</code></pre>
+<pre><code class="language-sh">python3 -m py_compile ex*/*.py
+python3 -m mypy ex*/*.py
+python3 -m flake8 ex*/*.py</code></pre>
+<ul>
+<li>Le script exige Python 3.10 ou plus récent et doit être lancé depuis le dossier qui contient <code>ex0/</code>, <code>ex1/</code>, etc.</li>
+<li>Chaque test tourne dans un processus séparé : les sorties et les erreurs sont comparées à celles attendues.</li>
+<li><code>mypy</code> et <code>flake8</code> sont optionnels ; le script les ignore s'ils ne sont pas installés.</li>
+</ul>
+
+<h2 id="7-pieges-et-limites">7. Pièges et limites</h2>
+<table>
+<thead><tr><th>Piège</th><th>Conséquence</th><th>Solution</th></tr></thead>
+<tbody>
+<tr><td><code>except Exception:</code> partout</td><td>Masque les bugs de programmation</td><td>Capturer le type attendu.</td></tr>
+<tr><td>Ordre des <code>except</code></td><td>Une sous-classe jamais atteinte</td><td>Spécifique avant générique.</td></tr>
+<tr><td>Oublier <code>super().__init__(message)</code></td><td>Message vide dans <code>str(error)</code></td><td>Appeler le constructeur parent.</td></tr>
+<tr><td><code>raise ValueError</code> sans message</td><td>Erreur peu lisible</td><td>Fournir un message explicite.</td></tr>
+<tr><td>Nettoyage hors <code>finally</code></td><td>Ressource non libérée sur erreur</td><td>Mettre le nettoyage dans <code>finally</code>.</td></tr>
+<tr><td><code>return</code> dans <code>finally</code></td><td>Exception ou retour précédent écrasé</td><td>Ne jamais retourner dans <code>finally</code>.</td></tr>
+</tbody></table>
+<blockquote><p><strong>Piège</strong> — Le capteur d'erreur ne dispense pas de valider les données : <code>input_temperature</code> lève une erreur, c'est l'appelant qui doit décider s'il l'attrape ou la laisse remonter.</p></blockquote>
+</article>
+<div class="page-next"><span>Projet suivant</span><a href="python_module_03.html">Module 03 · Data Quest <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></a></div>
+<footer class="site-footer"><p>Tronc commun — documentation des projets, compilée depuis le code source.</p><p><noscript><a href="index.html">Accueil</a> · <a href="notions.html">Notions C</a> · <a href="fonctions.html">Fonctions</a> · <a href="ft_printf.html">ft_printf</a> · <a href="get_next_line.html">get_next_line</a> · <a href="push_swap.html">push_swap</a> · <a href="python.html">Python</a> · <a href="python_module_00.html">Module 00</a> · <a href="python_module_01.html">Module 01</a> · <a href="python_module_02.html">Module 02</a> · <a href="python_module_03.html">Module 03</a> · <a href="python_module_04.html">Module 04</a> · <a href="python_module_05_bis.html">Module 05 bis</a> · <a href="quiz.html">Quiz</a></noscript><span data-auto-footer-links><!-- Rempli par assets/app.js --></span></p></footer>
+</main>
+</div>
+</div>
+<a class="back-to-top" href="#contenu" data-back-to-top hidden aria-label="Retour en haut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"></path><path d="m5 12 7-7 7 7"></path></svg></a>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

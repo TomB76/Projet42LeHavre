@@ -1,0 +1,1148 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Notions de Python pour le tronc commun 42 : interpréteur, types, collections, f-strings, conditions, boucles, fonctions, récursivité, type hints, classes, héritage, encapsulation, exceptions, générateurs, fichiers, environnements virtuels, packages, imports et lexique.">
+<meta name="theme-color" content="#2563eb">
+<title>Notions de Python — Tronc commun 42</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3E42%3C/text%3E%3C/svg%3E">
+<script>(function(){try{var t=localStorage.getItem("libft-theme");if(!t){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="python">
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+<a class="brand" href="index.html"><span class="brand-mark">42</span><span class="brand-text"><strong>tronc commun</strong><small>cours &amp; référence</small></span></a>
+<button class="icon-btn sidebar-close" id="sidebar-close" type="button" aria-label="Fermer le menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+<nav class="nav-primary" aria-label="Navigation principale" data-auto-nav>
+<noscript>
+<a class="nav-link" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V21h14V9.5"></path><path d="M9 21v-6h6v6"></path></svg>Accueil</a>
+<p class="nav-label">Libft</p>
+<a class="nav-link" href="notions.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>Notions de C</a>
+<a class="nav-link" href="fonctions.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Les 43 fonctions</a>
+<p class="nav-label">ft_printf</p>
+<a class="nav-link" href="ft_printf.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>Le projet ft_printf</a>
+<p class="nav-label">get_next_line</p>
+<a class="nav-link" href="get_next_line.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>Le projet get_next_line</a>
+<p class="nav-label">push_swap</p>
+<a class="nav-link" href="push_swap.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16V4"></path><path d="M7 4 3 8"></path><path d="M7 4l4 4"></path><path d="M17 8v12"></path><path d="M17 20l4-4"></path><path d="M17 20l-4-4"></path></svg>Le projet push_swap</a>
+<p class="nav-label">Python</p>
+<a class="nav-link active" href="python.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V7a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4h-4a4 4 0 0 0-4 4v2a4 4 0 0 0 4 4h4"></path><circle cx="9" cy="6" r=".8"></circle><circle cx="15" cy="18" r=".8"></circle></svg>Notions de Python</a>
+<a class="nav-link" href="python_module_00.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V11"></path><path d="M12 11C12 7 9 4 5 4c0 4 3 7 7 7z"></path><path d="M12 11c0-4 3-7 7-7 0 4-3 7-7 7z"></path></svg>Module 00 · Growing Code</a>
+<a class="nav-link" href="python_module_01.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V8"></path><path d="M12 8 6 15h12z"></path><path d="M12 3 4 12h16z"></path></svg>Module 01 · Garden Classes</a>
+<a class="nav-link" href="python_module_02.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.2 7.5 8 9 4.8-1.5 8-4.5 8-9V6z"></path><path d="m9 12 2 2 4-4"></path></svg>Module 02 · Garden Guardian</a>
+<a class="nav-link" href="python_module_03.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5"></polygon></svg>Module 03 · Data Quest</a>
+<a class="nav-link" href="python_module_04.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"></rect><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9"></path><path d="M10 13h4"></path></svg>Module 04 · Data Archivist</a>
+<a class="nav-link" href="python_module_05_bis.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"></path><path d="M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"></path><path d="M7.5 15h9"></path></svg>Module 05 bis · The Codex</a>
+<p class="nav-label">Quiz</p>
+<a class="nav-link" href="quiz.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path></svg>Quiz</a>
+</noscript>
+<!-- Rempli par assets/app.js (SITE_PAGES). Ajouter une page = 1 ligne dans le JS. -->
+</nav>
+<div class="side-nav">
+<p class="side-label">Notions de Python</p>
+<div class="side-nav-scroll">
+<ul class="side-list">
+<li><a href="#1-interpreteur-et-execution">1. Interpréteur et exécution</a></li>
+<li><a href="#2-variables-et-types">2. Variables et types</a></li>
+<li><a href="#3-chaines-et-f-strings">3. Chaînes et f-strings</a></li>
+<li><a href="#4-entrees-et-conversions">4. Entrées et conversions</a></li>
+<li><a href="#5-conditions-et-operateurs">5. Conditions</a></li>
+<li><a href="#6-boucles">6. Boucles</a></li>
+<li><a href="#7-fonctions-et-recursivite">7. Fonctions et récursivité</a></li>
+<li><a href="#8-type-hints">8. Type hints</a></li>
+<li><a href="#9-modules-et-point-d-entree">9. Modules et point d'entrée</a></li>
+<li><a href="#10-classes-et-objets">10. Classes et objets</a></li>
+<li><a href="#11-heritage-et-polymorphisme">11. Héritage</a></li>
+<li><a href="#12-encapsulation-et-methodes">12. Encapsulation</a></li>
+<li><a href="#13-erreurs-et-validation">13. Erreurs et validation</a></li>
+<li><a href="#14-collections">14. Collections</a></li>
+<li><a href="#15-comprehensions-et-generateurs">15. Compréhensions et générateurs</a></li>
+<li><a href="#16-ligne-de-commande">16. Ligne de commande</a></li>
+<li><a href="#17-fichiers-et-contextes">17. Fichiers et contexte</a></li>
+<li><a href="#18-packages-imports-et-cycles">18. Packages et imports</a></li>
+<li><a href="#19-environnements-dependances-et-configuration">19. Environnements et config</a></li>
+<li><a href="#20-lexique">20. Lexique</a></li>
+</ul>
+</div>
+</div>
+<div class="sidebar-footer"><span class="badge-42">42</span><span>Le Havre · Tronc commun</span></div></aside>
+<div class="sidebar-backdrop"></div>
+<div class="main">
+<header class="topbar"><div class="topbar-inner"><button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Ouvrir le menu" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"></path><path d="M4 12h16"></path><path d="M4 18h16"></path></svg></button><nav class="crumbs" aria-label="Fil d'Ariane"><a class="crumb-home" href="index.html" aria-label="Accueil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V21h14V9.5"></path><path d="M9 21v-6h6v6"></path></svg></a><span class="crumb-sep">/</span><span class="crumb-current">Notions de Python</span></nav><div class="topbar-actions"><button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Changer de thème" title="Changer de thème"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="M4.9 4.9l1.4 1.4"></path><path d="M17.7 17.7l1.4 1.4"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="M4.9 19.1l1.4-1.4"></path><path d="M17.7 6.3l1.4-1.4"></path></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"></path></svg></button></div></div><div class="progress" aria-hidden="true"><span id="progress-bar"></span></div></header>
+<main class="content" id="contenu">
+<section class="page-hero">
+<p class="eyebrow">Python · Cours</p>
+<h1>Les notions de Python</h1>
+<p class="lead">Le langage tel qu'il est utilisé dans les modules 00 à 05 bis : types, collections, fonctions, modules, classes, héritage, exceptions, générateurs, fichiers, packages et environnements virtuels, avec les extraits réels des exercices, et un lexique complet en fin de page.</p>
+<div class="meta-row"><span class="chip">20 chapitres</span><span class="chip">≈ 38 min</span><span class="chip">Python 3.10+</span><span class="chip">Type hints</span><span class="chip">Lexique</span></div>
+</section>
+<article class="doc-body">
+<aside class="essentials">
+<p class="essentials-title">En 30 secondes</p>
+<ul>
+<li>Python s'exécute directement : pas de <code>make</code> ni d'étape de compilation à lancer.</li>
+<li>L'indentation fait partie de la syntaxe : un bloc se définit par son décalage.</li>
+<li><code>input()</code> renvoie toujours une <code>str</code> : convertir avant de calculer.</li>
+<li>Les annotations (<code>name: str</code>, <code>-&gt; None</code>) documentent et aident <code>mypy</code>, mais ne valident rien à l'exécution.</li>
+<li>Une exception se capture avec <code>try/except</code> ; <code>finally</code> s'exécute toujours ; <code>yield</code> crée un générateur paresseux.</li>
+</ul>
+</aside>
+<p>Objectif : pouvoir expliquer chaque ligne des exercices <em>Growing Code</em>, <em>Garden Classes</em>, <em>Garden Guardian</em>, <em>Data Quest</em>, <em>Data Archivist</em> et <em>The Codex</em>, puis défendre les choix de conception des classes, la gestion des erreurs et l'organisation des packages.</p>
+<aside class="essentials">
+<p class="essentials-title">Les 6 réflexes</p>
+<ul>
+<li>Convertir les entrées : <code>int(input(...))</code>, puis gérer l'erreur.</li>
+<li>Un nom de fichier = un nom de module, sans <code>.py</code> dans l'<code>import</code>.</li>
+<li>Toute méthode reçoit <code>self</code> ; un constructeur s'appelle <code>__init__</code>.</li>
+<li>Un sous-objet qui a besoin du parent appelle <code>super().__init__(...)</code>.</li>
+<li>Valider les valeurs dans les setters, pas seulement à l'affichage.</li>
+<li>Capturer une exception précise et placer le nettoyage dans <code>finally</code>.</li>
+</ul>
+</aside>
+
+<h2 id="1-interpreteur-et-execution">1. Interpréteur et exécution</h2>
+<aside class="essentials">
+<p class="essentials-title">L'essentiel</p>
+<ul>
+<li><code>python3 fichier.py</code> exécute le fichier du haut vers le bas.</li>
+<li>Le module importé exécute aussi son code de premier niveau.</li>
+<li><code>if __name__ == "__main__":</code> sépare le programme du module réutilisable.</li>
+</ul>
+</aside>
+<p>Python est interprété : l'interpréteur lit le source et l'exécute. Il produit éventuellement un cache <code>__pycache__/*.pyc</code>, mais ce n'est pas un livrable et il se régénère tout seul.</p>
+<pre><code class="language-python">def ft_hello_garden():
+    print("Hello, Garden Community!")
+
+
+if __name__ == "__main__":
+    ft_hello_garden()</code></pre>
+<table>
+<thead><tr><th>Commande</th><th>Effet</th></tr></thead>
+<tbody>
+<tr><td><code>python3 --version</code></td><td>Vérifie l'interpréteur (3.10+ pour les modules).</td></tr>
+<tr><td><code>python3 fichier.py</code></td><td>Exécute un script.</td></tr>
+<tr><td><code>python3</code></td><td>Ouvre le REPL pour tester une expression.</td></tr>
+<tr><td><code>python3 -m py_compile fichier.py</code></td><td>Vérifie la syntaxe sans exécuter le script.</td></tr>
+<tr><td><code>python3 -m mypy .</code></td><td>Vérifie les annotations de type.</td></tr>
+</tbody></table>
+<blockquote><p><strong>Piège</strong> — Le nom du fichier ne doit pas écraser un module standard : un <code>random.py</code> local masque <code>random</code> de la bibliothèque standard.</p></blockquote>
+
+<h2 id="2-variables-et-types">2. Variables et types</h2>
+<aside class="essentials">
+<p class="essentials-title">L'essentiel</p>
+<ul>
+<li>Une variable est un nom lié à un objet ; aucun type n'est déclaré.</li>
+<li><code>int</code>, <code>float</code>, <code>str</code> et <code>bool</code> couvrent presque tous les exercices.</li>
+<li><code>/</code> renvoie un <code>float</code> ; <code>//</code> renvoie la division entière.</li>
+</ul>
+</aside>
+<pre><code class="language-python">name = "Rose"
+height = 25
+age = 30
+ratio = 0.8
+ready = age &gt; 60
+print(type(height), type(ratio), type(ready))</code></pre>
+<table>
+<thead><tr><th>Type</th><th>Exemple</th><th>Remarque</th></tr></thead>
+<tbody>
+<tr><td><code>int</code></td><td><code>25</code>, <code>-3</code></td><td>Entier de précision arbitraire.</td></tr>
+<tr><td><code>float</code></td><td><code>25.0</code>, <code>0.8</code></td><td>Virgule flottante, donc imprécis.</td></tr>
+<tr><td><code>str</code></td><td><code>"Rose"</code></td><td>Texte immuable.</td></tr>
+<tr><td><code>bool</code></td><td><code>True</code>, <code>False</code></td><td>Sous-type de <code>int</code>.</td></tr>
+<tr><td><code>NoneType</code></td><td><code>None</code></td><td>Absence de valeur.</td></tr>
+</tbody></table>
+<pre><code class="language-python">length = int("4")
+area = length * 5
+average = area / 2
+whole = area // 2
+power = 2 ** 10</code></pre>
+<blockquote><p><strong>Piège</strong> — <code>int("12.5")</code> lève <code>ValueError</code> : il faut passer par <code>float("12.5")</code> puis éventuellement <code>int(...)</code>.</p></blockquote>
+
+<h2 id="3-chaines-et-f-strings">3. Chaînes et f-strings</h2>
+<aside class="essentials">
+<p class="essentials-title">L'essentiel</p>
+<ul>
+<li>Une chaîne est immuable : les méthodes renvoient une nouvelle chaîne.</li>
+<li>Les f-strings formatent les valeurs : <code>f"{height:.1f}cm"</code>.</li>
+<li><code>capitalize()</code> met la première lettre en majuscule et le reste en minuscules.</li>
+</ul>
+</aside>
+<pre><code class="language-python">plant = "rose"
+label = plant.capitalize()
+height = 15.0
+print(f"{label}: {height:.1f}cm")</code></pre>
+<pre><code class="language-text">Rose: 15.0cm</code></pre>
+<table>
+<thead><tr><th>Opération</th><th>Exemple</th><th>Résultat</th></tr></thead>
+<tbody>
+<tr><td>Index</td><td><code>"Rose"[0]</code></td><td><code>'R'</code></td></tr>
+<tr><td>Slice</td><td><code>"Rose"[1:3]</code></td><td><code>'os'</code></td></tr>
+<tr><td>Longueur</td><td><code>len("Rose")</code></td><td><code>4</code></td></tr>
+<tr><td>Découpage</td><td><code>"a b".split()</code></td><td><code>['a', 'b']</code></td></tr>
+<tr><td>Assemblage</td><td><code>"-".join(["a", "b"])</code></td><td><code>'a-b'</code></td></tr>
+<tr><td>Nettoyage</td><td><code>" a ".strip()</code></td><td><code>'a'</code></td></tr>
+</tbody></table>
+<blockquote><p><strong>Piège</strong> — <code>"Age: " + 30</code> lève <code>TypeError</code> : concaténer avec <code>str(30)</code> ou utiliser une f-string.</p></blockquote>
+
+<h2 id="4-entrees-et-conversions">4. Entrées et conversions</h2>
+<aside class="essentials">
+<p class="essentials-title">L'essentiel</p>
+<ul>
+<li><code>input(prompt)</code> lit une ligne et renvoie une <code>str</code>.</li>
+<li>Convertir immédiatement avec <code>int()</code> ou <code>float()</code>.</li>
+<li><code>print(..., end=" ")</code> évite le saut de ligne quand l'affichage doit continuer.</li>
+</ul>
+</aside>
+<pre><code class="language-python">length = int(input("Enter length: "))
+width = int(input("Enter width: "))
+result = length * width
+print("Plot area:", result)</code></pre>
+<pre><code class="language-text">Enter length: 4
+Enter width: 5
+Plot area: 20</code></pre>
+<pre><code class="language-python">print("Created:", end=" ")
+plant.show()</code></pre>
+<blockquote><p><strong>Piège</strong> — Une entrée vide, un espace ou une lettre fait échouer <code>int()</code>. Sans <code>try/except</code>, le programme s'arrête avec <code>ValueError</code>.</p></blockquote>
+
+<h2 id="5-conditions-et-operateurs">5. Conditions et opérateurs</h2>
+<aside class="essentials">
+<p class="essentials-title">L'essentiel</p>
+<ul>
+<li><code>if</code> / <code>elif</code> / <code>else</code>, sans parenthèses obligatoires autour de la condition.</li>
+<li>Comparer avec <code>==</code> ; réserver <code>is</code> à <code>None</code> et aux singletons.</li>
+<li>Les valeurs vides ou nulles sont fausses : <code>0</code>, <code>""</code>, <code>[]</code>, <code>None</code>.</li>
+</ul>
+</aside>
+<pre><code class="language-python">name = seed_type.capitalize()
+if unit == "packets":
+    print(name, "seeds:", quantity, "packets available")
+elif unit == "grams":
+    print(name, "seeds:", quantity, "grams total")
+elif unit == "area":
+    print(name, "seeds: covers", quantity, "square meters")
+else:
+    print("Unknown unit type")</code></pre>
+<table>
+<thead><tr><th>Expression</th><th>Valeur</th></tr></thead>
+<tbody>
+<tr><td><code>3 &gt; 2 &gt; 1</code></td><td><code>True</code> (comparaison chaînée)</td></tr>
+<tr><td><code>not False</code></td><td><code>True</code></td></tr>
+<tr><td><code>True and False</code></td><td><code>False</code></td></tr>
+<tr><td><code>None is None</code></td><td><code>True</code></td></tr>
+<tr><td><code>bool("")</code></td><td><code>False</code></td></tr>
+</tbody></table>
+<blockquote><p><strong>Piège</strong> — <code>=</code> affecte, <code>==</code> compare. L'indentation définit le bloc : un <code>else</code> mal aligné change tout le comportement.</p></blockquote>
+
+<h2 id="6-boucles">6. Boucles</h2>
+<aside class="essentials">
+<p class="essentials-title">L'essentiel</p>
+<ul>
+<li><code>while</code> répète tant que la condition est vraie.</li>
+<li><code>for x in range(...)</code> parcourt une suite ; la borne de fin est exclue.</li>
+<li><code>break</code> sort, <code>continue</code> passe à l'itération suivante.</li>
+</ul>
+</aside>
+<pre><code class="language-python">until_harvest = int(input("Days until harvest: "))
+i = 0
+while i &lt; until_harvest:
+    i += 1
+    print("Day", i)
+print("Harvest time!")</code></pre>
+<pre><code class="language-python">for day in range(1, 8):
+    plant.grow()
+    plant.age()
+    print(f"=== Day {day} ===")
+    plant.show()</code></pre>
+<table>
+<thead><tr><th>Code</th><th>Valeurs</th></tr></thead>
+<tbody>
+<tr><td><code>range(3)</code></td><td><code>0, 1, 2</code></td></tr>
+<tr><td><code>range(1, 4)</code></td><td><code>1, 2, 3</code></td></tr>
+<tr><td><code>range(0, 10, 3)</code></td><td><code>0, 3, 6, 9</code></td></tr>
+<tr><td><code>enumerate(["a", "b"])</code></td><td><code>(0, 'a'), (1, 'b')</code></td></tr>
+</tbody></table>
+<blockquote><p><strong>Piège</strong> — <code>range(1, 8)</code> produit 7 jours, pas 8. Une boucle <code>while</code> dont la condition ne change jamais tourne indéfiniment.</p></blockquote>
+
+<h2 id="7-fonctions-et-recursivite">7. Fonctions et récursivité</h2>
+<aside class="essentials">
+<p class="essentials-title">L'essentiel</p>
+<ul>
+<li><code>def nom(parametres) -&gt; type:</code> déclare une fonction.</li>
+<li><code>return</code> renvoie une valeur ; sans <code>return</code>, la fonction renvoie <code>None</code>.</li>
+<li>Une fonction récursive a toujours un cas de base qui arrête les appels.</li>
+</ul>
+</aside>
+<pre><code class="language-python">def ft_count_harvest_recursive():
+    until_harvest = int(input("Days until harvest: "))
+
+    def count(day):
+        if day &lt;= until_harvest:
+            print("Day", day)
+            count(day + 1)
+        else:
+            print("Harvest time!")
+
+    count(1)</code></pre>
+<pre><code class="language-python">def grow(self) -&gt; None:
+    self.height += self.growth_rate
+
+def show(self) -&gt; None:
+    print(f"{self.name}: {self.height:.1f}cm, {self.age_days} days old")</code></pre>
+<ul>
+<li>La fonction interne <code>count</code> voit <code>until_harvest</code> grâce à la portée englobante.</li>
+<li>Chaque appel empile une frame : au-delà d'environ 1000 appels, Python lève <code>RecursionError</code>.</li>
+<li>Une valeur par défaut (<code>growth_rate: float = 0.8</code>) est évaluée une seule fois, à la définition.</li>
+</ul>
+<blockquote><p><strong>Piège</strong> — Un argument par défaut mutable (<code>def f(items=[])</code>) est partagé entre tous les appels. Utiliser <code>None</code> puis créer la liste dans la fonction.</p></blockquote>
+
+<h2 id="8-type-hints">8. Type hints</h2>
+<aside class="essentials">
+<p class="essentials-title">L'essentiel</p>
+<ul>
+<li>Les annotations documentent les paramètres et le retour.</li>
+<li>Elles ne sont pas vérifiées à l'exécution : <code>mypy</code> fait ce travail.</li>
+<li>Le projet utilise Python 3.10+, donc <code>int | None</code> est autorisé.</li>
+</ul>
+</aside>
+<pre><code class="language-python">def is_older_than_a_year(days: int) -&gt; bool:
+    return days &gt; 365
+
+@classmethod
+def anonymous(cls) -&gt; "Plant":
+    return cls("Unknown plant", 0.0, 0)
+
+def show_stats(plant: Plant) -&gt; None:
+    ...</code></pre>
+<table>
+<thead><tr><th>Annotation</th><th>Signification</th></tr></thead>
+<tbody>
+<tr><td><code>name: str</code></td><td>Paramètre de type chaîne.</td></tr>
+<tr><td><code>quantity: int</code></td><td>Paramètre entier.</td></tr>
+<tr><td><code>-&gt; None</code></td><td>La fonction ne renvoie rien d'utile.</td></tr>
+<tr><td><code>-&gt; bool</code></td><td>La fonction renvoie un booléen.</td></tr>
+<tr><td><code>list[Plant]</code></td><td>Liste d'objets <code>Plant</code>.</td></tr>
+<tr><td><code>"Plant"</code></td><td>Référence anticipée à une classe définie plus loin.</td></tr>
+</tbody></table>
+<pre><code class="language-sh">python3 -m mypy .
+python3 -m mypy --strict .</code></pre>
+<blockquote><p><strong>Piège</strong> — Une annotation fausse ne provoque pas d'erreur à l'exécution : seul <code>mypy</code> la signale. Annoter aussi les méthodes et le constructeur, sinon le contrôle est incomplet.</p></blockquote>
+
+<h2 id="9-modules-et-point-d-entree">9. Modules et point d'entrée</h2>
+<aside class="essentials">
+<p class="essentials-title">L'essentiel</p>
+<ul>
+<li>Un fichier <code>.py</code> est un module ; son nom d'import est le nom sans extension.</li>
+<li><code>import module</code> exécute le code de premier niveau du module.</li>
+<li><code>if __name__ == "__main__":</code> réserve le lancement direct.</li>
+</ul>
+</aside>
+<pre><code class="language-python">import sys
+
+sys.path.append(".")
+ft_module = __import__(exercise_file_name)
+ft_function = getattr(ft_module, exercise_file_name)
+ft_function()</code></pre>
+<table>
+<thead><tr><th>Forme</th><th>Usage</th></tr></thead>
+<tbody>
+<tr><td><code>import ft_plot_area</code></td><td>Importe le module, accès via <code>ft_plot_area.ft_plot_area()</code>.</td></tr>
+<tr><td><code>from ft_plot_area import ft_plot_area</code></td><td>Importe directement la fonction.</td></tr>
+<tr><td><code>python3 -m module</code></td><td>Lance un module comme programme.</td></tr>
+<tr><td><code>__import__(nom)</code></td><td>Import dynamique à partir d'une chaîne (helper <code>main.py</code>).</td></tr>
+<tr><td><code>getattr(module, nom)</code></td><td>Récupère un attribut par son nom (helper <code>main.py</code>).</td></tr>
+</tbody></table>
+<blockquote><p><strong>Piège</strong> — Le helper <code>main.py</code> ajoute <code>"."</code> au chemin : il doit être lancé depuis le dossier qui contient l'exercice, pas depuis la racine du module.</p></blockquote>
+
+<h2 id="10-classes-et-objets">10. Classes et objets</h2>
+<aside class="essentials">
+<p class="essentials-title">L'essentiel</p>
+<ul>
+<li><code>class Plant:</code> définit un type ; <code>Plant(...)</code> crée une instance.</li>
+<li><code>__init__</code> initialise les attributs de l'instance.</li>
+<li>Chaque méthode reçoit <code>self</code>, l'instance courante.</li>
+</ul>
+</aside>
+<pre><code class="language-python">class Plant:
+    def __init__(self, name: str, height: int, age: int) -&gt; None:
+        self.name = name
+        self.height = height
+        self.age = age
+
+    def show(self) -&gt; None:
+        print(f"{self.name}: {self.height}cm, {self.age} days old")
+
+
+plants = [
+    Plant("Rose", 25, 30),
+    Plant("Sunflower", 80, 45),
+]
+for plant in plants:
+    plant.show()</code></pre>
+<table>
+<thead><tr><th>Élément</th><th>Rôle</th></tr></thead>
+<tbody>
+<tr><td><code>class</code></td><td>Déclare un nouveau type.</td></tr>
+<tr><td><code>__init__</code></td><td>Constructeur appelé par <code>Plant(...)</code>.</td></tr>
+<tr><td><code>self</code></td><td>Référence à l'instance, passée implicitement.</td></tr>
+<tr><td>Attribut</td><td><code>self.height</code>, propre à chaque instance.</td></tr>
+<tr><td>Méthode</td><td>Fonction définie dans la classe, reçoit <code>self</code>.</td></tr>
+</tbody></table>
+<blockquote><p><strong>Piège</strong> — Un attribut défini sur la classe (<code>height = 0</code>) est partagé par toutes les instances tant qu'aucune ne le réaffecte. Définir les attributs variables dans <code>__init__</code>.</p></blockquote>
+
+<h2 id="11-heritage-et-polymorphisme">11. Héritage et polymorphisme</h2>
+<aside class="essentials">
+<p class="essentials-title">L'essentiel</p>
+<ul>
+<li><code>class Flower(Plant):</code> hérite des attributs et méthodes de <code>Plant</code>.</li>
+<li><code>super().__init__(...)</code> réutilise le constructeur du parent.</li>
+<li>Une méthode redéfinie dans l'enfant remplace celle du parent (polymorphisme).</li>
+</ul>
+</aside>
+<pre><code class="language-python">class Flower(Plant):
+    def __init__(
+        self,
+        name: str,
+        height: float,
+        age: int,
+        color: str,
+        growth_rate: float = 0.8,
+    ) -&gt; None:
+        super().__init__(name, height, age, growth_rate)
+        self._color = color
+        self._bloomed = False
+
+    def bloom(self) -&gt; None:
+        self._bloomed = True
+
+    def show(self) -&gt; None:
+        super().show()
+        print(f" Color: {self._color}")
+        if self._bloomed:
+            print(f" {self._name} is blooming beautifully!")
+        else:
+            print(f" {self._name} has not bloomed yet")</code></pre>
+<pre><code class="language-python">class Tree(Plant):
+    def __init__(
+        self,
+        name: str,
+        height: float,
+        age: int,
+        trunk_diameter: float,
+        growth_rate: float = 0.8,
+    ) -&gt; None:
+        super().__init__(name, height, age, growth_rate)
+        self._trunk_diameter = trunk_diameter
+
+    def produce_shade(self) -&gt; None:
+        print(
+            f"Tree {self._name} now produces a shade of "
+            f"{self._height:.1f}cm long and "
+            f"{self._trunk_diameter:.1f}cm wide."
+        )
+
+    def show(self) -&gt; None:
+        super().show()
+        print(f" Trunk diameter: {self._trunk_diameter:.1f}cm")</code></pre>
+<table>
+<thead><tr><th>Classe</th><th>Parent</th><th>Ajout principal</th></tr></thead>
+<tbody>
+<tr><td><code>Flower</code></td><td><code>Plant</code></td><td>Couleur, floraison, <code>show</code> étendu.</td></tr>
+<tr><td><code>Tree</code></td><td><code>Plant</code></td><td>Diamètre du tronc, ombre.</td></tr>
+<tr><td><code>Vegetable</code></td><td><code>Plant</code></td><td>Saison, valeur nutritive, <code>age</code> redéfini.</td></tr>
+<tr><td><code>Seed</code></td><td><code>Flower</code></td><td>Nombre de graines, affichage conditionnel.</td></tr>
+</tbody></table>
+<blockquote><p><strong>Piège</strong> — Oublier <code>super().__init__(...)</code> laisse les attributs du parent non initialisés : l'erreur surgit plus tard, souvent dans <code>show()</code>.</p></blockquote>
+
+<h2 id="12-encapsulation-et-methodes">12. Encapsulation, méthodes de classe et statistiques</h2>
+<aside class="essentials">
+<p class="essentials-title">L'essentiel</p>
+<ul>
+<li><code>_name</code> est une convention d'attribut interne, pas une protection réelle.</li>
+<li><code>@staticmethod</code> n'a ni <code>self</code> ni <code>cls</code> ; <code>@classmethod</code> reçoit la classe.</li>
+<li>Les getters et setters valident les valeurs et gardent l'objet cohérent.</li>
+</ul>
+</aside>
+<pre><code class="language-python">class Plant:
+    def __init__(self, name: str, height: float, age: int) -&gt; None:
+        self._name = name
+        self._height = 0.0
+        self._age = 0
+        self.set_height(height)
+        self.set_age(age)
+
+    def set_height(self, height: float) -&gt; bool:
+        if height &lt; 0:
+            print(f"{self._name}: Error, height can't be negative")
+            return False
+        self._height = height
+        return True
+
+    def get_height(self) -&gt; float:
+        return self._height</code></pre>
+<pre><code class="language-python">@staticmethod
+def is_older_than_a_year(days: int) -&gt; bool:
+    return days &gt; 365
+
+@classmethod
+def anonymous(cls) -&gt; "Plant":
+    return cls("Unknown plant", 0.0, 0)</code></pre>
+<pre><code class="language-python">class Plant:
+    class _Statistics:
+        def __init__(self) -&gt; None:
+            self._grow_count = 0
+            self._age_count = 0
+            self._show_count = 0
+
+        def display(self) -&gt; None:
+            print(
+                f"Stats: {self._grow_count} grow, "
+                f"{self._age_count} age, {self._show_count} show"
+            )</code></pre>
+<ul>
+<li><code>self._stats = self._Statistics()</code> crée un compteur propre à chaque plante.</li>
+<li><code>Tree._TreeStatistics</code> hérite de <code>Plant._Statistics</code> et ajoute le compteur d'ombre.</li>
+<li>Un setter renvoie <code>bool</code> : l'appelant sait si la mise à jour a été acceptée.</li>
+</ul>
+<blockquote><p><strong>Piège</strong> — <code>_height</code> reste accessible depuis l'extérieur. Pour une vraie validation à l'accès, utiliser une <code>@property</code>, mais les exercices se contentent de la convention et des setters.</p></blockquote>
+
+<h2 id="13-erreurs-et-validation">13. Erreurs et validation</h2>
+<aside class="essentials">
+<p class="essentials-title">L'essentiel</p>
+<ul>
+<li>Une entrée invalide lève <code>ValueError</code> ; un type incompatible lève <code>TypeError</code>.</li>
+<li><code>try/except</code> capture une erreur précise, jamais tout le programme.</li>
+<li>Valider au plus tôt : à la conversion et dans les setters.</li>
+</ul>
+</aside>
+<pre><code class="language-python">try:
+    age = int(input("Enter plant age in days: "))
+except ValueError:
+    print("Please enter a whole number")
+    age = 0</code></pre>
+<pre><code class="language-python">def set_age(self, age: int) -&gt; bool:
+    if age &lt; 0:
+        print(f"{self._name}: Error, age can't be negative")
+        return False
+    self._age = age
+    return True</code></pre>
+<pre><code class="language-python">def input_temperature(temp_str: str) -&gt; int:
+    temperature = int(temp_str)
+    if temperature &gt; 40:
+        raise ValueError(f"{temperature}°C is too hot for plants (max 40°C)")
+    return temperature</code></pre>
+<pre><code class="language-python">class GardenError(Exception):
+    def __init__(self, message: str = "Unknown garden error") -&gt; None:
+        super().__init__(message)
+
+
+class PlantError(GardenError):
+    def __init__(self, message: str = "Unknown plant error") -&gt; None:
+        super().__init__(message)</code></pre>
+<pre><code class="language-python">try:
+    for plant in plants:
+        water_plant(plant)
+except PlantError as error:
+    print(f"Caught PlantError: {error}")
+    return
+finally:
+    print("Closing watering system")</code></pre>
+<table>
+<thead><tr><th>Exception</th><th>Cause typique</th></tr></thead>
+<tbody>
+<tr><td><code>ValueError</code></td><td><code>int("abc")</code>, conversion impossible.</td></tr>
+<tr><td><code>ZeroDivisionError</code></td><td>Division par zéro.</td></tr>
+<tr><td><code>FileNotFoundError</code></td><td>Fichier introuvable à l'ouverture.</td></tr>
+<tr><td><code>TypeError</code></td><td>Mauvais type d'argument, opération incompatible.</td></tr>
+<tr><td><code>IndexError</code></td><td>Indice hors d'une liste ou d'une chaîne.</td></tr>
+<tr><td><code>AttributeError</code></td><td>Attribut ou méthode inexistant.</td></tr>
+<tr><td><code>RecursionError</code></td><td>Récursion sans cas de base.</td></tr>
+</tbody></table>
+<ul>
+<li><code>raise</code> lève volontairement une exception avec un message lisible.</li>
+<li>Une erreur personnalisée hérite d'<code>Exception</code> et peut être capturée par son parent.</li>
+<li><code>finally</code> s'exécute dans tous les cas, y compris après <code>return</code> ou <code>raise</code>.</li>
+</ul>
+<blockquote><p><strong>Piège</strong> — <code>except Exception:</code> ou <code>except:</code> masque aussi les bugs de programmation. Capturer <code>ValueError</code> quand on attend <code>ValueError</code>. <code>assert</code> sert au développement et disparaît avec <code>python3 -O</code>.</p></blockquote>
+
+<h2 id="14-collections">14. Collections</h2>
+<aside class="essentials">
+<p class="essentials-title">L'essentiel</p>
+<ul>
+<li><code>list</code> : ordonnée, modifiable, accepte les doublons.</li>
+<li><code>tuple</code> : ordonné, immuable, idéal pour retourner plusieurs valeurs.</li>
+<li><code>set</code> : non ordonné, sans doublon, avec union et intersection.</li>
+<li><code>dict</code> : associe une clé à une valeur et permet un accès rapide par clé.</li>
+</ul>
+</aside>
+<pre><code class="language-python">scores = [10, 20, 30]
+point = (1.0, 2.0, 2.0)
+succes = {"First Steps", "Boss Slayer"}
+inventaire = {"apple": 5, "banana": 3}
+
+succes.add("World Savior")
+tous = succes.union({"Treasure Hunter"})
+communs = succes.intersection({"First Steps", "Survivor"})
+inventaire.update({"magic_item": 1})</code></pre>
+<table>
+<thead><tr><th>Structure</th><th>Syntaxe</th><th>Usage typique</th></tr></thead>
+<tbody>
+<tr><td><code>list</code></td><td><code>[1, 2, 3]</code></td><td>Arguments <code>sys.argv[1:]</code>, scores, événements.</td></tr>
+<tr><td><code>tuple</code></td><td><code>(1.0, 2.0, 2.0)</code></td><td>Coordonnées, événements <code>(player, action)</code>.</td></tr>
+<tr><td><code>set</code></td><td><code>{"a", "b"}</code></td><td>Succès uniques, union, intersection, différence.</td></tr>
+<tr><td><code>dict</code></td><td><code>{"apple": 5}</code></td><td>Inventaire, scores par joueur.</td></tr>
+</tbody></table>
+<blockquote><p><strong>Piège</strong> — Un <code>set</code> n'a pas d'ordre garanti et ne s'indexe pas ; un <code>tuple</code> ne se modifie pas. Choisir la structure selon l'opération : ordre, unicité ou association clé/valeur.</p></blockquote>
+
+<h2 id="15-comprehensions-et-generateurs">15. Compréhensions et générateurs</h2>
+<aside class="essentials">
+<p class="essentials-title">L'essentiel</p>
+<ul>
+<li>Une compréhension construit une liste ou un dictionnaire en une expression.</li>
+<li><code>yield</code> transforme une fonction en générateur paresseux.</li>
+<li><code>next(generator)</code> récupère la valeur suivante ; un <code>for</code> consomme le générateur.</li>
+<li>Un générateur épuisé ne se rejoue pas : il faut le recréer.</li>
+</ul>
+</aside>
+<pre><code class="language-python">players = ["Alice", "bob", "Charlie", "dylan"]
+capitalized_names = [name.capitalize() for name in players]
+capitalized_only = [name for name in players if name == name.capitalize()]
+scores = {name: random.randint(0, 1000) for name in capitalized_names}
+high_scores = {n: s for n, s in scores.items() if s &gt; average}</code></pre>
+<pre><code class="language-python">def gen_event() -&gt; typing.Generator[tuple[str, str], None, None]:
+    while True:
+        yield (random.choice(PLAYERS), random.choice(ACTIONS))
+
+
+def consume_event(
+    events: list[tuple[str, str]],
+) -&gt; typing.Generator[tuple[str, str], None, None]:
+    while len(events) &gt; 0:
+        index = random.randint(0, len(events) - 1)
+        yield events.pop(index)</code></pre>
+<table>
+<thead><tr><th>Forme</th><th>Résultat</th></tr></thead>
+<tbody>
+<tr><td><code>[x for x in iterable]</code></td><td>Liste.</td></tr>
+<tr><td><code>[x for x in iterable if condition]</code></td><td>Liste filtrée.</td></tr>
+<tr><td><code>{k: v for k, v in items}</code></td><td>Dictionnaire.</td></tr>
+<tr><td><code>def g(): yield x</code></td><td>Générateur paresseux.</td></tr>
+</tbody></table>
+<blockquote><p><strong>Piège</strong> — Un générateur ne stocke pas ses valeurs en mémoire et se consomme une seule fois. Pour le réutiliser, le recréer ou convertir ses valeurs en <code>list</code>.</p></blockquote>
+
+<h2 id="16-ligne-de-commande">16. Ligne de commande et modules standard</h2>
+<aside class="essentials">
+<p class="essentials-title">L'essentiel</p>
+<ul>
+<li><code>sys.argv</code> est une liste de chaînes : <code>[0]</code> est le script, <code>[1:]</code> les arguments.</li>
+<li>Tous les arguments arrivent en <code>str</code> : convertir avec <code>int()</code> ou <code>float()</code>.</li>
+<li><code>math</code> fournit <code>sqrt</code>, <code>random</code> génère aléas et échantillons, <code>typing</code> documente les générateurs.</li>
+<li>Un script exécutable directement peut placer son code au niveau du module ou dans un <code>main()</code>.</li>
+</ul>
+</aside>
+<pre><code class="language-python">import sys
+
+print("Program name:", sys.argv[0])
+print("Arguments received:", len(sys.argv) - 1)
+i = 1
+while i &lt; len(sys.argv):
+    print(f"Argument {i}: {sys.argv[i]}")
+    i += 1
+print("Total arguments:", len(sys.argv))</code></pre>
+<pre><code class="language-python">import math
+import random
+
+distance = math.sqrt(x ** 2 + y ** 2 + z ** 2)
+count = random.randint(5, 9)
+succes = set(random.sample(ACHIEVEMENTS, count))</code></pre>
+<table>
+<thead><tr><th>Module</th><th>Éléments utilisés</th><th>Exemple</th></tr></thead>
+<tbody>
+<tr><td><code>sys</code></td><td><code>sys.argv</code></td><td>Lire les arguments d'un script.</td></tr>
+<tr><td><code>math</code></td><td><code>math.sqrt</code></td><td>Calculer une distance 3D.</td></tr>
+<tr><td><code>random</code></td><td><code>randint</code>, <code>sample</code>, <code>choice</code></td><td>Générer succès et événements.</td></tr>
+<tr><td><code>typing</code></td><td><code>typing.Generator</code></td><td>Annoter un générateur.</td></tr>
+</tbody></table>
+<blockquote><p><strong>Piège</strong> — <code>sys.argv[0]</code> est compté dans <code>len(sys.argv)</code> : avec trois arguments utilisateur, le total vaut 4. Les exercices aléatoires produisent une sortie différente à chaque exécution.</p></blockquote>
+
+<h2 id="17-fichiers-et-contextes">17. Fichiers et contexte</h2>
+<aside class="essentials">
+<p class="essentials-title">L'essentiel</p>
+<ul>
+<li><code>open(chemin, "r")</code> ouvre en lecture ; <code>"w"</code> crée ou écrase ; <code>"a"</code> ajoute à la fin.</li>
+<li><code>read()</code> lit tout le contenu, <code>readline()</code> une ligne et <code>write()</code> écrit une chaîne.</li>
+<li><code>with open(...) as f:</code> ferme le fichier automatiquement, même si une exception est levée.</li>
+<li><code>OSError</code> couvre les erreurs d'ouverture et d'écriture (fichier absent, permissions, dossier) ; <code>UnicodeError</code> un décodage impossible en mode texte.</li>
+</ul>
+</aside>
+<pre><code class="language-python">try:
+    with open(filename, "r") as read_file:
+        data: str = read_file.read()
+except (OSError, UnicodeError) as error:
+    return False, str(error)
+return True, data</code></pre>
+<pre><code class="language-python">try:
+    file: typing.IO[str] = open(filename, "r")
+except OSError as error:
+    print(f"Error opening file '{filename}': {error}")
+    return
+
+try:
+    content: str = file.read()
+except (OSError, UnicodeError) as error:
+    file.close()
+    print(f"Error reading file '{filename}': {error}")
+    return
+file.close()</code></pre>
+<table>
+<thead><tr><th>Mode</th><th>Effet</th><th>Erreur si absent</th></tr></thead>
+<tbody>
+<tr><td><code>"r"</code></td><td>Lecture seule.</td><td><code>FileNotFoundError</code> (une <code>OSError</code>).</td></tr>
+<tr><td><code>"w"</code></td><td>Écriture : crée ou tronque le fichier.</td><td>Crée le fichier s'il manque.</td></tr>
+<tr><td><code>"a"</code></td><td>Ajoute à la fin du fichier.</td><td>Crée le fichier s'il manque.</td></tr>
+</tbody></table>
+<p>Pour transformer un fichier texte ligne par ligne, <code>splitlines()</code> retire les fins de ligne et <code>"\n".join(...)</code> les remet :</p>
+<pre><code class="language-python">lines: list[str] = content.splitlines()
+transformed: str = "\n".join(line + "#" for line in lines)
+if content.endswith("\n"):
+    transformed += "\n"</code></pre>
+<blockquote><p><strong>Piège</strong> — En gestion manuelle, <code>close()</code> doit être appelé sur tous les chemins, y compris quand <code>read()</code> échoue. Le <code>with</code> supprime ce risque mais ne rattrape pas l'exception : il faut garder le <code>try/except</code>.</p></blockquote>
+
+<h2 id="18-packages-imports-et-cycles">18. Packages, imports et cycles</h2>
+<aside class="essentials">
+<p class="essentials-title">L'essentiel</p>
+<ul>
+<li>Un package est un dossier avec <code>__init__.py</code> ; l'import du package exécute ce fichier.</li>
+<li><code>__init__.py</code> choisit l'interface publique : ce qui n'y est pas importé n'est pas un attribut du package.</li>
+<li>Import absolu : <code>from alchemy.potions import strength_potion</code> ; import relatif : <code>from ..elements import create_air</code>.</li>
+<li>Deux modules qui s'importent mutuellement au niveau module provoquent un <code>ImportError</code> (circular import).</li>
+</ul>
+</aside>
+<pre><code class="language-python"># alchemy/__init__.py : seule create_air est exposée
+from .elements import create_air
+
+__all__ = ["create_air"]</code></pre>
+<pre><code class="language-python"># alchemy/potions.py : import absolu et import racine
+from alchemy.elements import create_air, create_earth
+from elements import create_fire, create_water
+
+# alchemy/transmutation/recipes.py : import relatif
+from ..elements import create_air</code></pre>
+<table>
+<thead><tr><th>Élément</th><th>Rôle</th><th>Exemple</th></tr></thead>
+<tbody>
+<tr><td><code>__init__.py</code></td><td>Marque le dossier comme package et définit son interface.</td><td><code>from .elements import create_air</code></td></tr>
+<tr><td><code>__all__</code></td><td>Liste les noms exportés par <code>from package import *</code>.</td><td><code>__all__ = ["create_air"]</code></td></tr>
+<tr><td>Import absolu</td><td>Part de la racine du projet.</td><td><code>from alchemy.potions import strength_potion</code></td></tr>
+<tr><td>Import relatif</td><td>Part du package courant (<code>.</code>) ou parent (<code>..</code>).</td><td><code>from ..elements import create_air</code></td></tr>
+<tr><td>Import tardif</td><td>Casse un cycle en important dans la fonction.</td><td><code>from .light_spellbook import ...</code> dans <code>validate_ingredients()</code></td></tr>
+</tbody></table>
+<pre><code class="language-text">ImportError: cannot import name 'dark_spell_allowed_ingredients' from partially
+initialized module 'alchemy.grimoire.dark_spellbook' (most likely due to a circular import)</code></pre>
+<blockquote><p><strong>Piège</strong> — <code>__all__</code> ne rend pas un attribut inaccessible : il cadre seulement <code>from package import *</code>. Pour que <code>alchemy.create_earth()</code> lève <code>AttributeError</code>, il faut simplement ne pas l'importer dans <code>alchemy/__init__.py</code>.</p></blockquote>
+
+<h2 id="19-environnements-dependances-et-configuration">19. Environnements, dépendances et configuration</h2>
+<aside class="essentials">
+<p class="essentials-title">L'essentiel</p>
+<ul>
+<li>Un environnement virtuel isole les paquets du Python global : <code>python3 -m venv lab_env</code> puis <code>source lab_env/bin/activate</code>.</li>
+<li><code>sys.prefix != sys.base_prefix</code> indique que l'interpréteur courant est dans un venv.</li>
+<li><code>requirements.txt</code> sert à <code>pip install -r requirements.txt</code> ; <code>pyproject.toml</code> déclare les dépendances pour Poetry (et <code>poetry.lock</code> fige les versions).</li>
+<li><code>load_dotenv(...)</code> charge un fichier <code>.env</code> ; <code>os.environ.get("CLE", "")</code> lit les variables d'environnement.</li>
+</ul>
+</aside>
+<pre><code class="language-python">import os
+import sys
+
+
+def is_virtual_environment() -&gt; bool:
+    return sys.prefix != sys.base_prefix
+
+
+mode: str = os.environ.get("MATRIX_MODE", "development").strip().lower()</code></pre>
+<pre><code class="language-python">from importlib import import_module
+
+try:
+    module = import_module("pandas")
+except ImportError:
+    module = None</code></pre>
+<pre><code class="language-text"># ex0/requirements.txt
+pandas&gt;=2.1.0,&lt;3.0.0
+numpy&gt;=1.25.0,&lt;2.0.0
+
+# ex1/requirements.txt
+python-dotenv&gt;=1.0.0
+
+# ex1/.env (jamais commité ; voir .env.example)
+MATRIX_MODE=development
+DATABASE_URL=postgresql://oracle:change-me@localhost:5432/oracle_dev
+API_KEY=change-me-api-key
+LOG_LEVEL=DEBUG
+ZION_ENDPOINT=https://zion.local/api</code></pre>
+<table>
+<thead><tr><th>Outil</th><th>Fichier</th><th>Commande</th></tr></thead>
+<tbody>
+<tr><td><code>venv</code></td><td>dossier <code>lab_env/</code></td><td><code>python3 -m venv lab_env</code> · <code>source lab_env/bin/activate</code></td></tr>
+<tr><td><code>pip</code></td><td><code>requirements.txt</code></td><td><code>pip install -r requirements.txt</code></td></tr>
+<tr><td>Poetry</td><td><code>pyproject.toml</code>, <code>poetry.lock</code></td><td><code>poetry install</code></td></tr>
+<tr><td><code>python-dotenv</code></td><td><code>.env</code> local, <code>.env.example</code> versionné</td><td><code>load_dotenv(dotenv_path=..., override=False)</code></td></tr>
+</tbody></table>
+<p><code>python3 -S</code> désactive <code>site-packages</code> : c'est le moyen de vérifier qu'un programme gère proprement des dépendances absentes au lieu de planter sur un traceback.</p>
+<blockquote><p><strong>Piège</strong> — <code>override=True</code> ferait gagner le fichier <code>.env</code> sur l'environnement ; laisser <code>override=False</code> pour que les variables définies sur la ligne de commande restent prioritaires. Ne jamais écrire de secret dans le code ni committer <code>.env</code>.</p></blockquote>
+<h2 id="20-lexique">20. Lexique</h2>
+<aside class="essentials">
+<p class="essentials-title">L'essentiel</p>
+<ul>
+<li>Un lexique des termes techniques rencontrés dans ce cours et dans les modules 00 à 05 bis.</li>
+<li>Un nom suivi de <code>()</code> est une fonction ou une méthode ; sinon c'est un type, un mot-clé ou un concept.</li>
+<li>Une méthode s'appelle sur un objet (<code>liste.append(x)</code>) ; une fonction intégrée s'appelle seule (<code>len(liste)</code>).</li>
+</ul>
+</aside>
+<p>Les entrées sont regroupées par thème. Les définitions sont volontairement courtes : elles rappellent l'essentiel, et les chapitres précédents donnent les exemples complets.</p>
+<p>Accès rapide : <a href="#lexique-syntaxe">syntaxe</a> · <a href="#lexique-types">types</a> · <a href="#lexique-chaines">chaînes</a> · <a href="#lexique-collections">collections</a> · <a href="#lexique-builtins">fonctions intégrées</a> · <a href="#lexique-typage">typage</a> · <a href="#lexique-poo">classes et objets</a> · <a href="#lexique-generateurs">générateurs</a> · <a href="#lexique-exceptions">exceptions</a> · <a href="#lexique-modules">modules et imports</a> · <a href="#lexique-fichiers">fichiers</a> · <a href="#lexique-outils">outils</a> · <a href="#lexique-modules-standard">modules standard</a>.</p>
+
+<h3 id="lexique-syntaxe">20.1 Syntaxe, mots-clés et concepts</h3>
+<table>
+<thead><tr><th>Terme</th><th>Définition</th></tr></thead>
+<tbody>
+<tr><td><code>variable</code></td><td>Nom lié à un objet ; Python ne demande pas de déclarer son type.</td></tr>
+<tr><td><code>objet</code></td><td>Valeur manipulée par le programme : entier, chaîne, liste, instance de classe...</td></tr>
+<tr><td><code>littéral</code></td><td>Valeur écrite directement dans le code : <code>42</code>, <code>"Rose"</code>, <code>True</code>, <code>[1, 2]</code>.</td></tr>
+<tr><td><code>type</code></td><td>Nature d'un objet (<code>int</code>, <code>str</code>, <code>list</code>...) ; <code>type(x)</code> renvoie son type.</td></tr>
+<tr><td><code>expression</code></td><td>Combinaison de valeurs, de noms et d'opérateurs qui produit une valeur.</td></tr>
+<tr><td><code>instruction</code></td><td>Ligne de code qui produit un effet (affectation, <code>if</code>, <code>return</code>...).</td></tr>
+<tr><td><code>affectation</code></td><td>Écriture <code>nom = valeur</code> qui lie un nom à un objet ; <code>=</code> n'est pas une comparaison.</td></tr>
+<tr><td><code>indentation</code></td><td>Décalage en début de ligne qui définit un bloc ; elle fait partie de la syntaxe.</td></tr>
+<tr><td><code>commentaire</code></td><td>Texte précédé de <code>#</code>, ignoré par l'interpréteur.</td></tr>
+<tr><td><code>opérateur</code></td><td>Symbole d'une opération : <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>==</code>, <code>&gt;</code>...</td></tr>
+<tr><td><code>/</code></td><td>Division qui renvoie toujours un <code>float</code>.</td></tr>
+<tr><td><code>//</code></td><td>Division entière : quotient arrondi à l'entier inférieur.</td></tr>
+<tr><td><code>%</code></td><td>Modulo : reste de la division entière.</td></tr>
+<tr><td><code>**</code></td><td>Puissance (<code>2 ** 10</code>).</td></tr>
+<tr><td><code>==</code></td><td>Comparaison d'égalité de valeur.</td></tr>
+<tr><td><code>is</code></td><td>Comparaison d'identité : vrai si les deux noms désignent le même objet ; à réserver à <code>None</code>, <code>True</code> et <code>False</code>.</td></tr>
+<tr><td><code>+=</code></td><td>Affectation augmentée : <code>i += 1</code> équivaut à <code>i = i + 1</code>.</td></tr>
+<tr><td><code>and</code> / <code>or</code> / <code>not</code></td><td>Opérateurs logiques ET, OU et NON.</td></tr>
+<tr><td><code>in</code></td><td>Appartenance (<code>x in liste</code>) ou parcours dans une boucle <code>for</code>.</td></tr>
+<tr><td><code>None</code></td><td>Valeur unique signifiant l'absence de valeur ; son type est <code>NoneType</code>.</td></tr>
+<tr><td><code>True</code> / <code>False</code></td><td>Les deux valeurs du type <code>bool</code>.</td></tr>
+<tr><td><code>truthy</code> / <code>falsy</code></td><td>Qualifie une valeur évaluée à <code>True</code> ou <code>False</code> dans une condition ; <code>0</code>, <code>""</code>, <code>[]</code> et <code>None</code> sont falsy.</td></tr>
+<tr><td><code>if</code> / <code>elif</code> / <code>else</code></td><td>Exécution conditionnelle d'un bloc selon une ou plusieurs conditions.</td></tr>
+<tr><td><code>for</code></td><td>Boucle qui parcourt un itérable.</td></tr>
+<tr><td><code>while</code></td><td>Boucle qui répète un bloc tant que la condition est vraie.</td></tr>
+<tr><td><code>break</code></td><td>Sort immédiatement de la boucle.</td></tr>
+<tr><td><code>continue</code></td><td>Passe immédiatement à l'itération suivante.</td></tr>
+<tr><td><code>pass</code></td><td>Instruction vide, utile comme corps temporaire ou dans une classe vide.</td></tr>
+<tr><td><code>def</code></td><td>Mot-clé qui déclare une fonction.</td></tr>
+<tr><td><code>return</code></td><td>Renvoie une valeur et termine la fonction ; sans <code>return</code>, la fonction renvoie <code>None</code>.</td></tr>
+<tr><td><code>paramètre</code></td><td>Nom déclaré dans la signature d'une fonction.</td></tr>
+<tr><td><code>argument</code></td><td>Valeur concrète passée à une fonction lors de son appel.</td></tr>
+<tr><td><code>argument par défaut</code></td><td>Valeur utilisée quand l'argument est omis ; elle est évaluée une seule fois, à la définition.</td></tr>
+<tr><td><code>argument par défaut mutable</code></td><td>Piège classique : <code>def f(items=[])</code> partage la même liste entre tous les appels.</td></tr>
+<tr><td><code>portée</code></td><td>Zone où un nom est visible (portée locale, englobante ou globale).</td></tr>
+<tr><td><code>global</code></td><td>Déclare qu'un nom utilisé dans une fonction fait référence à la variable globale.</td></tr>
+<tr><td><code>lambda</code></td><td>Fonction anonyme écrite en une seule expression.</td></tr>
+<tr><td><code>récursivité</code></td><td>Fonction qui s'appelle elle-même ; elle doit toujours avoir un cas de base.</td></tr>
+<tr><td><code>cas de base</code></td><td>Condition qui arrête la récursion.</td></tr>
+<tr><td><code>frame</code></td><td>Cadre d'exécution empilé à chaque appel de fonction ; une récursion sans fin lève <code>RecursionError</code>.</td></tr>
+<tr><td><code>assert</code></td><td>Vérifie une condition en développement ; l'instruction est désactivée avec <code>python3 -O</code>.</td></tr>
+<tr><td><code>del</code></td><td>Supprime un nom, un attribut ou un élément d'une collection.</td></tr>
+</tbody></table>
+
+<h3 id="lexique-types">20.2 Types, valeurs et conversions</h3>
+<table>
+<thead><tr><th>Terme</th><th>Définition</th></tr></thead>
+<tbody>
+<tr><td><code>int</code></td><td>Entier de précision arbitraire (<code>25</code>, <code>-3</code>).</td></tr>
+<tr><td><code>float</code></td><td>Nombre à virgule flottante (<code>25.0</code>, <code>0.8</code>) ; les calculs sont approximatifs.</td></tr>
+<tr><td><code>str</code></td><td>Chaîne de caractères immuable (<code>"Rose"</code>).</td></tr>
+<tr><td><code>bool</code></td><td>Booléen <code>True</code> ou <code>False</code>, sous-type de <code>int</code>.</td></tr>
+<tr><td><code>NoneType</code></td><td>Type de l'objet <code>None</code>.</td></tr>
+<tr><td><code>immuable</code></td><td>Objet qui ne peut plus être modifié après sa création (<code>str</code>, <code>tuple</code>, <code>int</code>).</td></tr>
+<tr><td><code>mutable</code></td><td>Objet modifiable sur place (<code>list</code>, <code>dict</code>, <code>set</code>).</td></tr>
+<tr><td><code>index</code></td><td>Position d'un élément dans une séquence, à partir de <code>0</code>.</td></tr>
+<tr><td><code>slice</code></td><td>Tranche <code>[début:fin:pas]</code> ; la borne <code>fin</code> est exclue.</td></tr>
+<tr><td><code>f-string</code></td><td>Chaîne préfixée par <code>f</code> qui insère des expressions et du formatage (<code>f"{height:.1f}cm"</code>).</td></tr>
+<tr><td><code>formatage</code></td><td>Contrôle de l'affichage dans une f-string : <code>:.1f</code> affiche un flottant avec une décimale.</td></tr>
+<tr><td><code>concaténation</code></td><td>Assemblage de deux chaînes avec <code>+</code>.</td></tr>
+<tr><td><code>conversion</code></td><td>Passage d'un type à un autre avec <code>int()</code>, <code>float()</code>, <code>str()</code> ou <code>bool()</code>.</td></tr>
+</tbody></table>
+
+<h3 id="lexique-chaines">20.3 Chaînes de caractères</h3>
+<table>
+<thead><tr><th>Terme</th><th>Définition</th></tr></thead>
+<tbody>
+<tr><td><code>capitalize()</code></td><td>Met la première lettre en majuscule et le reste en minuscules.</td></tr>
+<tr><td><code>lower()</code></td><td>Met toute la chaîne en minuscules.</td></tr>
+<tr><td><code>upper()</code></td><td>Met toute la chaîne en majuscules.</td></tr>
+<tr><td><code>strip()</code></td><td>Supprime les espaces (ou caractères donnés) au début et à la fin.</td></tr>
+<tr><td><code>split()</code></td><td>Découpe une chaîne en liste selon un séparateur (espaces par défaut).</td></tr>
+<tr><td><code>splitlines()</code></td><td>Découpe un texte en liste de lignes sans conserver les <code>\n</code>.</td></tr>
+<tr><td><code>join()</code></td><td>Assemble un itérable de chaînes avec un séparateur (<code>"-".join(["a", "b"])</code>).</td></tr>
+<tr><td><code>endswith()</code></td><td>Renvoie <code>True</code> si la chaîne se termine par le suffixe donné.</td></tr>
+<tr><td><code>"\n"</code></td><td>Caractère de saut de ligne (newline).</td></tr>
+</tbody></table>
+
+<h3 id="lexique-collections">20.4 Collections et itération</h3>
+<table>
+<thead><tr><th>Terme</th><th>Définition</th></tr></thead>
+<tbody>
+<tr><td><code>list</code></td><td>Séquence ordonnée et modifiable (<code>[1, 2, 3]</code>), qui accepte les doublons.</td></tr>
+<tr><td><code>tuple</code></td><td>Séquence ordonnée et immuable (<code>(1.0, 2.0, 2.0)</code>), pratique pour retourner plusieurs valeurs.</td></tr>
+<tr><td><code>set</code></td><td>Ensemble non ordonné d'éléments uniques (<code>{"a", "b"}</code>) ; gère union, intersection et différence.</td></tr>
+<tr><td><code>dict</code></td><td>Dictionnaire associant une clé à une valeur (<code>{"apple": 5}</code>), avec accès rapide par clé.</td></tr>
+<tr><td><code>clé</code></td><td>Identifiant unique dans un dictionnaire (souvent une chaîne ou un entier).</td></tr>
+<tr><td><code>valeur</code></td><td>Donnée associée à une clé dans un dictionnaire.</td></tr>
+<tr><td><code>collection</code></td><td>Terme générique pour <code>list</code>, <code>tuple</code>, <code>set</code> et <code>dict</code>.</td></tr>
+<tr><td><code>append()</code></td><td>Ajoute un élément à la fin d'une liste.</td></tr>
+<tr><td><code>pop()</code></td><td>Retire et renvoie un élément (liste : par indice ; dictionnaire : par clé).</td></tr>
+<tr><td><code>add()</code></td><td>Ajoute un élément à un <code>set</code>.</td></tr>
+<tr><td><code>update()</code></td><td>Complète un <code>dict</code> avec un autre dictionnaire, ou un <code>set</code> avec d'autres éléments.</td></tr>
+<tr><td><code>union()</code></td><td>Réunion de deux <code>set</code> (éléments présents dans l'un ou l'autre).</td></tr>
+<tr><td><code>intersection()</code></td><td>Intersection de deux <code>set</code> (éléments communs).</td></tr>
+<tr><td><code>difference()</code></td><td>Éléments d'un <code>set</code> absents d'un autre.</td></tr>
+<tr><td><code>keys()</code></td><td>Renvoie la vue des clés d'un dictionnaire.</td></tr>
+<tr><td><code>values()</code></td><td>Renvoie la vue des valeurs d'un dictionnaire.</td></tr>
+<tr><td><code>items()</code></td><td>Renvoie la vue des paires <code>(clé, valeur)</code> d'un dictionnaire.</td></tr>
+<tr><td><code>get()</code></td><td>Lit la valeur d'une clé de dictionnaire, avec une valeur par défaut si la clé est absente.</td></tr>
+</tbody></table>
+
+<h3 id="lexique-builtins">20.5 Fonctions intégrées</h3>
+<table>
+<thead><tr><th>Terme</th><th>Définition</th></tr></thead>
+<tbody>
+<tr><td><code>print()</code></td><td>Affiche des valeurs ; <code>end=</code> choisit la fin de ligne et <code>file=</code> le flux de sortie.</td></tr>
+<tr><td><code>input()</code></td><td>Lit une ligne sur l'entrée standard et renvoie toujours une <code>str</code>.</td></tr>
+<tr><td><code>len()</code></td><td>Renvoie la longueur d'une chaîne ou d'une collection.</td></tr>
+<tr><td><code>range()</code></td><td>Produit une suite d'entiers de <code>début</code> à <code>fin</code> exclue, avec un pas optionnel.</td></tr>
+<tr><td><code>enumerate()</code></td><td>Parcourt un itérable en fournissant des couples <code>(index, valeur)</code>.</td></tr>
+<tr><td><code>iter()</code></td><td>Renvoie un itérateur à partir d'un itérable.</td></tr>
+<tr><td><code>next()</code></td><td>Renvoie la valeur suivante d'un itérateur ou d'un générateur.</td></tr>
+<tr><td><code>int()</code></td><td>Convertit en entier ; lève <code>ValueError</code> si la conversion est impossible.</td></tr>
+<tr><td><code>float()</code></td><td>Convertit en nombre flottant.</td></tr>
+<tr><td><code>str()</code></td><td>Convertit en chaîne de caractères.</td></tr>
+<tr><td><code>bool()</code></td><td>Convertit en booléen.</td></tr>
+<tr><td><code>open()</code></td><td>Ouvre un fichier et renvoie un objet fichier.</td></tr>
+<tr><td><code>getattr()</code></td><td>Lit un attribut par son nom sous forme de chaîne (<code>getattr(module, "nom")</code>).</td></tr>
+<tr><td><code>__import__(nom)</code></td><td>Importe dynamiquement un module à partir de son nom.</td></tr>
+<tr><td><code>isinstance()</code></td><td>Vérifie si un objet appartient à un type ou à une classe.</td></tr>
+<tr><td><code>min()</code> / <code>max()</code></td><td>Plus petite / plus grande valeur d'un itérable.</td></tr>
+<tr><td><code>sum()</code></td><td>Somme des éléments d'un itérable numérique.</td></tr>
+<tr><td><code>round()</code></td><td>Arrondit un nombre au nombre de décimales demandé.</td></tr>
+<tr><td><code>abs()</code></td><td>Valeur absolue d'un nombre.</td></tr>
+</tbody></table>
+
+<h3 id="lexique-typage">20.6 Typage, annotations et PEP</h3>
+<table>
+<thead><tr><th>Terme</th><th>Définition</th></tr></thead>
+<tbody>
+<tr><td><code>annotation de type</code></td><td>Indication de type sur une variable, un paramètre ou un retour (<code>name: str</code>, <code>-&gt; bool</code>) ; documente et aide <code>mypy</code>, sans contrôle à l'exécution.</td></tr>
+<tr><td><code>mypy</code></td><td>Vérificateur statique de types qui lit les annotations (<code>python3 -m mypy .</code>).</td></tr>
+<tr><td><code>typing</code></td><td>Module standard regroupant les types d'annotation avancés.</td></tr>
+<tr><td><code>typing.Generator[Y, S, R]</code></td><td>Type d'un générateur : <code>Y</code> type des valeurs <code>yield</code>, <code>S</code> type envoyé par <code>send()</code>, <code>R</code> type de retour final. Exemple : <code>typing.Generator[tuple[str, str], None, None]</code>.</td></tr>
+<tr><td><code>typing.IO[str]</code></td><td>Type d'un objet fichier texte, comme le retour d'<code>open(..., "r")</code>.</td></tr>
+<tr><td><code>typing.Iterable[T]</code></td><td>Type d'un objet parcourable.</td></tr>
+<tr><td><code>typing.Iterator[T]</code></td><td>Type d'un itérateur produisant des valeurs de type <code>T</code>.</td></tr>
+<tr><td><code>typing.Sequence[T]</code></td><td>Type d'une séquence ordonnée indexable (<code>list</code>, <code>tuple</code>...).</td></tr>
+<tr><td><code>typing.Mapping[K, V]</code></td><td>Type d'une table associative clé → valeur (<code>dict</code>...).</td></tr>
+<tr><td><code>typing.Callable[[Args], Retour]</code></td><td>Type d'une fonction appelable.</td></tr>
+<tr><td><code>typing.Optional[T]</code></td><td>Type <code>T</code> ou <code>None</code> ; équivaut à <code>T | None</code>.</td></tr>
+<tr><td><code>typing.Union[A, B]</code></td><td>Type <code>A</code> ou <code>B</code> ; équivaut à <code>A | B</code>.</td></tr>
+<tr><td><code>typing.Any</code></td><td>Type quelconque, non contrôlé par <code>mypy</code>.</td></tr>
+<tr><td><code>typing.TypeVar</code></td><td>Variable de type générique réutilisable dans une annotation.</td></tr>
+<tr><td><code>typing.List</code>, <code>typing.Dict</code>, <code>typing.Tuple</code>, <code>typing.Set</code></td><td>Anciens génériques ; depuis Python 3.9, on écrit plutôt <code>list[...]</code>, <code>dict[...]</code>, <code>tuple[...]</code>, <code>set[...]</code>.</td></tr>
+<tr><td><code>list[T]</code>, <code>dict[K, V]</code>, <code>tuple[A, B]</code>, <code>set[T]</code></td><td>Génériques intégrés (PEP 585) pour annoter les collections.</td></tr>
+<tr><td><code>int | None</code></td><td>Union de types (PEP 604, Python 3.10+) : un entier ou <code>None</code>.</td></tr>
+<tr><td><code>"Plant"</code></td><td>Annotation entre guillemets pour référencer une classe définie plus loin (forward reference).</td></tr>
+<tr><td><code>-&gt; None</code></td><td>Annotation de retour d'une fonction qui ne renvoie rien d'utile.</td></tr>
+<tr><td><code>PEP</code></td><td>Python Enhancement Proposal : document normatif décrivant une évolution du langage.</td></tr>
+<tr><td><code>PEP 484</code></td><td>Spécification des annotations de type.</td></tr>
+<tr><td><code>PEP 585</code></td><td>Génériques intégrés (<code>list[int]</code>, <code>dict[str, int]</code>).</td></tr>
+<tr><td><code>PEP 604</code></td><td>Syntaxe <code>A | B</code> pour les unions de types.</td></tr>
+<tr><td><code>PEP 8</code></td><td>Guide de style de référence pour le code Python ; <code>flake8</code> en signale les écarts.</td></tr>
+</tbody></table>
+
+<h3 id="lexique-poo">20.7 Classes, objets et héritage</h3>
+<table>
+<thead><tr><th>Terme</th><th>Définition</th></tr></thead>
+<tbody>
+<tr><td><code>class</code></td><td>Mot-clé qui définit un type personnalisé.</td></tr>
+<tr><td><code>instance</code></td><td>Objet créé à partir d'une classe (<code>Plant("Rose", 25, 30)</code>).</td></tr>
+<tr><td><code>attribut</code></td><td>Donnée attachée à un objet ou à une classe (<code>self.name</code>).</td></tr>
+<tr><td><code>attribut d'instance</code></td><td>Attribut propre à chaque instance, créé dans <code>__init__</code>.</td></tr>
+<tr><td><code>attribut de classe</code></td><td>Attribut défini dans le corps de la classe et partagé par les instances tant qu'aucune ne le réassigne.</td></tr>
+<tr><td><code>méthode</code></td><td>Fonction définie dans une classe ; elle reçoit <code>self</code> (ou <code>cls</code>).</td></tr>
+<tr><td><code>__init__</code></td><td>Méthode appelée automatiquement à la création de l'instance pour initialiser ses attributs.</td></tr>
+<tr><td><code>constructeur</code></td><td>Appel <code>Classe(...)</code> qui crée une instance et exécute <code>__init__</code>.</td></tr>
+<tr><td><code>self</code></td><td>Paramètre implicite qui référence l'instance courante.</td></tr>
+<tr><td><code>cls</code></td><td>Paramètre implicite qui référence la classe courante dans une méthode de classe.</td></tr>
+<tr><td><code>héritage</code></td><td>Mécanisme par lequel <code>class Enfant(Parent)</code> réutilise les attributs et méthodes de <code>Parent</code>.</td></tr>
+<tr><td><code>classe parente</code></td><td>Classe de base dont une autre classe hérite.</td></tr>
+<tr><td><code>classe enfant</code></td><td>Classe dérivée qui hérite d'une classe parente.</td></tr>
+<tr><td><code>super()</code></td><td>Accès aux méthodes de la classe parente (<code>super().__init__(...)</code>, <code>super().show()</code>).</td></tr>
+<tr><td><code>redéfinition</code></td><td>Méthode de l'enfant qui remplace celle du parent (override).</td></tr>
+<tr><td><code>polymorphisme</code></td><td>Même méthode appelée sur des objets de classes différentes, avec un comportement adapté à chaque classe.</td></tr>
+<tr><td><code>encapsulation</code></td><td>Principe de regrouper l'état et les méthodes d'un objet en limitant l'accès direct à l'état interne.</td></tr>
+<tr><td><code>attribut privé</code> / <code>_nom</code></td><td>Attribut préfixé par <code>_</code> pour signaler un usage interne ; c'est une convention, pas une protection réelle.</td></tr>
+<tr><td><code>getter</code></td><td>Méthode qui lit et renvoie un attribut (<code>get_height()</code>).</td></tr>
+<tr><td><code>setter</code></td><td>Méthode qui valide puis modifie un attribut (<code>set_height()</code>).</td></tr>
+<tr><td><code>@property</code></td><td>Décorateur qui permet d'accéder à une méthode comme à un attribut.</td></tr>
+<tr><td><code>@staticmethod</code></td><td>Décorateur d'une méthode qui ne reçoit ni <code>self</code> ni <code>cls</code>.</td></tr>
+<tr><td><code>@classmethod</code></td><td>Décorateur d'une méthode qui reçoit <code>cls</code> ; pratique pour les constructeurs alternatifs.</td></tr>
+<tr><td><code>décorateur</code></td><td>Fonction précédée de <code>@</code> qui transforme la fonction ou la classe déclarée juste après.</td></tr>
+<tr><td><code>classe imbriquée</code></td><td>Classe définie à l'intérieur d'une autre classe (<code>Plant._Statistics</code>).</td></tr>
+<tr><td><code>dunder</code></td><td>Nom entouré de doubles underscores (<code>__init__</code>, <code>__name__</code>, <code>__file__</code>), utilisé par les protocoles du langage.</td></tr>
+</tbody></table>
+
+<h3 id="lexique-generateurs">20.8 Générateurs, compréhensions et flux</h3>
+<table>
+<thead><tr><th>Terme</th><th>Définition</th></tr></thead>
+<tbody>
+<tr><td><code>générateur</code></td><td>Fonction contenant <code>yield</code> qui produit ses valeurs une à une, à la demande.</td></tr>
+<tr><td><code>yield</code></td><td>Suspend la fonction, renvoie une valeur, puis reprend au prochain <code>next()</code> ou tour de boucle.</td></tr>
+<tr><td><code>paresseux</code></td><td>Se dit d'un calcul différé jusqu'à ce que la valeur soit réellement demandée (lazy).</td></tr>
+<tr><td><code>itérable</code></td><td>Objet parcourable avec <code>for</code> (<code>list</code>, <code>str</code>, <code>dict</code>, générateur...).</td></tr>
+<tr><td><code>itérateur</code></td><td>Objet qui produit les valeurs une par une avec <code>next()</code>.</td></tr>
+<tr><td><code>consommer</code></td><td>Parcourir un itérateur ou un générateur ; un générateur épuisé ne se rejoue pas.</td></tr>
+<tr><td><code>stream</code> / flux</td><td>Suite de données lue ou produite progressivement.</td></tr>
+<tr><td><code>compréhension</code></td><td>Expression compacte qui construit une collection en une seule ligne.</td></tr>
+<tr><td><code>compréhension de liste</code></td><td><code>[x for x in iterable if condition]</code> construit une liste.</td></tr>
+<tr><td><code>compréhension de dictionnaire</code></td><td><code>{k: v for k, v in items}</code> construit un dictionnaire.</td></tr>
+<tr><td><code>compréhension d'ensemble</code></td><td><code>{x for x in iterable}</code> construit un <code>set</code>.</td></tr>
+</tbody></table>
+
+<h3 id="lexique-exceptions">20.9 Exceptions et erreurs</h3>
+<table>
+<thead><tr><th>Terme</th><th>Définition</th></tr></thead>
+<tbody>
+<tr><td><code>exception</code></td><td>Erreur signalée à l'exécution sous forme d'objet.</td></tr>
+<tr><td><code>try</code></td><td>Bloc d'essai contenant le code susceptible de lever une exception.</td></tr>
+<tr><td><code>except</code></td><td>Bloc qui capture une exception d'un type précis.</td></tr>
+<tr><td><code>else</code> (try)</td><td>Bloc exécuté si le bloc <code>try</code> n'a levé aucune exception.</td></tr>
+<tr><td><code>finally</code></td><td>Bloc toujours exécuté, qu'il y ait eu exception, <code>return</code> ou non.</td></tr>
+<tr><td><code>raise</code></td><td>Lève volontairement une exception.</td></tr>
+<tr><td><code>Exception</code></td><td>Classe de base des exceptions ordinaires ; les erreurs personnalisées en héritent.</td></tr>
+<tr><td><code>ValueError</code></td><td>Valeur invalide ou conversion impossible (<code>int("abc")</code>).</td></tr>
+<tr><td><code>TypeError</code></td><td>Type incompatible ou opération invalide (<code>"Age: " + 30</code>).</td></tr>
+<tr><td><code>ZeroDivisionError</code></td><td>Division par zéro.</td></tr>
+<tr><td><code>IndexError</code></td><td>Indice hors bornes.</td></tr>
+<tr><td><code>KeyError</code></td><td>Clé absente d'un dictionnaire.</td></tr>
+<tr><td><code>AttributeError</code></td><td>Attribut ou méthode introuvable.</td></tr>
+<tr><td><code>FileNotFoundError</code></td><td>Fichier introuvable à l'ouverture.</td></tr>
+<tr><td><code>PermissionError</code></td><td>Permissions insuffisantes.</td></tr>
+<tr><td><code>IsADirectoryError</code></td><td>Opération de fichier sur un dossier.</td></tr>
+<tr><td><code>OSError</code></td><td>Erreur système d'entrée/sortie ; famille qui englobe <code>FileNotFoundError</code>, <code>PermissionError</code> et <code>IsADirectoryError</code>.</td></tr>
+<tr><td><code>UnicodeError</code></td><td>Erreur de décodage ou d'encodage de texte.</td></tr>
+<tr><td><code>ImportError</code></td><td>Import impossible : module ou nom absent.</td></tr>
+<tr><td><code>ModuleNotFoundError</code></td><td>Module introuvable (sous-classe d'<code>ImportError</code>).</td></tr>
+<tr><td><code>RecursionError</code></td><td>Profondeur de récursion maximale dépassée.</td></tr>
+<tr><td><code>EOFError</code></td><td>Fin de flux inattendue, par exemple <code>input()</code> sans entrée.</td></tr>
+<tr><td><code>StopIteration</code></td><td>Itérateur épuisé, levée par <code>next()</code>.</td></tr>
+<tr><td><code>exception personnalisée</code></td><td>Classe héritant d'<code>Exception</code> (<code>class GardenError(Exception)</code>).</td></tr>
+<tr><td><code>traceback</code></td><td>Pile des appels affichée lorsqu'une exception n'est pas capturée.</td></tr>
+</tbody></table>
+
+<h3 id="lexique-modules">20.10 Modules, packages et imports</h3>
+<table>
+<thead><tr><th>Terme</th><th>Définition</th></tr></thead>
+<tbody>
+<tr><td><code>module</code></td><td>Fichier <code>.py</code> importable ; son nom d'import est le nom du fichier sans extension.</td></tr>
+<tr><td><code>package</code></td><td>Dossier contenant un <code>__init__.py</code>, qui le marque comme package.</td></tr>
+<tr><td><code>import</code></td><td>Mot-clé qui charge un module et exécute son code de premier niveau.</td></tr>
+<tr><td><code>from ... import ...</code></td><td>Importe un ou plusieurs noms précis d'un module ou d'un package.</td></tr>
+<tr><td><code>import ... as ...</code></td><td>Donne un alias à un module ou à un nom importé.</td></tr>
+<tr><td><code>import absolu</code></td><td>Import depuis la racine du projet (<code>from alchemy.elements import create_air</code>).</td></tr>
+<tr><td><code>import relatif</code></td><td>Import depuis le package courant (<code>.</code>) ou parent (<code>..</code>).</td></tr>
+<tr><td><code>import circulaire</code></td><td>Deux modules s'importent mutuellement, provoquant un <code>ImportError</code>.</td></tr>
+<tr><td><code>import tardif</code></td><td>Import placé dans une fonction pour casser un cycle.</td></tr>
+<tr><td><code>importlib</code></td><td>Module standard pour les imports dynamiques (<code>importlib.import_module()</code>).</td></tr>
+<tr><td><code>sys.path</code></td><td>Liste des dossiers où Python recherche les modules.</td></tr>
+<tr><td><code>__init__.py</code></td><td>Fichier qui transforme un dossier en package et expose éventuellement son interface publique.</td></tr>
+<tr><td><code>__all__</code></td><td>Liste des noms exportés par <code>from package import *</code>.</td></tr>
+<tr><td><code>__name__</code></td><td>Nom du module courant ; vaut <code>"__main__"</code> quand le fichier est exécuté directement.</td></tr>
+<tr><td><code>__file__</code></td><td>Chemin du fichier du module courant.</td></tr>
+<tr><td><code>if __name__ == "__main__":</code></td><td>Bloc exécuté uniquement quand le fichier est lancé comme script.</td></tr>
+<tr><td><code>point d'entrée</code></td><td>Code de démarrage du programme, souvent le bloc <code>if __name__ == "__main__":</code>.</td></tr>
+<tr><td><code>site-packages</code></td><td>Dossier où sont installées les bibliothèques tierces.</td></tr>
+<tr><td><code>__pycache__</code></td><td>Dossier de cache du bytecode (fichiers <code>.pyc</code>), régénéré automatiquement.</td></tr>
+</tbody></table>
+
+<h3 id="lexique-fichiers">20.11 Fichiers et flux standard</h3>
+<table>
+<thead><tr><th>Terme</th><th>Définition</th></tr></thead>
+<tbody>
+<tr><td><code>objet fichier</code></td><td>Objet renvoyé par <code>open()</code>, utilisé avec <code>read()</code>, <code>write()</code> et <code>close()</code>.</td></tr>
+<tr><td><code>mode</code></td><td>Chaîne passée à <code>open()</code> : <code>"r"</code> lecture, <code>"w"</code> écriture (crée ou écrase), <code>"a"</code> ajout.</td></tr>
+<tr><td><code>read()</code></td><td>Lit tout le contenu restant du fichier.</td></tr>
+<tr><td><code>readline()</code></td><td>Lit une ligne du fichier.</td></tr>
+<tr><td><code>write()</code></td><td>Écrit une chaîne dans le fichier.</td></tr>
+<tr><td><code>flush()</code></td><td>Force l'écriture des données en mémoire tampon.</td></tr>
+<tr><td><code>close()</code></td><td>Ferme le fichier et libère la ressource.</td></tr>
+<tr><td><code>with</code></td><td>Bloc contextuel qui ferme automatiquement le fichier à la fin (<code>with open(...) as f:</code>).</td></tr>
+<tr><td><code>gestionnaire de contexte</code></td><td>Objet compatible avec <code>with</code>, qui gère l'ouverture et la fermeture d'une ressource.</td></tr>
+<tr><td><code>stdin</code></td><td>Entrée standard (<code>sys.stdin</code>), lue par <code>input()</code> ou <code>readline()</code>.</td></tr>
+<tr><td><code>stdout</code></td><td>Sortie standard (<code>sys.stdout</code>), utilisée par <code>print()</code>.</td></tr>
+<tr><td><code>stderr</code></td><td>Sortie d'erreur (<code>sys.stderr</code>), utilisée avec <code>print(..., file=sys.stderr)</code>.</td></tr>
+<tr><td><code>sys.argv</code></td><td>Liste des arguments de la ligne de commande ; <code>sys.argv[0]</code> est le nom du script.</td></tr>
+</tbody></table>
+
+<h3 id="lexique-outils">20.12 Environnement, dépendances et outils</h3>
+<table>
+<thead><tr><th>Terme</th><th>Définition</th></tr></thead>
+<tbody>
+<tr><td><code>interpréteur</code></td><td>Programme <code>python3</code> qui lit et exécute le code Python.</td></tr>
+<tr><td><code>REPL</code></td><td>Mode interactif de Python, lancé par <code>python3</code> sans fichier.</td></tr>
+<tr><td><code>py_compile</code></td><td>Module qui vérifie la syntaxe sans exécuter (<code>python3 -m py_compile fichier.py</code>).</td></tr>
+<tr><td><code>flake8</code></td><td>Linter qui signale erreurs de style et problèmes courants.</td></tr>
+<tr><td><code>venv</code></td><td>Module de création d'environnements virtuels (<code>python3 -m venv lab_env</code>).</td></tr>
+<tr><td><code>environnement virtuel</code></td><td>Dossier isolé contenant un interpréteur et ses propres paquets (<code>lab_env/</code>).</td></tr>
+<tr><td><code>pip</code></td><td>Gestionnaire de paquets Python (<code>pip install -r requirements.txt</code>).</td></tr>
+<tr><td><code>requirements.txt</code></td><td>Fichier listant les dépendances à installer avec <code>pip</code>.</td></tr>
+<tr><td><code>Poetry</code></td><td>Outil de gestion des dépendances et de configuration d'un projet.</td></tr>
+<tr><td><code>pyproject.toml</code></td><td>Fichier de configuration d'un projet Python (dépendances, outils).</td></tr>
+<tr><td><code>poetry.lock</code></td><td>Fichier qui fige les versions exactes des dépendances.</td></tr>
+<tr><td><code>dépendance</code></td><td>Bibliothèque externe dont le projet a besoin pour fonctionner.</td></tr>
+<tr><td><code>python-dotenv</code></td><td>Bibliothèque qui charge un fichier <code>.env</code>.</td></tr>
+<tr><td><code>load_dotenv()</code></td><td>Fonction qui lit un <code>.env</code> et ajoute ses variables à <code>os.environ</code>.</td></tr>
+<tr><td><code>.env</code></td><td>Fichier local de variables d'environnement, jamais versionné.</td></tr>
+<tr><td><code>.env.example</code></td><td>Modèle versionné du <code>.env</code>, sans secrets.</td></tr>
+<tr><td><code>os.environ</code></td><td>Dictionnaire des variables d'environnement.</td></tr>
+<tr><td><code>variable d'environnement</code></td><td>Valeur de configuration externe au code (<code>PATH</code>, <code>API_KEY</code>...).</td></tr>
+<tr><td><code>sys.prefix</code> / <code>sys.base_prefix</code></td><td>Chemins de l'interpréteur courant et de l'interpréteur de base ; s'ils diffèrent, un environnement virtuel est actif.</td></tr>
+<tr><td><code>python3 -S</code></td><td>Lance Python sans charger <code>site-packages</code>.</td></tr>
+<tr><td><code>python3 -O</code></td><td>Lance Python en mode optimisé (sans <code>assert</code>).</td></tr>
+<tr><td><code>site.getsitepackages()</code></td><td>Renvoie la liste des dossiers de paquets installés.</td></tr>
+<tr><td><code>os.path</code></td><td>Module de manipulation de chemins (<code>abspath</code>, <code>basename</code>, <code>dirname</code>, <code>normpath</code>, <code>isfile</code>).</td></tr>
+<tr><td><code>os.path.abspath()</code></td><td>Renvoie le chemin absolu d'un chemin donné.</td></tr>
+<tr><td><code>os.path.basename()</code></td><td>Renvoie le dernier élément d'un chemin (nom de fichier).</td></tr>
+<tr><td><code>os.path.dirname()</code></td><td>Renvoie le dossier d'un chemin.</td></tr>
+<tr><td><code>os.path.normpath()</code></td><td>Normalise un chemin (supprime <code>.</code> et <code>..</code>).</td></tr>
+<tr><td><code>os.path.isfile()</code></td><td>Vérifie si un chemin correspond à un fichier existant.</td></tr>
+</tbody></table>
+
+<h3 id="lexique-modules-standard">20.13 Modules standard utilisés</h3>
+<table>
+<thead><tr><th>Terme</th><th>Définition</th></tr></thead>
+<tbody>
+<tr><td><code>sys</code></td><td>Accès à l'interpréteur et aux flux (<code>sys.argv</code>, <code>sys.path</code>, <code>sys.stdin</code>, <code>sys.stdout</code>, <code>sys.stderr</code>).</td></tr>
+<tr><td><code>os</code></td><td>Interface avec le système (<code>os.environ</code>, <code>os.path</code>).</td></tr>
+<tr><td><code>math</code></td><td>Fonctions mathématiques (<code>math.sqrt()</code>).</td></tr>
+<tr><td><code>math.sqrt()</code></td><td>Racine carrée.</td></tr>
+<tr><td><code>random</code></td><td>Génération aléatoire.</td></tr>
+<tr><td><code>random.randint(a, b)</code></td><td>Entier aléatoire entre <code>a</code> et <code>b</code> inclus.</td></tr>
+<tr><td><code>random.sample(séquence, k)</code></td><td><code>k</code> éléments distincts tirés au hasard.</td></tr>
+<tr><td><code>random.choice(séquence)</code></td><td>Élément aléatoire d'une séquence.</td></tr>
+<tr><td><code>dotenv</code></td><td>Module de <code>python-dotenv</code> (<code>from dotenv import load_dotenv</code>).</td></tr>
+</tbody></table>
+</article>
+<div class="page-next"><span>Partie suivante</span><a href="python_module_00.html">Module 00 · Growing Code <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></a></div>
+<footer class="site-footer"><p>Tronc commun — documentation des projets, compilée depuis le code source.</p><p><noscript><a href="index.html">Accueil</a> · <a href="notions.html">Notions C</a> · <a href="fonctions.html">Fonctions</a> · <a href="ft_printf.html">ft_printf</a> · <a href="get_next_line.html">get_next_line</a> · <a href="push_swap.html">push_swap</a> · <a href="python.html">Python</a> · <a href="python_module_00.html">Module 00</a> · <a href="python_module_01.html">Module 01</a> · <a href="python_module_02.html">Module 02</a> · <a href="python_module_03.html">Module 03</a> · <a href="python_module_04.html">Module 04</a> · <a href="python_module_05_bis.html">Module 05 bis</a> · <a href="quiz.html">Quiz</a></noscript><span data-auto-footer-links><!-- Rempli par assets/app.js --></span></p></footer>
+</main>
+</div>
+</div>
+<a class="back-to-top" href="#contenu" data-back-to-top hidden aria-label="Retour en haut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"></path><path d="m5 12 7-7 7 7"></path></svg></a>
+<script src="assets/app.js" defer></script>
+</body>
+</html>
